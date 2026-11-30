@@ -1,6 +1,6 @@
 <h1 align='center'>Programming Languages</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 ### Compiled Languages
 

@@ -1,6 +1,6 @@
 <h1 align='center'>The Internet</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 > [!NOTE]
 > Work in progress.
@@ -28,7 +28,7 @@ Consider this document. In order for you to see it, it was sent over the Interne
 
 The main difference between public and private IP addresses is how far they reach, and what they're connected to. A public IP address identifies you to the wider internet so that all the information you're searching for can find you. A private IP address is used within a private network to connect securely to other devices within that same network.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/222959414-c82ad031-6768-4665-aa87-17617ea7f84f.png" width="400">
+  <img alt="Public vs private IP addresses" src="https://user-images.githubusercontent.com/47757441/222959414-c82ad031-6768-4665-aa87-17617ea7f84f.png" width="400">
 </p>
 
 | Public IP address                                                                      | Private IP address                                                                                                                              |
@@ -47,7 +47,8 @@ The main difference between public and private IP addresses is how far they reac
 - **URL** (Uniform Resource Locator): a type of URI, that not only identifies a resource but also provides a way to access it through a scheme (protocol).
 - **Domain**: the core part of a web address that identifies the website. It serves as an easy-to-remember alias for an IP address.
 
-_Example_
+### _Example_
+
 ```sh
 # URI
 mailto:someone@example.com

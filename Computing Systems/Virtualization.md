@@ -1,6 +1,6 @@
 <h1 align='center'>Virtualization</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 Virtualization is the creation of a virtual (rather than actual) version of something, such as a server, a desktop, a storage device, an operating system or network resources.
 
@@ -19,7 +19,7 @@ A **virtual machine** (VM) is a computer file, typically called an image, that b
 
 A **container** is defined as a standard unit of software that packages up code and all its dependencies so that the application can run quickly and reliably from one computing environment to another. However, containers do not come with a full operating system image, but instead with a very small subset of it. This mechanism is called _Containerization_, and it is defined as a form of **OS-level** virtualization through which applications are packaged in isolated environments (containers). Unlike VMs, containers share the **host's OS kernel**, usually a Linux kernel, but at the same time isolate the application processes from the rest of the system. This enables multiple workloads to run on a single OS kernel instance. Since they share the same kernel, they do not need to boot an entire new OS every startup.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/213234299-3f515b43-eca0-4a40-8531-4ac9b27f3515.png" width="700">
+  <img alt="Virtual machines vs containers architecture" src="https://user-images.githubusercontent.com/47757441/213234299-3f515b43-eca0-4a40-8531-4ac9b27f3515.png" width="700">
 </p>
 
 - **Virtualization software**
@@ -51,6 +51,7 @@ A **container** is defined as a standard unit of software that packages up code 
   - Given that all containers share the same underlying hardware system below the OS layer, it is possible that an _exploit_ in one container could break out of the container and affect the shared hardware. Moreover, popular container engines have public repositories of pre-built container images. There is a security risk in using one of these public images as they may contain exploits or may be vulnerable to being hijacked by malicious attackers.
   
 _In summary:_
+
 |                         | Storage space | Portability | Scalability | Performance | Maintainability | Security |
 | ----------------------- | :-----------: | :---------: | :---------: | :---------: | :-------------: | :------: |
 | _Virtual&nbsp;machines_ |       ⭐       |     ⭐⭐      |      ⭐      |     ⭐⭐      |        ⭐        |   ⭐⭐⭐    |
@@ -74,7 +75,8 @@ Docker can build images automatically by reading the instructions from a Dockerf
 
 Instruction are not case-sensitive. However, convention is for them to be UPPERCASE to distinguish them from arguments more easily. Docker runs instructions in a Dockerfile in order. A Dockerfile must begin with a `FROM` instruction. The `FROM` instruction specifies the _parent image_ from which you are building. Commands that are less likely to change should be placed higher on the Dockerfile.
 
-_Dockerfile example_
+#### _Dockerfile example_
+
 ```dockerfile
 FROM node:alpine
 EXPOSE 8080  # Target port (optional)
@@ -95,7 +97,8 @@ One of the most challenging things about building images is keeping the image si
 
 With multi-stage builds, we can use multiple `FROM` statements in a Dockerfile. Each `FROM` instruction can use a different base, and each of them begins a new stage of the build. We can selectively copy artifacts from one stage to another, leaving behind everything we don't want in the final image. 
 
-_Dockerfile with multi-stage building_
+##### _Dockerfile with multi-stage building_
+
 ```dockerfile
 # Use 'AS' to tag multi-stage builds
 FROM golang:alpine AS builder
@@ -112,7 +115,8 @@ COPY --from=builder /go/src/app /app
 CMD ["./webserver"]
 ```
 
-_A Dockerfile_
+#### _A Dockerfile_
+
 ```dockerfile
 # FROM must be the first non-comment instruction in the Dockerfile
 FROM image
@@ -178,7 +182,9 @@ SHELL ["executable", "param1", "param2"]
 # Sets the system call signal that will be sent to the container to exit
 STOPSIGNAL signal
 ```
-_A docker-compose YAML file_
+
+#### _A docker-compose YAML file_
+
 ```yaml
 services:
   calculator:
@@ -234,7 +240,8 @@ networks:
 
 ### Docker CLI cheatsheet
 
-_Manage images_
+#### _Manage images_
+
 ```sh
 # Build and tag an image from a Dockerfile
 # --progress=plain
@@ -261,7 +268,9 @@ $ docker save IMAGE > TAR_FILE
 # Load an image from a .tar file
 $ docker load -i TAR_FILE
 ```
-_Manage containers_
+
+#### _Manage containers_
+
 ```sh
 # Start a new container in the background [-d] with no input or output (detached mode)
 $ docker run --name CONTAINER -d IMAGE
@@ -316,7 +325,9 @@ $ docker rename OLD_NAME NEW_NAME
 # Show mapped ports of a container
 $ docker port CONTAINER
 ```
-_Other_
+
+#### _Other_
+
 ```sh
 # Display information regarding the amount of disk space used by the docker daemon
 $ docker system df
@@ -339,7 +350,8 @@ while true; do sleep 1; done
 
 ### Docker Compose CLI cheatsheet
 
-_Manage Docker Compose containers_
+#### _Manage Docker Compose containers_
+
 ```sh
 # Build docker images defined in docker-compose.yaml
 $ docker compose build
@@ -380,7 +392,7 @@ $ docker buildx build --tag IMAGE --push ./ --platform linux/amd64,linux/arm64
     $ brew install virtualenv virtualenvwrapper
     ```
 2. Add the following to your `~/zshrc` or `~/bash_profile` file.
-   ```
+   ```sh
    source virtualenvwrapper.sh
    ```
 3. Create and activate the virtual environment

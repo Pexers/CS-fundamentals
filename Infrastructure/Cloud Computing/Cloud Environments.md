@@ -1,6 +1,6 @@
 <h1 align='center'>Cloud Environments</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 > [!NOTE]
 > Work in progress.
@@ -17,7 +17,7 @@ Copyright &copy; 2025, Pexers (https://github.com/Pexers)
     - Some examples of SaaS are: Google Workspace apps (Gmail, GDrive, etc.), Netflix, Slack, and many others.
 
 <p align="center">
-  <img src="https://github.com/Pexers/CS-fundamentals/assets/47757441/8e56eb85-cd50-4b60-80bb-972616b48869" width="500">
+  <img alt="On-premises vs IaaS vs PaaS vs SaaS responsibilities" src="https://github.com/Pexers/CS-fundamentals/assets/47757441/8e56eb85-cd50-4b60-80bb-972616b48869" width="500">
 </p>
 
 ### Cloud computing types

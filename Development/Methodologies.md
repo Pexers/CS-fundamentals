@@ -1,6 +1,6 @@
 <h1 align='center'>Methodologies</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 Software development methodologies (SDMs) can help a team to complete a project seamlessly. Selecting the right development methodology for a product organization depends largely on the team size, goals, and other factors. 
 
@@ -21,17 +21,17 @@ When it comes to software development, Waterfall is the most traditional and seq
 
 Waterfall requires plenty of structure and documentation up front. It is divided into self-contained stages. The first stage is vital, requiring a full understanding by both developers and stakeholders of the project's demands and scope before anything begins.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/211622541-7b499331-472e-4a0f-8e1b-a20856d2ffc1.png" width="440">
+  <img alt="Waterfall model stages" src="https://user-images.githubusercontent.com/47757441/211622541-7b499331-472e-4a0f-8e1b-a20856d2ffc1.png" width="440">
 </p>
 
-#### _Strengths_
+### _Strengths_
 
 - Follows a clear and precise structure.
 - Works well for small projects
 - Transparency will not be an issue for both parties.
 - Robust transfer of information from one phase to another because of its systematic approach.
 
-#### _Weaknesses_
+### _Weaknesses_
 
 - High risk and uncertainty.
 - It doesn't encourage active participation of stakeholders.
@@ -63,7 +63,7 @@ There may be many projects operating simultaneously, multiple iterations running
 
 Agile _iterations_ are usually between two to four weeks long, with a final completion date pre-established.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/211388455-eb90c032-d5da-4808-a72d-dbde3cc8d65d.png" width="290">
+  <img alt="Agile iteration workflow" src="https://user-images.githubusercontent.com/47757441/211388455-eb90c032-d5da-4808-a72d-dbde3cc8d65d.png" width="290">
 </p>
 
 1. **Requirements**. Define the deliverables for each iteration based on the product backlog. Product backlogs are lists made from the review/feedback stage of the previous iterations. This is often the most crucial stage of an iteration.
@@ -73,7 +73,7 @@ Agile _iterations_ are usually between two to four weeks long, with a final comp
 5. **Deployment / Delivery**. The team integrates and delivers the working version of the software into production. Deliver your backlog items to your customer base for the final stage of testing.
 6. **Review / Feedback**. The team elicits, analyzes, and uses feedback from customers and stakeholders to shape the next iteration's requirements. All feedback should be reviewed in the next iteration. Thus, starting another iteration workflow cycle.
 
-#### _Strengths_
+### _Strengths_
 
 - Adapts well with changing requirements.
 - Ensure and promote customer satisfaction.
@@ -81,7 +81,7 @@ Agile _iterations_ are usually between two to four weeks long, with a final comp
 - Fast and continuous development.
 - Easy to manage with more flexibility.
 
-#### _Weaknesses_
+### _Weaknesses_
 
 - Lack of formal documentation and designing.
 - Difficulty in testing and test construction. Testing should be conducted continuously by the Agile team to ensure continuous development progress.
@@ -93,7 +93,7 @@ Rapid Application Development (RAD) is an agile project management strategy wher
 
 The end goal of the whole methodology is to deliver working software products to the market faster, as the demand for new applications is ever increasing. It is designed to be flexible to changes and to accept new inputs, like feedback and features, at every stage of the development process.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/211629997-fdf50d41-afa8-4265-b84e-f5ebd4d3947d.png" width="500">
+  <img alt="Rapid Application Development phases" src="https://user-images.githubusercontent.com/47757441/211629997-fdf50d41-afa8-4265-b84e-f5ebd4d3947d.png" width="500">
 </p>
 
 1. **Requirements**. Rather than spending months developing specifications with stakeholders, RAD begins by defining a loose set of requirements. "Loose" because among the key principles of rapid application development is the permission to change requirements at any point in the cycle.
@@ -101,13 +101,13 @@ The end goal of the whole methodology is to deliver working software products to
 3. **Construction & Feedback gathering**. Rapid construction is where application coding, system testing, and unit integration occurs, converting prototype and beta systems into a working model. This stage may also be repeated as required, supporting new components and alterations. The majority of problems and customer changes were addressed during the iterative prototyping stage.
 4. **Cutover**. During this stage, developers may optimize or even re-engineer their implementation to improve stability and maintainability. They may also spend this stage connecting the back-end to production data, writing thorough documentation, and doing any other maintenance tasks required before handing the product over with confidence.
 
-#### _Strengths_
+### _Strengths_
 
 - Quick iterations drastically reduce development time and customers receive a working product within a shorter time frame.
 - Development is focused on specific stakeholder requirements, instead of building features that could be removed from the final product, which saves time and money.
 - Due to the constant feedback, developers can handle and resolve any issues in a timely manner, while ensuring a high-quality product.
 
-#### _Weaknesses_
+### _Weaknesses_
 
 - It can be difficult to scale RAD, especially when working with larger teams, as this often requires frequent meetings with stakeholders in order to receive feedback. A small team can easily sync with each other, however, inter-team communication can slow down the process.
 - Some developers can ignore best practices on the backend to accelerate development of the frontend focused prototype (interface-focus).
@@ -121,7 +121,7 @@ Team members break down end goals into smaller goals at the beginning and work t
 
 Scrum incorporates the structure and discipline of more traditional software development methodologies with the flexibility and iterative practices of modern Agile.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/211806333-ef489d89-5ed9-4b1e-8314-0932ca4362eb.png" width="450">
+  <img alt="Scrum framework" src="https://user-images.githubusercontent.com/47757441/211806333-ef489d89-5ed9-4b1e-8314-0932ca4362eb.png" width="450">
 </p>
 
 1. **Planning**. Defines what is going to be done in the sprint and how it is going to be done. This meeting is held at the beginning of each sprint and determines how to approach the project coming from the Product Backlog stages and deadlines. Each sprint is composed of different features.
@@ -129,14 +129,14 @@ Scrum incorporates the structure and discipline of more traditional software dev
 3. **Review**. The goal of the sprint review is to show what work has been completed with regards to the Product Backlog for future deliveries. This can allow the team and key stakeholders to work together to brainstorm ideas for further improvements. This stage will determine if completed tasks can be removed from the backlog, or need to be added back.
 4. **Retrospective**. This stage serves to implement improvements from the point of view of the development process. The goal of the sprint retrospective is to identify possible process improvements and generate a plan to implement them in the next sprint.
 
-#### _Strengths_
+### _Strengths_
 
 - Large projects are divided into easily manageable sprints.
 - Scrum, being agile, adopts feedback from customers and stakeholders.
 - The team gets clear visibility through scrum meetings.
 - The individual effort of each team member is visible during daily scrum meetings
 
-#### _Weaknesses_
+### _Weaknesses_
 
 - The workflow can be easily compromised if individuals aren't very committed or cooperative.
 - Difficult to estimate the resources, it lacks the end-to-end visibility of the software development process.
@@ -149,7 +149,7 @@ A DevOps engineer introduces processes, tools, and methodologies to balance need
 
 Continuous Integration, Delivery and Deployment (CI/CD) are practices that seek to speed up the process of releasing software by shortening feedback loops and automating repetitive tasks. These practices play a key role in making the agile principle of frequently delivering valuable, working software to users a reality. A DevOps engineer uses a CI/CD tool such as Jenkins, GitHub Actions, GitLab CI/CD, CircleCI, AWS CodeBuild, Azure DevOps, Atlassian Bamboo, etc. to automate the steps and provide reporting.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/212539744-e9008ff5-50b8-45d0-b3b5-23c83a8d39cc.png" width="360">
+  <img alt="CI/CD pipeline" src="https://user-images.githubusercontent.com/47757441/212539744-e9008ff5-50b8-45d0-b3b5-23c83a8d39cc.png" width="360">
 </p>
 
 ### Foundations
@@ -173,13 +173,13 @@ Continuous Integration, Delivery and Deployment (CI/CD) are practices that seek 
 9. Switch to microservices.
 10. Build a collaborative culture.
 
-#### _Strengths_
+### _Strengths_
 
 - Detect configuration errors and programming bugs earlier.
 - Improves collaboration and efficiency.
 - Faster development and delivery of software.
 
-#### _Weaknesses_
+### _Weaknesses_
 
 - Lacks standardization, businesses that adopt DevOps may need to create their own customized process and toolsets, which can be time-consuming and costly.
 - Often leads to an increase in complexity within an organization's IT infrastructure due to the integration of multiple tools and technologies, making it more difficult to manage and troubleshoot.
@@ -191,7 +191,7 @@ A DevOps methodology focusing on using small batches of work, work-in-progress l
 
 Agile is an excellent methodology for the practical application of development best practices, but it does not include instructions for scaling these practices across the organization or applying them outside of development-type work.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/212072107-d737677d-7ae0-4804-83a2-b977be2d6eaa.png" width="400">
+  <img alt="The seven Lean principles" src="https://user-images.githubusercontent.com/47757441/212072107-d737677d-7ae0-4804-83a2-b977be2d6eaa.png" width="400">
 </p>
 
 - **Eliminate waste**. Eliminates anything that does not add value to the customer, such as unnecessary code, unclear goals, additional features, extra processes, etc.
@@ -203,12 +203,12 @@ Lean development encourages respect for people with proactive communication, enc
 - **Delay decision making** / **Defer Commitment**. Deciding late is not equal to becoming irresponsible. In fact, it encourages the team to keep their options open for a long period of time so that they can gather data which can help in taking important decisions. 
 - **Optimize the whole**. Lean software development teams often fail due to releasing sloppy code for the sake of speed or overloading of testers. Optimizing the whole encourages businesses to reduce these issues by operating with an improved understanding of capacity and downstream effects of work. The sequence of activities needed to design, produce and deliver a product or service to customers must be optimized in order to deliver maximum value.
 
-#### _Strengths_
+### _Strengths_
 
 - Reduces resource wastage which optimizes the software development process.
 - Empowerment of the development team helps in developing the decision making ability of the team members which creates a more motivated team.
 
-#### _Weaknesses_
+### _Weaknesses_
 
 - Project success is highly dependent on how disciplined the team members are and how exceptional are their technical skills.
 - Project stakeholders need to know what they want and make decisions they will stick to in order to enable fast development and optimize costs. The problem is that stakeholders tend to be paralyzed by fear when it comes to making the tough decisions.
@@ -217,16 +217,16 @@ Lean development encourages respect for people with proactive communication, enc
 
 Kanban is a popular lean workflow methodology for defining, visualizing, managing, and improving software development continuously. Work is represented on _kanban boards_. A _board_ is an agile project management tool designed to help visualize work, limit work-in-progress, and maximize efficiency. More over, a _kanban card_ represents a single work item as it moves through various stages of completion which are represented on either a physical or virtual _kanban board_.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/212106433-48a2e8c7-56b8-4f38-a0a9-ae46bd9940c1.png" width="430">
+  <img alt="Kanban board" src="https://user-images.githubusercontent.com/47757441/212106433-48a2e8c7-56b8-4f38-a0a9-ae46bd9940c1.png" width="430">
 </p>
 
-#### _Strengths_
+### _Strengths_
 
 - Very simple and easy to understand approach, doesn't require putting the whole team through a training course.
 - Supervision of the use of a kanban board, cards, and analysis of the output is easier as compared to most approaches of project management.
 - Encourages collaboration given that everyone can easily identify when a team member is falling behind. This should lead to a greater team effort in order to help those professional where needed. 
 
-#### _Weaknesses_
+### _Weaknesses_
 
 - As the tasks are continuously shifted between the columns of the _kanban board_, the prediction of specific timelines for completion of tasks or activities becomes difficult.
 - Kanban will become very difficult to apply if too much activities or tasks are interrelated in a system.

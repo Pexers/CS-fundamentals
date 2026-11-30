@@ -1,6 +1,6 @@
 <h1 align='center'>Cyber Attacks</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 Cyber attacks are deliberate actions carried out by individuals, groups, or organizations to compromise the confidentiality, integrity, or availability of digital assets. These attacks can disrupt operations, steal sensitive information, cause financial loss, and damage reputations. As technology evolves, cyber threats become more sophisticated and widespread, making it essential for individuals and organizations to understand the various types of attacks and adopt effective security measures.
 
@@ -54,5 +54,5 @@ Cyber attacks are deliberate actions carried out by individuals, groups, or orga
 
 ## References
 
-- [OWASP Top Ten](https://owasp.org/www-project-top-ten/)
-- [US-CERT Cybersecurity Tips](https://www.cisa.gov/news-events/cybersecurity-tips)
+- [OWASP Top Ten](https://owasp.org/www-project-top-ten)
+- [CISA Cybersecurity Best Practices](https://www.cisa.gov/topics/cybersecurity-best-practices)

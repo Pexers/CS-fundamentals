@@ -1,6 +1,6 @@
 <h1 align='center'>Version Control</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 Version control, also known as source control, is the practice of tracking and managing changes to software code. Using version control software is a best practice for high performing software and DevOps teams. Version control also helps developers move faster and allows software teams to preserve efficiency and agility as the team scales to include more developers.
 
@@ -17,7 +17,7 @@ In Git, the workflow is mainly divided into three areas:
 
 ## Commit message convention
 
-Following the Conventional Commits Specification (https://www.conventionalcommits.org/)
+Following the [Conventional Commits Specification](https://www.conventionalcommits.org/)
 The commit message should be structured as follows:
 ```sh
 ———————————————————————————————————————
@@ -51,8 +51,7 @@ Types (based on the Angular convention)
 - `perf`: Performance improvements (e.g., optimizing loops, reducing memory usage)
 - `test`: Adding or modifying tests (e.g., unit tests, integration tests)
 
-
-#### Daily Git Workflow
+### Daily Git Workflow
 
 1. Pull changes from main branch before start working on a new feature using `git pull`.
 2. See what changes were made using `git log` or `git show COMMIT_SHA` to see the details.
@@ -73,7 +72,8 @@ Some definitions:
 - The `origin` is an alias on your system for a particular remote repository. It's not actually a property of that repository.
 - A _Upstream Branch_ is a remote branch.
 
-_Setup_
+#### _Setup_
+
 ```sh
 # List configurations
 $ git config --list
@@ -104,7 +104,8 @@ $ git clone --bare REPO_TO_UPDATE_URL
 $ git push --mirror REPO_TO_MIRROR_URL
 ```
 
-_Stage & Snapshot_
+#### _Stage & Snapshot_
+
 ```sh
 # Stage all changes in DIR for the next commit. Replace DIR with a FILE to stage a specific file
 $ git add DIR
@@ -131,7 +132,9 @@ $ git rm FILE
 # Untrack changes
 $ git rm -r --cached DIR
 ```
-_Inspect & Compare_
+
+#### _Inspect & Compare_
+
 ```sh
 # The following commands only use the local repository history
 
@@ -150,7 +153,9 @@ $ git log
 # Show log message and textual diff of a specific commit
 $ git show COMMIT_SHA
 ```
-_Branch & Merge_
+
+#### _Branch & Merge_
+
 ```sh
 # List local branches. An '*' will appear next to the currently active branch (tracked branch)
 $ git branch
@@ -168,7 +173,9 @@ $ git checkout -b BRANCH  # Creates a new branch and checkouts to it
 # Delete local branch
 $ git branch -d BRANCH
 ```
-_Share & Update_
+
+#### _Share & Update_
+
 ```sh
 # Updates all the remote tracking branches in local repository (no merge)
 $ git fetch
@@ -211,7 +218,9 @@ $ git submodule add URL
 # Update submodule
 $ git submodule update --remote --recursive
 ```
-_Git hacks_
+
+#### _Git hacks_
+
 ```sh
 # Delete last N pushed commits
 $ git reset --hard LAST_GOOD_COMMIT_SHA

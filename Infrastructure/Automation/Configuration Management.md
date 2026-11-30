@@ -1,6 +1,6 @@
 <h1 align='center'>Configuration Management</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 > [!NOTE]
 > Work in progress.
@@ -20,7 +20,7 @@ An infrastructure as Code tool. Enables to make changes on multiple machines at 
 Both the playbook and inventory files are located in the **Ansible Management Node**.
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/223193218-00638914-67e7-4e62-85f9-41f3e96ca484.png" width="350">
+  <img alt="Ansible architecture" src="https://user-images.githubusercontent.com/47757441/223193218-00638914-67e7-4e62-85f9-41f3e96ca484.png" width="350">
 </p>
 
 #### Ansible Tower
@@ -64,7 +64,8 @@ Hosts can be defined either by **IP address** or **DNS name** or if DNS is not r
 
 We can specify the SSH credentials using `ansible_ssh_user` and `ansible_ssh_private_key_file` variables.
 
-_Inventory file using INI format_
+##### _Inventory file using INI format_
+
 ```ini
 # Ungrouped hosts with and without DNS resolution respectively
 example.com
@@ -80,7 +81,9 @@ router_2 ansible_host=192.168.1.211
 ansible_ssh_user=a_user
 ansible_ssh_private_key_file=~/.ssh/mykey
 ```
-_Inventory file using YAML format_
+
+##### _Inventory file using YAML format_
+
 ```yaml
 all:
   hosts:
@@ -109,7 +112,8 @@ We can have multiple Plays in the same Playbook. Each Play can define:
 _hosts_: used to identify what machines should run the tasks of a Play.
 _remote_user_: for instance `root`.
 
-_Playbook file with a single Play, three tasks and one special task (handler)_
+##### _Playbook file with a single Play, three tasks and one special task (handler)_
+
 ```yaml
 ---
 - name: install and start nginx server  # The play name

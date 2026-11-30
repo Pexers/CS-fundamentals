@@ -1,13 +1,13 @@
 <h1 align='center'>Operating Systems</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 > [!NOTE]
 > Work in progress.
 
 ## Linux
 
-#### Linux Vs Unix
+### Linux Vs Unix
 
 Linux is not Unix, but it is a Unix-like operating system. Linux system is derived from Unix and it is a continuation of the basis of Unix design. Linux distributions are the most famous and healthiest example of direct Unix derivatives.
 
@@ -22,7 +22,8 @@ Linux is open-source, so there are many different Linux distributions ("distros"
 
 ### Linux CLI cheatsheet
 
-_Directory Operations_
+#### _Directory Operations_
+
 ```sh
 # Make directory
 $ mkdir DIR
@@ -38,7 +39,9 @@ $ ls -lasth  # Listing format [-l], all files [-a], print file size [-s], sort b
 # Show path of current directory
 $ pwd
 ```
-_System operations_
+
+#### _System operations_
+
 ```sh
 # Gives a list of all past commands typed in the current terminal session
 $ history
@@ -69,7 +72,9 @@ $ alias
 # List users
 $ cat /etc/passwd
 ```
-_Networking_
+
+#### _Networking_
+
 ```sh
 # Used to transfer data to or from a server, using any of the supported protocols 
 $ curl -O URL  # Use [-O] to write output to a local file named like the remote file
@@ -110,7 +115,9 @@ $ host IP_ADDRESS
 # Used to view and add content to the kernel's Address Resolution Protocol (ARP) table
 $ arp -n
 ```
-_User management_
+
+#### _User management_
+
 ```sh
 # Add a new user
 $ sudo adduser USERNAME
@@ -215,7 +222,8 @@ $ which COMMAND
 
 #### systemd
 
-_Manage services_
+##### _Manage services_
+
 ```sh
 # Manage services using systemctl
 $ systemctl start SERVICE  # Start
@@ -234,7 +242,9 @@ $ systemctl daemon-reload  # Reload systemctl daemon
 # Update hostname
 $ hostnamectl set-hostname NAME
 ```
-_System information_
+
+##### _System information_
+
 ```sh
 $ systemctl list-dependencies  # Show a unit's dependencies
 $ systemctl list-sockets  # List sockets
@@ -243,12 +253,16 @@ $ systemctl list-jobs  # View active systemd jobs
 # See history of cronjobs
 $ grep CRON /var/log/syslog
 ```
-_System management_
+
+##### _System management_
+
 ```sh
 $ systemctl reboot  # Reboot the system
 $ systemctl poweroff  # Power off the system
 ```
-_Logging_
+
+##### _Logging_
+
 ```sh
 $ journalctl  # Show all collected log messages
 $ journalctl -u network.service  # See network service messages
@@ -260,7 +274,9 @@ $ logrotate -dv /etc/logrotate.conf # Dry-run logrotate in verbose
 $ logrotate -fv /etc/logrotate.conf # Force logrotate in verbose
 $ cat /var/lib/logrotate/status # See last log rotations
 ```
-_Encryption_
+
+##### _Encryption_
+
 ```sh
 # GPG (GNU Privacy Guard)
 $ gpg --list-keys  # List all keys
@@ -286,7 +302,7 @@ Prefer sh for the following reasons:
 
 There are advantages to using bash as well. Its features make programming more convenient and similar to programming in other modern programming languages. These include things like scoped local variables and arrays. Plain sh is a very minimalistic programming language.
 
-Follow this guide by Google https://google.github.io/styleguide/shellguide.html
+Follow the [Google Shell Style Guide](https://google.github.io/styleguide/shellguide.html)
 
 #### Exit status
 

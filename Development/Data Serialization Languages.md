@@ -1,6 +1,6 @@
 <h1 align='center'>Data Serialization Languages</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 Data serialization languages are formats used to encode data structures or objects so they can be stored, transmitted, and reconstructed later. They are essential for data exchange between systems, APIs, and configuration files.
 
@@ -34,11 +34,10 @@ Data serialization languages are formats used to encode data structures or objec
 	- Supports complex data structures and multiple documents.
 	- Commonly used for configuration files (e.g., Docker Compose, Kubernetes).
 
-
 ### BSON Example
 
 BSON is a binary format, but its structure is similar to JSON. Example (conceptual):
-```
+```javascript
 {
 	name: "John Doe",
 	age: 30,

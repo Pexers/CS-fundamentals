@@ -1,6 +1,6 @@
 <h1 align='center'>Kubernetes</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 > [!NOTE]
 > Work in progress.
@@ -18,7 +18,7 @@ _In summary_:
 >
 > The worker Node(s) host the **Pods** that are the components of the application workload. The **Control Plane** manages the worker Nodes and the Pods in the Cluster. In production environments, the Control Plane usually runs across multiple computers and a Cluster usually runs multiple Nodes, providing fault-tolerance and high availability.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/213886253-a9ce21d2-ab9c-464d-a255-48f1aa38c9ec.png" width="600">
+  <img alt="Kubernetes cluster architecture" src="https://user-images.githubusercontent.com/47757441/213886253-a9ce21d2-ab9c-464d-a255-48f1aa38c9ec.png" width="600">
 </p>
 
 - **Pod**: the smallest unit of execution in Kubernetes, consisting of one or more containers, with shared storage, network resources, and a specification for how to run the containers (Pod as in a pod of whales or pea pod). Complex systems with multiple microservices should be deployed using **a single Pod per microservice**, containing one or more containers. Is not a good practice to configure a Pod with more than one microservice, otherwise they won't be able to scale independently.
@@ -183,7 +183,8 @@ By contrast, if each team deploys dedicated workloads for each new client, they 
 
 Kubernetes provides a command line tool for communicating with a Kubernetes Cluster's Control Plane, using the Kubernetes API, named _kubectl_ (Kubernetes Control).
 
-_Syntax_
+#### _Syntax_
+
 ```sh
 $ kubectl [command] [TYPE] [NAME] [flags]
 
@@ -192,7 +193,9 @@ $ kubectl [command] [TYPE] [NAME] [flags]
 # NAME: The name of the resource. Names are case-sensitive. If the name is omitted, details for all resources are displayed, for example 'kubectl get pods'
 # flags: Optional flags. For example, you can use the -s or --server flags to specify the address and port of the Kubernetes API server
 ```
-_Manage Pods and Services_
+
+#### _Manage Pods and Services_
+
 ```sh
 # Get the documentation for pod manifests
 $ kubectl explain TYPE NAME
@@ -230,7 +233,9 @@ $ kubectl delete pod POD
 # Start interactive shell
 $ kubectl exec -it POD -- sh
 ```
-_Manage configurations_
+
+#### _Manage configurations_
+
 ```sh
 # Set a cluster entry in the kubeconfig
 $ kubectl config set-cluster my-cluster-name 
@@ -247,7 +252,9 @@ $ kubectl config get-contexts
 # Switch to a specific context
 $ kubectl config use-context <context-name>
 ```
-_Manage Nodes and Cluster_
+
+#### _Manage Nodes and Cluster_
+
 ```sh
 # List all nodes
 $ kubectl get nodes
@@ -264,7 +271,9 @@ $ kubectl cluster-info dump
 # Dump current cluster state to /path/to/cluster-state
 $ kubectl cluster-info dump --output-directory=/path/to/cluster-state
 ```
-_Other_
+
+#### _Other_
+
 ```sh
 # Check authenticated account
 $ kubectl auth whoami

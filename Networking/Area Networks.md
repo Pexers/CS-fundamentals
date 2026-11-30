@@ -1,6 +1,6 @@
 <h1 align='center'>Area Networks</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 > [!NOTE]
 > Work in progress.
@@ -70,14 +70,15 @@ A reverse proxy is a server that sits in front of web servers and forwards clien
 - SSL encryption - Encrypting and decrypting SSL (or TLS) communications for each client can be computationally expensive for an origin server. A reverse proxy can be configured to decrypt all incoming requests and encrypt all outgoing responses, freeing up valuable resources on the origin server.
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/226172537-9465e191-ac6a-4ba0-a3cb-b85986527234.jpg" width="570">
+  <img alt="Reverse proxy diagram" src="https://user-images.githubusercontent.com/47757441/226172537-9465e191-ac6a-4ba0-a3cb-b85986527234.jpg" width="570">
 </p>
 
 ### Why is it called 'reversed' proxy?
 
 While a forward proxy proxies on **behalf of clients** (or requesting hosts), a reverse proxy proxies **on behalf of servers**. In forward we protect the clients, while in reverse, we're protecting the servers.
 
-**NGINX cheatsheet**
+#### NGINX cheatsheet
+
 ```sh
 $ nginx -t && nginx -s reload
 ```

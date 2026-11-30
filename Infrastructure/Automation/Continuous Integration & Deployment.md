@@ -1,6 +1,6 @@
 <h1 align='center'>Continuous Integration & Deployment</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 > [!NOTE]
 > Work in progress.
@@ -19,13 +19,14 @@ The recommended way to install Jenkins is though Docker. The Docker image to use
 
 Blue Ocean as it stands provides easy-to-use Pipeline visualization. It was intended to be a rethink of the Jenkins user experience, designed from the ground up for Jenkins Pipeline. Blue Ocean was intended to reduce clutter and increases clarity for all users.
 
-_Build the Jenkins BlueOcean Docker Image_
+##### _Build the Jenkins BlueOcean Docker Image_
+
 ```sh
 $ docker build -t myjenkins-blueocean:TAG .
 ```
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/222973544-9780c963-3e02-4c08-94d2-4b33ceafd99f.png" width="350">
+  <img alt="Jenkins master server and agents" src="https://user-images.githubusercontent.com/47757441/222973544-9780c963-3e02-4c08-94d2-4b33ceafd99f.png" width="350">
 </p>
 
 - Jenkins requires Java 11 or 17 since Jenkins 2.357 and LTS 2.361.1.
@@ -46,7 +47,6 @@ Specifications to consider when setting up Jenkins Slaves Cloud Agents:
 - What network security group will be assigned, in case we want to restrict the slave's network traffic.
 - Logging configuration, what will be their destination?
 
-
 #### Pipeline syntax
 
 A Pipeline can be created in one of the following ways:
@@ -66,7 +66,8 @@ The syntax for defining a Pipeline with either approach is the same, but while J
     - Easy to read syntax.
     - Ideal choice for simpler CI/CD pipelines.
 
-_Jenkinsfile - Declarative pipeline_
+##### _Jenkinsfile - Declarative pipeline_
+
 ```groovy
 pipeline {
     agent { label 'docker-agent-alpine' }  // Agent configured with Docker installed

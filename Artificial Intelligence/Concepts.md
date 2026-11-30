@@ -1,6 +1,6 @@
 <h1 align='center'>Concepts</h1>
 
-Copyright &copy; 2026, Pexers (https://github.com/Pexers)
+Copyright &copy; 2026, [Pexers](https://github.com/Pexers)
 
 An AI coding agent is a model wrapped in a harness and placed in an environment, so it can work through multi-step tasks such as reading, editing and running code.
 

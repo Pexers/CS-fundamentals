@@ -1,6 +1,6 @@
 <h1 align='center'>Algorithms</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 Algorithms are widely used throughout all areas of mathematics and computer science. An algorithm is a set of well-defined instructions to solve a particular problem. They are also used as specifications for performing data processing and play a major role in automated systems.
 
@@ -24,7 +24,7 @@ It's hard to pin down the exact runtime of an algorithm. It depends on the speed
 |                    _O(n!)_                    |  Factorial Time  | Any time _n_ increases by 1, the running time increases by a factor of _n_.<br/><sub>E.g. solving the traveling salesman problem via brute-force, generating all unrestricted permutations of a partially ordered set, etc.                                                                                                                                                        |
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/209826182-d619af3d-45ec-477b-87a5-a4e157d215e6.png" width="500">
+  <img alt="Big-O complexity chart" src="https://user-images.githubusercontent.com/47757441/209826182-d619af3d-45ec-477b-87a5-a4e157d215e6.png" width="500">
 </p>
 
 #### _Calculation_
@@ -90,6 +90,7 @@ Sometimes we want to optimize code for using less memory, in addition to using l
 |                       `float`                       | 4 bytes | Stores fractional numbers. Sufficient for storing 6 to 7 decimal digits.               |
 |                       `long`                        | 8 bytes | Stores whole numbers from `-9,223,372,036,854,775,808` to `9,223,372,036,854,775,807`. |
 |                      `double`                       | 8 bytes | Stores fractional numbers. Sufficient for storing 15 decimal digits.                   |
+
 - **Dropping constants**. The below code snippet has a total memory usage of _O(4*n + 4 + 4 + 4)_, but we simplify it to _O(n)_.
 ```java
 public static int sumArray(int[] array) {  // 4B*n
@@ -110,7 +111,8 @@ If a variable is intended to go out of scope shortly after its creation – say,
 
 _Stack_ memory is always referenced in LIFO (Last-In-First-Out) order. Whenever a method is invoked, a new block is created in the _stack_ memory for the method to hold local primitive values and reference to other objects. As soon as the method ends, the block becomes unused and becomes available for the next method. _Stack_ memory size is very less compared to _heap_ memory.
 
-_Practical example_
+##### _Practical example_
+
 ```java
 public class Memory {
 	public static int counter = 0;  // Heap, global variable
@@ -154,7 +156,8 @@ Binary Search is a searching algorithm used in **sorted arrays** by repeatedly d
 
 In order for Binary Search to be considered a D&C (_divide-and-conquer_) algorithm, it would need to use two disjoint recursive calls, just like Quick Sort does. Binary Search does not have this, even though it can be implemented recursively.
 
-_Iterative approach_
+#### _Iterative approach_
+
 ```java
 public static int binarySearchIter(int arr[], int target) {
 	int mid, left = 0, right = arr.length - 1;
@@ -169,7 +172,9 @@ public static int binarySearchIter(int arr[], int target) {
 	return -1;  // 'target' was not found
 }
 ```
-_Recursive approach_
+
+#### _Recursive approach_
+
 ```java
 public static int binarySearch(int arr[], int left, int right, int target) {
 	if (left <= right && left <= arr.length - 1) {
@@ -198,9 +203,10 @@ The worst-case time complexity can happen when we have an unbalanced tree, where
 
 |                                                              (1)                                                              |                                                              (2)                                                              |                                                              (3)                                                              |                                                              (4)                                                              |
 | :---------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------: |
-| <img src="https://user-images.githubusercontent.com/47757441/210258444-7ad2bb4f-2c1b-4ba1-ba67-36df5682b72c.png" width="200"> | <img src="https://user-images.githubusercontent.com/47757441/210258446-14278afb-1b46-44b5-847c-ec13f38f8ae4.png" width="200"> | <img src="https://user-images.githubusercontent.com/47757441/210258449-f3339634-bdd3-48bb-9c35-708a8eb5bf41.png" width="200"> | <img src="https://user-images.githubusercontent.com/47757441/210258440-00be8878-4789-40b4-b758-d2ebcc7d8953.png" width="200"> |
+| <img alt="BFS traversal step 1" src="https://user-images.githubusercontent.com/47757441/210258444-7ad2bb4f-2c1b-4ba1-ba67-36df5682b72c.png" width="200"> | <img alt="BFS traversal step 2" src="https://user-images.githubusercontent.com/47757441/210258446-14278afb-1b46-44b5-847c-ec13f38f8ae4.png" width="200"> | <img alt="BFS traversal step 3" src="https://user-images.githubusercontent.com/47757441/210258449-f3339634-bdd3-48bb-9c35-708a8eb5bf41.png" width="200"> | <img alt="BFS traversal step 4" src="https://user-images.githubusercontent.com/47757441/210258440-00be8878-4789-40b4-b758-d2ebcc7d8953.png" width="200"> |
 
-_Node class_
+#### _Node class_
+
 ```java
 public class Node {
 	private int value;
@@ -211,7 +217,9 @@ public class Node {
 	}
 }
 ```
-_Iterative approach_
+
+#### _Iterative approach_
+
 ```java
 public static Node breadthFirstSearchIter(Node root, int target) {
     Queue<Node> queue = new LinkedList<>();
@@ -247,9 +255,10 @@ The worst-case time complexity can happen when we have an unbalanced tree, where
 
 |                                                              (1)                                                              |                                                              (2)                                                              |                                                              (3)                                                              |                                                              (4)                                                              |                                                              (5)                                                              |
 | :---------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------: |
-| <img src="https://user-images.githubusercontent.com/47757441/210252635-650140ea-1aef-4229-b62e-2597f43fe86c.png" width="200"> | <img src="https://user-images.githubusercontent.com/47757441/210252637-f59b3ea1-a753-4a7b-9550-dc2609dd64e2.png" width="200"> | <img src="https://user-images.githubusercontent.com/47757441/210252638-0265bbf8-98e4-4f15-a7a4-5efdd07ed8eb.png" width="200"> | <img src="https://user-images.githubusercontent.com/47757441/210252641-f885806b-0b14-4c18-9bac-ac74cd2a1d52.png" width="200"> | <img src="https://user-images.githubusercontent.com/47757441/210252629-e6d976b6-0b6f-4ed6-9e92-b6483ba126f3.png" width="200"> |
+| <img alt="DFS traversal step 1" src="https://user-images.githubusercontent.com/47757441/210252635-650140ea-1aef-4229-b62e-2597f43fe86c.png" width="200"> | <img alt="DFS traversal step 2" src="https://user-images.githubusercontent.com/47757441/210252637-f59b3ea1-a753-4a7b-9550-dc2609dd64e2.png" width="200"> | <img alt="DFS traversal step 3" src="https://user-images.githubusercontent.com/47757441/210252638-0265bbf8-98e4-4f15-a7a4-5efdd07ed8eb.png" width="200"> | <img alt="DFS traversal step 4" src="https://user-images.githubusercontent.com/47757441/210252641-f885806b-0b14-4c18-9bac-ac74cd2a1d52.png" width="200"> | <img alt="DFS traversal step 5" src="https://user-images.githubusercontent.com/47757441/210252629-e6d976b6-0b6f-4ed6-9e92-b6483ba126f3.png" width="200"> |
 
-_Node class_
+#### _Node class_
+
 ```java
 public class Node {
 	private int value;
@@ -261,7 +270,9 @@ public class Node {
 	}
 }
 ```
-_Recursive approach_
+
+#### _Recursive approach_
+
 ```java
 public static void depthFirstSearch(Node node) {
 	if (node != null) {
@@ -322,17 +333,17 @@ A sorting algorithm is used to arrange elements of an array/list in a specific o
 
 - **Selection Sort**. Works by repeatedly selecting the next-smallest element from the unsorted array and moving it to the front.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/211066328-a80139a7-c2cf-4d45-811b-8f4bba20e501.png" width="275">
+  <img alt="Selection Sort illustration" src="https://user-images.githubusercontent.com/47757441/211066328-a80139a7-c2cf-4d45-811b-8f4bba20e501.png" width="275">
 </p>
 
 - **Bubble Sort**. Works by repeatedly comparing two adjacent elements and swaps them until they are in the intended order. Just like the movement of air bubbles in the water that rise up to the surface, each element of the array move to the end in each iteration.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/211066330-59a4af6c-e9ce-4470-a29e-5c60d0678ec9.png" width="275">
+  <img alt="Bubble Sort illustration" src="https://user-images.githubusercontent.com/47757441/211066330-59a4af6c-e9ce-4470-a29e-5c60d0678ec9.png" width="275">
 </p>
 
 - **Insertion Sort**. Works by inserting elements from an unsorted array into a sorted subsection of the array, one item at a time. It places an unsorted element at its suitable place in each iteration.
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/47757441/211066324-ef45864a-f287-4991-bab4-1ca40d18f191.png" width="275">
+  <img alt="Insertion Sort illustration" src="https://user-images.githubusercontent.com/47757441/211066324-ef45864a-f287-4991-bab4-1ca40d18f191.png" width="275">
 </p>
 
 All three algorithms have a quadratic worst-case time complexity and hence work slowly on large datasets.

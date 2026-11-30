@@ -1,6 +1,6 @@
 <h1 align='center'>Domain Name System</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 The **Domain Name System (DNS)** is a hierarchical and distributed naming system that translates human-readable domain names, such as `www.example.com`, into machine-readable IP addresses, such as `93.184.216.34`. It is often described as the "phonebook of the Internet" because it allows users to access resources using memorable names instead of numeric addresses.
 
@@ -21,7 +21,7 @@ Key components include:
 
 The DNS namespace is structured as an inverted tree, read from right to left:
 
-```
+```text
 www.example.com.
 │   │       │   │
 │   │       │   └── Root domain (implied trailing dot)
@@ -43,7 +43,7 @@ DNS records are entries stored on authoritative name servers that provide inform
 
 An **A record** maps a domain name to an IPv4 address.
 
-```
+```text
 example.com.    IN    A    93.184.216.34
 ```
 
@@ -53,7 +53,7 @@ Use an A record when you want a hostname to resolve directly to an IPv4 address.
 
 An **AAAA record** (quad-A record) maps a domain name to an IPv6 address.
 
-```
+```text
 example.com.    IN    AAAA    2606:2800:220:1:248:1893:25c8:1946
 ```
 
@@ -61,7 +61,7 @@ example.com.    IN    AAAA    2606:2800:220:1:248:1893:25c8:1946
 
 A **CNAME record** (Canonical Name record) maps one domain name to another, instead of pointing directly to an IP address. It is commonly used to alias one name to another.
 
-```
+```text
 www.example.com.    IN    CNAME    example.com.
 ```
 
@@ -72,7 +72,7 @@ www.example.com.    IN    CNAME    example.com.
 
 An **MX record** (Mail Exchange record) specifies the mail servers responsible for receiving email on behalf of a domain. MX records include a priority value, where lower numbers indicate higher priority.
 
-```
+```text
 example.com.    IN    MX    10    mail.example.com.
 example.com.    IN    MX    20    mail2.example.com.
 ```
@@ -81,7 +81,7 @@ example.com.    IN    MX    20    mail2.example.com.
 
 An **NS record** (Name Server record) delegates a domain or subdomain to a set of authoritative name servers.
 
-```
+```text
 example.com.    IN    NS    ns1.example.com.
 example.com.    IN    NS    ns2.example.com.
 ```
@@ -90,7 +90,7 @@ example.com.    IN    NS    ns2.example.com.
 
 A **PTR record** (Pointer record) maps an IP address back to a domain name. It is primarily used for reverse DNS lookups, often for email anti-spam verification.
 
-```
+```text
 34.216.184.93.in-addr.arpa.    IN    PTR    example.com.
 ```
 
@@ -98,7 +98,7 @@ A **PTR record** (Pointer record) maps an IP address back to a domain name. It i
 
 An **SOA record** (Start of Authority record) provides administrative information about a DNS zone, including the primary name server, the responsible administrator's email, and timing parameters for zone transfers and caching.
 
-```
+```text
 example.com.    IN    SOA    ns1.example.com. admin.example.com. (
                         2024010101  ; Serial
                         3600        ; Refresh
@@ -112,7 +112,7 @@ example.com.    IN    SOA    ns1.example.com. admin.example.com. (
 
 A **TXT record** (Text record) stores arbitrary text information associated with a domain. It is commonly used for domain verification, SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), and DMARC policies.
 
-```
+```text
 example.com.    IN    TXT    "v=spf1 include:_spf.example.com ~all"
 ```
 
@@ -120,7 +120,7 @@ example.com.    IN    TXT    "v=spf1 include:_spf.example.com ~all"
 
 An **SRV record** (Service record) defines the hostname and port number for specific services, such as SIP or XMPP.
 
-```
+```text
 _sip._tcp.example.com.    IN    SRV    10 5 5060 sipserver.example.com.
 ```
 
@@ -128,7 +128,7 @@ _sip._tcp.example.com.    IN    SRV    10 5 5060 sipserver.example.com.
 
 A **CAA record** (Certification Authority Authorization record) specifies which certificate authorities are permitted to issue SSL/TLS certificates for a domain.
 
-```
+```text
 example.com.    IN    CAA    0 issue "letsencrypt.org"
 ```
 

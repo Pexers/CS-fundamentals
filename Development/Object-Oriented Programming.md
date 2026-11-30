@@ -1,6 +1,6 @@
 <h1 align='center'>Object-Oriented Programming</h1>
 
-Copyright &copy; 2025, Pexers (https://github.com/Pexers)
+Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 Object-Oriented Programming (OOP) is a programming paradigm based on the concept of "objects", which can contain data and code to manipulate that data. OOP helps organize software design around data, or objects, rather than functions and logic. It is widely used in modern software development for its modularity, reusability, and scalability.
 
