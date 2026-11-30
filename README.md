@@ -6,6 +6,8 @@ A sum up of fundamental concepts in the fields of **Computer Science**.
 
 ## Table of Contents
 <!-- toc:start -->
+- ### Artificial Intelligence
+	- [**Concepts**](/Artificial%20Intelligence/Concepts.md)
 - ### Computing Systems
 	- [**Hardware Components**](/Computing%20Systems/Hardware%20Components.md)
 	- [**Memory Management**](/Computing%20Systems/Memory%20Management.md)
