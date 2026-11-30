@@ -8,9 +8,11 @@ Copyright &copy; 2025, Pexers (https://github.com/Pexers)
 ## Linux
 
 #### Linux Vs Unix
+
 Linux is not Unix, but it is a Unix-like operating system. Linux system is derived from Unix and it is a continuation of the basis of Unix design. Linux distributions are the most famous and healthiest example of direct Unix derivatives.
 
 ### Distributions
+
 Linux is open-source, so there are many different Linux distributions ("distros"), each tailored for specific use cases, preferences, or hardware. Some of the most popular distributions include:
 - Ubuntu: User-friendly, great community support, widely used for desktops and servers.
 - Debian: Known for stability and reliability; the base for many other distros (including Ubuntu).
@@ -19,6 +21,7 @@ Linux is open-source, so there are many different Linux distributions ("distros"
 - CentOS: Previously a free, enterprise-class distro based on Red Hat; now replaced by CentOS Stream.
 
 ### Linux CLI cheatsheet
+
 _Directory Operations_
 ```sh
 # Make directory
@@ -119,7 +122,9 @@ $ sudo passwd USERNAME
 $ usermod -a -G sudo USERNAME  # Append [-a] non-root user to sudoers group [-G]
 $ echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers  # Disable password request for sudoers group
 ```
+
 #### APT Package manager
+
 Some alternatives to APT (Advanced Package Tool) include: YUM, Pacman, DNF.
 ```sh
 # Managing system packages
@@ -158,6 +163,7 @@ $ apt list --upgradeable  # List upgradeable packages
     ```
 
 #### OpenSSH
+
 - Generated key pairs should be placed inside the `~/.ssh` directory.
 - The host machine should be configured with public key inside the `~/.ssh/authorized_keys` file.
 ```sh
@@ -186,7 +192,9 @@ $ scp -r LOCAL_DIR USERNAME@HOSTNAME:~/REMOTE/DIR  # Copy directory from local t
 $ apt install openssh-server  # Listens for incoming connection requests (usually on TCP port 22 on the host system) and responds to them
 $ apt install openssh-client  # Establishes secure and authenticated SSH connections to SSH servers
 ```
+
 #### `$PATH` environment variable
+
 The `$PATH` environment variable contains a colon-delimited list of directories that tells the shell which directories to search for executable files when you enter a command. The shell checks directories in order from left to right.
 
 ```sh
@@ -204,7 +212,9 @@ $ sudo vim /etc/paths         # macOS, but may be overwritten by system updates
 # Show executable path of a command
 $ which COMMAND
 ```
+
 #### systemd
+
 _Manage services_
 ```sh
 # Manage services using systemctl
@@ -262,6 +272,7 @@ $ gpg --delete-key RECIPIENT  # Delete public key
 ```
 
 #### Bash Vs Shell
+
 Bash (Bourne Again SHell) vs Shell
 `#!/bin/bash`
 `#!/bin/sh`
@@ -278,6 +289,7 @@ There are advantages to using bash as well. Its features make programming more c
 Follow this guide by Google https://google.github.io/styleguide/shellguide.html
 
 #### Exit status
+
 - `0`: an exit status of 0 is the best possible scenario, generally speaking. It tells you that your latest command or script executed successfully.
 - `1`: catchall for general errors.
 - `2`: misuse of shell built-ins (according to Bash documentation).
@@ -288,6 +300,7 @@ Follow this guide by Google https://google.github.io/styleguide/shellguide.html
 - `255`: exit status out of range, for instance `-1`.
 
 #### Output redirection
+
 ```sh
 # The standard output stream will be redirected to the file only, it will not be visible in the terminal. If the file already exists, it gets overwritten
 $ COMMAND > output.txt

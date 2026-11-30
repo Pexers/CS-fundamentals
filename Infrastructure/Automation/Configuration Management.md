@@ -6,9 +6,11 @@ Copyright &copy; 2025, Pexers (https://github.com/Pexers)
 > Work in progress.
 
 ## Configuration Management
+
 The process of maintaining systems, such as computer hardware and software, in a desired state. Configuration Management (CM) is also a method of ensuring that systems perform in a manner consistent with expectations over time.
 
 ### Ansible
+
 An infrastructure as Code tool. Enables to make changes on multiple machines at once using the "Control Station". Avoids the tedious time-consuming manual work of SSH to every machine one by one to do the same tasks over and over again.
 
 - Owned by RedHat
@@ -22,13 +24,16 @@ Both the playbook and inventory files are located in the **Ansible Management No
 </p>
 
 #### Ansible Tower
+
 It is a web-based solution that allows use for several different kinds of IT teams. Ansible Tower is the enterprise version of Ansible. It allows sysadmins to deploy all of the benefits of Ansible at scale. And, like Ansible, it integrates with a broad base of your existing technology infrastructure: networking, security, application deployment, storage, software development lifecycle processes, etc.
 
 #### Ansible Vs Puppet Vs Chef Vs Salt
+
 - Ansible in agentless, it only requires SSH installed. Salt, for instance, needs Python
 - Uses YAML instead of Ruby to define the state of the systems. Ruby is harder to interpret when compared to YAML.
 
 #### Components
+
 - Roles:
   - are 'reusable subsets of a play', mainly they group tasks and resources to accomplish a certain goal
   - self-contained portable units of ansible
@@ -50,6 +55,7 @@ If you are looking to add functionality to Ansible, you might wonder whether you
 - Modules are a type of plugin that execute automation tasks on a 'target' (usually a remote system). Modules work as standalone scripts that Ansible executes in their own process outside of the controller. Modules interface with Ansible mostly via JSON, accepting arguments and returning information by printing a JSON string to stdout before exiting. Unlike the other plugins (which must be written in Python), modules can be written in any language; although Ansible provides modules in Python and Powershell only.
 
 #### Inventory
+
 Inventory files define the managed nodes you automate with groups so you can run automation tasks on multiple hosts at the same time. Once your inventory is defined, you use patterns to select the hosts or groups you want Ansible to run against.
 
 The default location for this file is `/etc/ansible/hosts`. You can specify a different inventory file at the command line using the `-i <path>` option or in configuration using `inventory`.
@@ -98,6 +104,7 @@ To create parent/child relationships for groups:
 - in YAML format, use the `children:` entry.
 
 #### Playbooks
+
 We can have multiple Plays in the same Playbook. Each Play can define:
 _hosts_: used to identify what machines should run the tasks of a Play.
 _remote_user_: for instance `root`.
@@ -131,12 +138,14 @@ _Playbook file with a single Play, three tasks and one special task (handler)_
 Handlers are usually used to start, restart, reload and stop services on target nodes only when there is a change in the state of the task, and not when no change is made.
 
 #### Configuring SSH communication between Ansible hosts
+
 1. Install SSH server using `apt install openssh-server` or client using `apt install openssh-client`.
 2. Generate SSH key pair using `ssh-keygen`.
 3. Copy public key to the host and add it to the `authorized_keys` file using `ssh-copy-id -i ~/.ssh/id_rsa.pub USERNAME@IP_ADDRESS`.
 4. Check SSH connection and provide private key using `ssh USERNAME@IP_ADDRESS -i ~/.ssh/id_rsa`.
 
 #### Ansible CLI cheatsheet
+
 ```sh
 # Run a playbook
 $ ansible-playbook -i INVENTORY_FILE PLAYBOOK_FILE

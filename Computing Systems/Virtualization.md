@@ -14,6 +14,7 @@ There are many different types of virtualization:
 For the purposes of this document, we're going focus more on computer system's virtualization.
 
 ## Virtual Machines Vs Containers
+
 A **virtual machine** (VM) is a computer file, typically called an image, that behaves like another computer within a host computer. The mechanism behind it is capable of emulating system software (with its own guest OS, kernel, etc.), but also physical computer hardware (CPU cores, memory, disk space), and divide it into multiple separate computers (VMs). Therefore, it is considered a **hardware-level** virtualization.
 
 A **container** is defined as a standard unit of software that packages up code and all its dependencies so that the application can run quickly and reliably from one computing environment to another. However, containers do not come with a full operating system image, but instead with a very small subset of it. This mechanism is called _Containerization_, and it is defined as a form of **OS-level** virtualization through which applications are packaged in isolated environments (containers). Unlike VMs, containers share the **host's OS kernel**, usually a Linux kernel, but at the same time isolate the application processes from the rest of the system. This enables multiple workloads to run on a single OS kernel instance. Since they share the same kernel, they do not need to boot an entire new OS every startup.
@@ -58,6 +59,7 @@ _In summary:_
 Both containers and virtual machines will continue to have new use cases as enterprises seek to leverage the power of their infrastructure – or the cloud – in new ways to support heavy-duty application and networking workloads. Containers are an excellent choice for tasks with a short lifecycle and for deployment of microservices. Virtual machines have a longer lifecycle than containers, and are best used for longer periods of time. In short, containers are lighter weight, more rapid, and more maintainable than VMs. 
 
 ## Docker Engine
+
 The Docker Engine is an open source containerization technology for building and containerizing applications. Before Docker, an application was entirely tied to the machine/server it was running on. With Docker, we can now take this application and _contain it_ in a **docker image**, and redeployed it later in any other server to duplicate its functionality. Therefore, Docker's container-based platform allows for highly portable workloads.
 
 Docker also promotes the usage of microservices. Microservices decentralize packages and divide tasks into separate, stand-alone integrations that collaborate with each other. These are much easier to scale when compared to monoliths. Organizations can deploy multiple services or applications on a machine through containers while maintaining a degree of isolation between them.
@@ -67,6 +69,7 @@ Docker can fully run in WSL 2. This means that Linux containers can run natively
 **Docker Hub**: a hosted repository service provided by Docker for finding and sharing container images.
 
 ### Dockerfile
+
 Docker can build images automatically by reading the instructions from a Dockerfile. A Dockerfile is a text document that contains instructions for packaging an application into an image that can be run anywhere using Docker.
 
 Instruction are not case-sensitive. However, convention is for them to be UPPERCASE to distinguish them from arguments more easily. Docker runs instructions in a Dockerfile in order. A Dockerfile must begin with a `FROM` instruction. The `FROM` instruction specifies the _parent image_ from which you are building. Commands that are less likely to change should be placed higher on the Dockerfile.
@@ -87,6 +90,7 @@ ENTRYPOINT ["node", "server.js"]
 Take a look at the official [docs](https://github.com/docker-library/official-images) to find out about the best practices when writing a Dockerfile.
 
 #### Multi-stage builds
+
 One of the most challenging things about building images is keeping the image size down. Each `RUN`, `COPY`, and `ADD` instruction in the Dockerfile adds a layer to the image, and you need to remember to clean up any artifacts you don't need before moving on to the next layer.
 
 With multi-stage builds, we can use multiple `FROM` statements in a Dockerfile. Each `FROM` instruction can use a different base, and each of them begins a new stage of the build. We can selectively copy artifacts from one stage to another, leaving behind everything we don't want in the final image. 
@@ -211,6 +215,7 @@ services:
 - _depends_on_: sets the order in which services must start and stop.
 
 ### Configuring a static IPv4 for containers
+
 Do not forget to *prune* any existing networks before creating the new one.
 ```yaml
 calculator:
@@ -228,6 +233,7 @@ networks:
 ```
 
 ### Docker CLI cheatsheet
+
 _Manage images_
 ```sh
 # Build and tag an image from a Dockerfile
@@ -330,7 +336,9 @@ sleep infinity
 tail -f /dev/null
 while true; do sleep 1; done
 ```
+
 ### Docker Compose CLI cheatsheet
+
 _Manage Docker Compose containers_
 ```sh
 # Build docker images defined in docker-compose.yaml
@@ -348,7 +356,9 @@ $ docker compose up --force-recreate --build
 # Push images defined in docker-compose.yaml quietly
 $ docker compose push --quiet
 ```
+
 ### Docker Buildx CLI cheatsheet
+
 ```sh
 # Create buildx driver
 $ docker buildx create --name multi-arch-builder --platform linux/amd64,linux/arm64
@@ -364,6 +374,7 @@ $ docker buildx build --tag IMAGE --push ./ --platform linux/amd64,linux/arm64
 ```
 
 ## Python Virtual Environment
+
 1. Install required packages
     ```sh
     $ brew install virtualenv virtualenvwrapper

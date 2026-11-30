@@ -36,6 +36,7 @@ Data serialization languages are formats used to encode data structures or objec
 
 
 ### BSON Example
+
 BSON is a binary format, but its structure is similar to JSON. Example (conceptual):
 ```
 {
@@ -47,6 +48,7 @@ BSON is a binary format, but its structure is similar to JSON. Example (conceptu
 Actual BSON is not human-readable, but tools like MongoDB use this structure internally.
 
 ### JSON Example
+
 ```json
 {
 	"name": "John Doe",
@@ -56,6 +58,7 @@ Actual BSON is not human-readable, but tools like MongoDB use this structure int
 ```
 
 ### Protocol Buffers Example
+
 Protocol Buffers require a schema definition. Example schema and data:
 
 **Schema (person.proto):**
@@ -69,6 +72,7 @@ message Person {
 ```
 
 ### TOML Example
+
 ```toml
 name = "John Doe"
 age = 30
@@ -76,6 +80,7 @@ languages = ["Python", "JavaScript", "Go"]
 ```
 
 ### XML Example
+
 ```xml
 <person>
 	<name>John Doe</name>
@@ -89,6 +94,7 @@ languages = ["Python", "JavaScript", "Go"]
 ```
 
 ### YAML Example
+
 YAML documents start with three dashes (`---`), indicating the beginning of a new document. YAML supports multiple documents in a single file, separated by these dashes.
 
 ```yaml

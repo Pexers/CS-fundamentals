@@ -21,6 +21,7 @@ The fallacies are:
 8. The network is homogeneous.
 
 ## CAP Theorem
+
 - Consistency: what you read and write sequentially is what is expected (remember the gotcha with the database replication a few paragraphs ago?)
 - Availability: the whole system does not die — every non-failing node always returns a response.
 - Partition Tolerant: the system continues to function and uphold its consistency/availability guarantees in spite of network partitions

@@ -5,11 +5,13 @@ Copyright &copy; 2025, Pexers (https://github.com/Pexers)
 Algorithms are widely used throughout all areas of mathematics and computer science. An algorithm is a set of well-defined instructions to solve a particular problem. They are also used as specifications for performing data processing and play a major role in automated systems.
 
 ## Big-O Notation
+
 Big-O notation is a formal expression of an algorithm's complexity in relation to the growth of the input size. Hence, it is used to rank algorithms based on their performance with large inputs.
 
 We can express it as the _best_, _average_, and _worst-case_ complexity of an algorithm. Most discussions of Big-O focus on the "upper-bound" complexity of an algorithm, that is, the worst-case.
 
 ### Time complexity
+
 It's hard to pin down the exact runtime of an algorithm. It depends on the speed of the processor, what else the computer is running, etc. So instead of talking about the runtime directly, we use the Big-O notation to talk about _how quickly the runtime grows_.
 
 | Notation<br><sup>:arrow_down:+Time</sup></br> |     Meaning      | Description                                                                                                                                                                                                                                                                                                                                                                        |
@@ -26,6 +28,7 @@ It's hard to pin down the exact runtime of an algorithm. It depends on the speed
 </p>
 
 #### _Calculation_
+
 - **Dropping constants**. The below code snippet takes _O(1 + n/2 + 100)_ time to complete, but we simplify it to _O(n)_.
 ```java
 public static void printStuff(int[] items) {
@@ -72,9 +75,11 @@ public static void printTwoArrays(int[] arr1, int[] arr2) {
 ```
 
 ### Space complexity
+
 Sometimes we want to optimize code for using less memory, in addition to using less runtime. Talking about space complexity, or memory cost, is very similar to talking about time cost. We simply look at the total size of any new variables we're allocating with respect to the size of the input.
 
 #### _Calculation_
+
 | Data&nbsp;type<br><sup>:arrow_down:+Size</sup></br> | Size    | Description                                                                            |
 | :-------------------------------------------------: | ------- | -------------------------------------------------------------------------------------- |
 |                      `boolean`                      | 1 bit   | Stores true or false values.                                                           |
@@ -96,7 +101,9 @@ public static int sumArray(int[] array) {  // 4B*n
 	return sum;
 }
 ```
+
 #### Java memory allocation: _Heap Vs Stack_
+
 If we have a variable which is intended to outlive the execution of the method that created it, it needs to be on the _heap_. This applies both to primitive and non-primitive data types.
 
 If a variable is intended to go out of scope shortly after its creation – say, at the end of the method in which it's created, or even earlier – then it's appropriate for that variable to be created on the _stack_. Local variables and method arguments fit this criterion; if they are primitives, the actual value will be on the _stack_, and if they are references to the object (but not the object itself) it will be on the _stack_ as well.
@@ -121,7 +128,9 @@ public class Memory {
 	}  // Method block becomes free in Stack
 }
 ```
+
 #### Recursive Vs Iterative solutions
+
 Recursion is usually more expensive (slower/more memory) than Iteration since all function calls must be stored in a _stack_ to allow the _return_ back to the caller functions. In many cases, memory has to be allocated and copied to implement scope isolation.
 
 The main reasons to use Recursion are:
@@ -130,13 +139,16 @@ The main reasons to use Recursion are:
 - Recursion is closely related to the term of _reduction_, which plays a central role in many algorithms and in computer science in general.
 
 ## Searching Algorithms
+
 The searching algorithms are used to search or find one or more than one element from a dataset. Searching may be sequential or not. If the data in the dataset are **random**, then we need to use sequential searching. Otherwise we can use other different techniques to reduce complexity.
 
 ### Linear Search
+
 <sup>**Time complexity**: _O(n)_</sup>  
 Linear Search is the simplest algorithm employed to search for an element in a data collection. It examines each element until it finds a match, starting from the beginning of the collection until the end. Hence, it is defined as a sequential search algorithm.
 
 ### Binary Search
+
 <sup>**Time complexity**: _O(log n)_ || **Space complexity**: _O(1)_ – iterative Or _O(log n)_ – recursive</sup>  </sup>  
 Binary Search is a searching algorithm used in **sorted arrays** by repeatedly dividing the search interval in half. The idea of the algorithm is to take advantage of the sorted property and reduce the time complexity of the linear search. 
 
@@ -176,6 +188,7 @@ public static int binarySearch(int arr[], int left, int right, int target) {
 The space complexity of Binary Search, without considering inputs, is _O(1)_ in the iterative approach, while for the recursive implementation is _O(log n)_, due to the need for extra function calls.
 
 ### Breadth-First Search (BFS)
+
 <sup>**Time complexity**: _O(n)_ || **Space complexity**: _O(n)_</sup>  
 A method for exploring a **tree or graph**. In a BFS, we first explore all the nodes one step away, then all the nodes two steps away, etc. In a tree, this is, we first walk through all nodes on the same level before moving on to the next level.
 
@@ -216,12 +229,15 @@ public static Node breadthFirstSearchIter(Node root, int target) {
 Because the Queue uses the FIFO method, the loop only starts verifying the children of a certain node once all the other neighbor nodes on the same level have been verified, that is, removed from the queue.
 
 #### _Strengths_
+
 - BFS will find the shortest path between the starting point and any other reachable node
 
 #### _Weaknesses_
+
 - BFS on a binary tree generally requires more memory than DFS.
 
 ### Depth-First Search (DFS)
+
 <sup>**Time complexity**: _O(n)_ || **Space complexity**: _O(n)_ – iterative Or _O(h)_ – recursive, where _h_ is the maximum tree depth</sup>  
 A method for exploring a **tree or graph**. In a DFS, we go as deep as possible down one path before backing up and trying a different one.
 
@@ -277,14 +293,18 @@ public static void depthFirstSearchIter(Node root) {
 }
 ```
 In-order, Pre-order, and Post-order transversal algorithms for the iterative approach differ between them.
+
 #### _Strengths_
+
 - DFS on a binary tree generally requires less memory than BFS.
 - DFS can be easily implemented with recursion.
 
 #### _Weaknesses_
+
 - DFS doesn't necessarily find the shortest path to a node, while BFS does.
 
 ## Sorting Algorithms
+
 A sorting algorithm is used to arrange elements of an array/list in a specific order.
 
 |                |          Best          |        Average         |       Worst-case       |
@@ -299,6 +319,7 @@ A sorting algorithm is used to arrange elements of an array/list in a specific o
 <sup>_Quick Sort tends to be the fastest in most cases, explained below*_</sup>
 
 ### Selection / Bubble / Insertion Sort
+
 - **Selection Sort**. Works by repeatedly selecting the next-smallest element from the unsorted array and moving it to the front.
 <p align="center">
   <img src="https://user-images.githubusercontent.com/47757441/211066328-a80139a7-c2cf-4d45-811b-8f4bba20e501.png" width="275">
@@ -315,7 +336,9 @@ A sorting algorithm is used to arrange elements of an array/list in a specific o
 </p>
 
 All three algorithms have a quadratic worst-case time complexity and hence work slowly on large datasets.
+
 ### Heap / Merge / Quick Sort
+
 - **Heap Sort**. Similar to Selection Sort, where we repeatedly select the largest item and move it to the end of the array. The main difference is that instead of scanning through the entire array to find the largest item, we convert the array into a _max-heap_ to speed things up. A _max-heap_ is a complete binary tree in which the value of each internal node is greater than or equal to the values of its children.  
 <sup>_No need to know Heap Sort by heart_</sup>
 
@@ -414,6 +437,7 @@ private static void swap(int[] arr, int i, int j) {
 Quick Sort and Merge Sort are examples of **_divide-and-conquer_** algorithms, they decompose a complex problem into smaller sub-parts, where a defined solution is applied recursively to each sub-part. Each sub-part is then solved separately, and the solutions are recombined to solve the original problem. 
 
 #### Why is Quick Sort usually faster in practice?
+
 The secret of Quick Sort is that it almost doesn't do unnecessary element swaps, which are time consuming. With Heap Sort, even when the data is already sorted, the algorithm will swap 100% of the elements to sort the array. With Merge Sort, it's even worse, we write 100% of elements in a secondary array, and write it back in the original one, even if the data is already sorted.
 
 Quick Sort's performance is mainly dependent on the pivot selection algorithm. Ideally, the pivot should be picked randomly. In the above implementation, we opt for using the middle element of the array as the pivot.

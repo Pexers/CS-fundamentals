@@ -6,11 +6,13 @@ Copyright &copy; 2025, Pexers (https://github.com/Pexers)
 > Work in progress.
 
 ### Jenkins
+
 Jenkins is an open source automation platform which enables developers to reliably build, test, and deploy their software using pipelines. It's not limited to creating pipelines for code, it can be used to automate any task, such as running Bash and Python scripts as well as Ansible playbooks.
 
 Jenkins provides a web GUI where we can create jobs and customize all the functionality that we want, such as Source Control Management (SCM), pre/post build actions, as well as build triggers. We can run tasks on demand by clicking a button, or have them triggered automatically via webhooks.
 
 #### Running Jenkins system
+
 Jenkins' source code is mostly Java, with a few Groovy, Ruby, and Antlr files. We  can run the Jenkins WAR standalone or as a servlet in a Java application server such as Tomcat. In either case, it produces a web user interface and accepts calls to its REST API. 
 
 The recommended way to install Jenkins is though Docker. The Docker image to use is the official `jenkins/jenkins` image from the Docker Hub repository. This image contains the current Long-Term Support (LTS) release of Jenkins (which is production-ready). However this image doesn't have docker CLI inside it and is not bundled with frequently used Blue Ocean plugins and features. 
@@ -31,6 +33,7 @@ $ docker build -t myjenkins-blueocean:TAG .
 - Any type of build tools should be installed on Agents. Agents are going to be the work horses that run builds.
 
 #### Setting up agents
+
 TODO:
 **Menu**: _Dashboard :arrow_right: Manage Jenkins :arrow_right: Manage Nodes and Clouds_.
 - _Permanent Agent_:
@@ -45,6 +48,7 @@ Specifications to consider when setting up Jenkins Slaves Cloud Agents:
 
 
 #### Pipeline syntax
+
 A Pipeline can be created in one of the following ways:
 - Through Blue Ocean: after setting up a Pipeline project in Blue Ocean, the Blue Ocean UI helps you write the Pipeline's Jenkinsfile and commit it to source control.
 - Through the classic UI: you can enter a basic Pipeline directly in Jenkins through the classic UI.

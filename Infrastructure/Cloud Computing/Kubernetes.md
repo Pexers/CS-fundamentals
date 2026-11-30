@@ -6,11 +6,13 @@ Copyright &copy; 2025, Pexers (https://github.com/Pexers)
 > Work in progress.
 
 ## Kubernetes
+
 Often misunderstood as a choice between one or the other, Kubernetes and Docker are different yet complementary technologies for running containerized applications. Docker is not an alternative to Kubernetes, the difference relates to the role each play in containerizing and running applications. Kubernetes, also known as _kube_ or _K8s_, is not a container engine software, per se, but rather a **container orchestrator**.
 
 Originally designed by Google, Kubernetes provides automated container orchestration, improves reliability and reduces the time and resources attributed to daily operations. 
 
 ### Kubernetes components
+
 _In summary_:
 > A Kubernetes **Cluster** consists of a set of worker machines, called **Nodes**, that run containerized applications. Every Cluster has at least one worker Node.
 >
@@ -40,6 +42,7 @@ In Google Kubernetes Engine (GKE), we can create Clusters using one of the follo
 - _Standard_: provides advanced configuration flexibility over the Cluster's underlying infrastructure. For Clusters created using the Standard mode, the customer determines the configurations needed for production workloads.
 
 ### Kubernetes objects
+
 Persistent entities in the Kubernetes system. Kubernetes uses these entities to represent the state of the Cluster, and are expressed using the **YAML format**.
   - **Deployment**: is a specialized term in the context of Kubernetes. It doesn't necessarily refer to the deployment of applications or services. Rather, a deployment is a file that defines a Pod's desired behavior or characteristics. It provides a way to communicate the desired state to Kubernetes deployments, and the controller works on changing the present state into the desired state. Deployment is a higher-level concept that manages ReplicaSets and provides declarative updates to Pods along with a lot of other useful features. Therefore, it is recommend using Deployments instead of directly using ReplicaSets, unless a custom update orchestration is required.
     ```yaml
@@ -134,6 +137,7 @@ Persistent entities in the Kubernetes system. Kubernetes uses these entities to 
   - **Job**: creates one or more Pods and will continue to retry execution of the Pods until a specified number of them successfully terminate. As Pods successfully complete, the Job tracks the successful completions. When a specified number of successful completions is reached, the task (ie, Job) is complete. Deleting a Job will clean up the Pods it created. It can also be used to run multiple Pods in parallel.
 
 #### Init containers
+
 An init container is a type of container that has a few modified operational behavior and rules. One of the most dominant features is that init containers are started and terminated before application containers, and they must run to completion with success. They specifically exist for initializing the workload environment.
 
 In smaller systems, we could add the script to the existing application container image. However this isn't ideal as it adds another responsibility to the image. We may even have several distinct stages to complete, each with their own dependencies and relationships. Adding all these single-use operations to the main container image can quickly create bloated complexity that's hard to maintain.
@@ -145,6 +149,7 @@ Use-cases:
 TODO: ConfigMap and Secrets.
 
 ### Kubernetes patterns
+
 TODO: Work in progress
 **Note**: Read "_O'Reilly: Kubernetes patterns for designing cloud-native apps_" for a more complete list of K8s patterns.
 - **Foundational patterns**: cover the core concepts of Kubernetes. These patterns are the underlying principles and practices for building container-based cloud-native applications.
@@ -160,12 +165,14 @@ TODO: Work in progress
   - _Sidecar_: describes how to extend and enhance the functionality of a pre-existing container without changing it. This pattern is one of the fundamental container patterns that allows single-purpose containers to cooperate closely together.
 
 ### Kubernetes autoscaling
+
 Kubernetes lets us automate many management tasks, including provisioning and scaling. Instead of manually allocating resources, we can create automated processes that save time, lets us respond quickly to peaks in demand, and conserve costs by scaling down when resources are not needed.
 - **Horizontal Pod Autoscaling (HPA)**: automatically updates a workload resource (such as a Deployment or StatefulSet), with the aim of automatically scaling the workload to match demand. Kubernetes already does this automatically, but can be configured. Each Pod is meant to run a single instance of a given application. If you want to scale your application horizontally (to provide more overall resources by running more instances), you should use multiple Pods, one for each instance. In Kubernetes, this is typically referred to as replication. Replicated Pods are usually created and managed as a group by a workload resource and its controller.
 - **Vertical Pod Autoscaling (VPA)**: TODO:
 - **Cluster Autoscaling**: TODO: scales the overall cluster size. Adds extra machines that pods can run on.
 
 ### Kubernetes tenants
+
 When discussing multi-tenancy in Kubernetes, there is no single definition for a "tenant". Rather, the definition of a tenant will vary depending on whether multi-team or multi-customer tenancy is being discussed.
 
 In multi-team usage, a tenant is typically a team, where each team typically deploys a small number of workloads that scales with the complexity of the service. However, the definition of "team" may itself be fuzzy, as teams may be organized into higher-level divisions or subdivided into smaller teams.
@@ -173,6 +180,7 @@ In multi-team usage, a tenant is typically a team, where each team typically dep
 By contrast, if each team deploys dedicated workloads for each new client, they are using a multi-customer model of tenancy. In this case, a "tenant" is simply a group of users who share a single workload. This may be as large as an entire company, or as small as a single team at that company.
 
 ### Kubectl CLI cheatsheet
+
 Kubernetes provides a command line tool for communicating with a Kubernetes Cluster's Control Plane, using the Kubernetes API, named _kubectl_ (Kubernetes Control).
 
 _Syntax_
@@ -258,6 +266,12 @@ $ kubectl cluster-info dump --output-directory=/path/to/cluster-state
 ```
 _Other_
 ```sh
+# Check authenticated account
+$ kubectl auth whoami
+
+# Check permissions on a certain namespace
+$ kubectl auth can-i --list -n NAMESPACE
+
 # Display the Kubernetes version running on the client and server
 $ kubectl version
 ```

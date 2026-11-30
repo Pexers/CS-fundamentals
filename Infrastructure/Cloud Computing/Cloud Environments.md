@@ -6,6 +6,7 @@ Copyright &copy; 2025, Pexers (https://github.com/Pexers)
 > Work in progress.
 
 ### IaaS Vs PaaS Vs FaaS Vs SaaS
+
 - **IaaS**: Infrastructure as a service, or IaaS, delivers on-demand infrastructure resources to organizations via the cloud, such as compute, storage, networking, and virtualization. Customers don’t have to manage, maintain, or update their own data center infrastructure, but are responsible for the operating system, middleware, virtual machines, and any apps or data.
     - Some examples of IaaS are: AWS, Microsoft Azure, GCE (Google Compute Engine).
 - **PaaS**: Platform as a service, or PaaS, delivers and manages all the hardware and software resources to develop applications through the cloud. Developers and IT operations teams can use PaaS to develop, run, and manage applications without having to build and maintain the infrastructure or platform on their own. Customers still have to write the code and manage their data and applications, but the environment to build and deploy apps is managed and maintained by the cloud service provider.
@@ -20,20 +21,24 @@ Copyright &copy; 2025, Pexers (https://github.com/Pexers)
 </p>
 
 ### Cloud computing types
+
 - Public cloud: delivered via the internet and shared across organizations.
 - Private cloud: dedicated solely to your organization.
 - Hybrid cloud: any environment that uses both public and private clouds.
 
 ### Virtual Private Cloud (VPC)
+
 A **Virtual Private Cloud (VPC)** is a secure, isolated environment within a public cloud, allowing organizations to run code, store data, and host applications with the privacy and control of a private cloud, but with the scalability and flexibility of public cloud infrastructure. VPCs are widely used to balance security requirements with the benefits of cloud computing.
 
 #### Key Features of a VPC
+
 - **Isolation:** VPC resources are logically separated from other tenants in the public cloud.
 - **Customizable Networking:** Users can define their own IP address ranges, subnets, route tables, and network gateways.
 - **Security Controls:** Integration with firewalls, security groups, and access control lists to restrict inbound and outbound traffic.
 - **Hybrid Connectivity:** Ability to connect on-premises infrastructure securely to the VPC via VPN or dedicated connections.
 
 #### How Is a VPC Isolated Within a Public Cloud?
+
 A VPC uses several networking technologies to ensure isolation and security:
 
 - **Subnets:** Subnets divide the VPC’s IP address range into smaller segments. Private subnets are not accessible from the public internet, while public subnets can be reached externally.
@@ -43,5 +48,6 @@ A VPC uses several networking technologies to ensure isolation and security:
 A typical VPC setup includes dedicated subnets and VLANs accessible only by the VPC owner. The customer connects to their VPC via VPN, so data in transit remains private and protected from other public cloud users.
 
 #### Subnet Types
+
 - **Public Subnet:** Accessible from the internet, typically used for web servers or resources that need external access.
 - **Private Subnet:** Only accessible from within the VPC, used for databases or internal services.

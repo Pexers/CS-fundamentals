@@ -46,13 +46,17 @@ If you have questions about which type of network is right for your organization
 ----
 
 ### PON Network Structure
+
 TODO:
+
 #### OLT Vs ONT/ONU Vs ONR
+
 Optical Line Terminal (OLT) - where fiber comes from (MEO)
 Optical Network Terminal (ONT) or Optional Network Unit (ONU) - device that receives the fiber (UFiber NanoG).
 Optical Network Router (ONR) - MEO Router
 
 ## Forward Proxy vs. Reverse Proxy
+
 A forward proxy, often simply called a proxy, proxy server, or web proxy, is a server that sits in front of a group of client machines. When those computers make requests to sites and services on the Internet, the proxy server intercepts those requests and communicates with web servers on behalf of those clients, like a middleman.
 - Protect identity online: in some cases, regular Internet users simply desire increased anonymity online, but in other cases, Internet users live in places where the government can impose serious consequences to political dissidents. Criticizing the government in a web forum or on social media can lead to fines or imprisonment for these users. If one of these dissidents uses a forward proxy to connect to a website where they post politically sensitive comments, the IP address used to post the comments will be harder to trace back to the dissident. Only the IP address of the proxy server will be visible.
 - Avoid institutional browsing restrictions: some governments, schools, and other organizations use firewalls to give their users access to a limited version of the Internet. A forward proxy can be used to get around these restrictions, as they let the user connect to the proxy rather than directly to the sites they are visiting.
@@ -70,6 +74,7 @@ A reverse proxy is a server that sits in front of web servers and forwards clien
 </p>
 
 ### Why is it called 'reversed' proxy?
+
 While a forward proxy proxies on **behalf of clients** (or requesting hosts), a reverse proxy proxies **on behalf of servers**. In forward we protect the clients, while in reverse, we're protecting the servers.
 
 **NGINX cheatsheet**
@@ -78,4 +83,5 @@ $ nginx -t && nginx -s reload
 ```
 
 ### Forward Proxy vs VPN
+
 A VPN and proxy server both mask the IP address. But a VPN will also encrypt the data you send and receive, something that a proxy server doesn't do. If you are already using a VPN, then, connecting to a website or app through a proxy server would be an unnecessary step.

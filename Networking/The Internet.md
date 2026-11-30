@@ -10,6 +10,7 @@ The Internet is a vast, sprawling collection of networks that connect to each ot
 Since computers connect to each other within networks and these networks also all connect with each other, one computer can talk to another computer in a faraway network thanks to the Internet. This makes it possible to rapidly exchange information between computers across the world.
 
 #### Physical infrastructure
+
 A lot of different kinds of hardware and infrastructure go into making the Internet work for everyone. Some of the most important types include the following:
 
 - **Routers**: forward packets to different computer networks based on their destination. Routers are like the traffic cops of the Internet, making sure that Internet traffic goes to the right networks.
@@ -24,6 +25,7 @@ Consider this document. In order for you to see it, it was sent over the Interne
 5. _HTTP response_: A server transmitted the content in the form of HTML, CSS, and JavaScript code, broken up into a series of data packets. Once your device received the packets and verified it had received all of them, your browser interpreted the HTML, CSS, and JavaScript code contained in the packets to render this document.
 
 #### Public Vs Private IP Addresses
+
 The main difference between public and private IP addresses is how far they reach, and what they're connected to. A public IP address identifies you to the wider internet so that all the information you're searching for can find you. A private IP address is used within a private network to connect securely to other devices within that same network.
 <p align="center">
   <img src="https://user-images.githubusercontent.com/47757441/222959414-c82ad031-6768-4665-aa87-17617ea7f84f.png" width="400">
@@ -40,6 +42,7 @@ The main difference between public and private IP addresses is how far they reac
 | Any number not included in the reserved private IP address range.</br>Example: 8.8.8.8 | Class A: 10.0.0.0 — 10.255.255.255</br>Class B: 172.16.0.0 — 172.31.255.255</br>Class C: 192.168.0.0 — 192.168.255.255</br>Example: 10.11.12.13 |
 
 ## URI vs URL vs Domain
+
 - **URI** (Uniform Resource Identifier): any identifier of a specific resource of the internet. Like a page, or book, or a document.
 - **URL** (Uniform Resource Locator): a type of URI, that not only identifies a resource but also provides a way to access it through a scheme (protocol).
 - **Domain**: the core part of a web address that identifies the website. It serves as an easy-to-remember alias for an IP address.

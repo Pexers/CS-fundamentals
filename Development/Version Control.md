@@ -5,6 +5,7 @@ Copyright &copy; 2025, Pexers (https://github.com/Pexers)
 Version control, also known as source control, is the practice of tracking and managing changes to software code. Using version control software is a best practice for high performing software and DevOps teams. Version control also helps developers move faster and allows software teams to preserve efficiency and agility as the team scales to include more developers.
 
 ## Git
+
 Git is a free and open-source distributed version control system, which is designed to handle everything from small to very large projects with speed and efficiency.
 
 It's important to remember that **GitHub is not Git**. GitHub is just a hosting service. There are many other companies who offer hosting services that do the same thing as GitHub, such as GitLab and Bitbucket.
@@ -15,6 +16,7 @@ In Git, the workflow is mainly divided into three areas:
 - **Git Repository**: It is basically where you perform all the changes that need to be made i.e. perform commits to branch, checkout branch, make changes etc.
 
 ## Commit message convention
+
 Following the Conventional Commits Specification (https://www.conventionalcommits.org/)
 The commit message should be structured as follows:
 ```sh
@@ -51,6 +53,7 @@ Types (based on the Angular convention)
 
 
 #### Daily Git Workflow
+
 1. Pull changes from main branch before start working on a new feature using `git pull`.
 2. See what changes were made using `git log` or `git show COMMIT_SHA` to see the details.
 3. Create a new branch for the feature using `git checkout -b BRANCH`.
@@ -65,6 +68,7 @@ Types (based on the Angular convention)
         - Create a Pull Request on a management tool, such as GitHub, so that it can be validated and merged into the code base.
 
 ### Git CLI cheatsheet
+
 Some definitions:
 - The `origin` is an alias on your system for a particular remote repository. It's not actually a property of that repository.
 - A _Upstream Branch_ is a remote branch.

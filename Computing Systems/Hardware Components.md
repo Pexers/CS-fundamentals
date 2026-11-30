@@ -3,6 +3,7 @@
 Copyright &copy; 2025, Pexers (https://github.com/Pexers)
 
 ## CPU (Central Processing Unit)
+
 The CPU is the primary component of a computer that performs most of the processing. Often referred to as the "brain" of the computer.
 
 - **Key features**:
@@ -14,6 +15,7 @@ The CPU is the primary component of a computer that performs most of the process
 - **Popular manufacturers**: Intel, AMD, ARM
 
 ## Motherboard
+
 The main circuit board that connects all components of a computer system.
 
 - **Key components**:
@@ -24,6 +26,7 @@ The main circuit board that connects all components of a computer system.
   - **Form factors**: ATX, Micro-ATX, Mini-ITX (different sizes)
 
 ## RAM (Random Access Memory)
+
 Temporary high-speed memory that stores data the CPU is actively using.
 
 - **Characteristics**:
@@ -34,6 +37,7 @@ Temporary high-speed memory that stores data the CPU is actively using.
   - **Channels**: Single, dual, quad-channel configurations for increased bandwidth
 
 ## ROM (Read-Only Memory)
+
 Non-volatile memory that stores data permanently (or semi-permanently), even when power is turned off.
 
 - **Characteristics**:
@@ -42,7 +46,9 @@ Non-volatile memory that stores data permanently (or semi-permanently), even whe
   - **Stores firmware and low-level code** used to start and configure hardware
 
 ## Storage Devices
+
 ### HDD (Hard Disk Drive)
+
 - **Mechanical storage** using magnetic platters and moving read/write heads
 - Higher capacity for lower cost
 - Slower access times (5-10ms)
@@ -50,6 +56,7 @@ Non-volatile memory that stores data permanently (or semi-permanently), even whe
 - Typical capacities: 1TB to 20TB
 
 ### SSD (Solid State Drive)
+
 - **Flash memory-based** storage with no moving parts
 - Faster access times (<0.1ms)
 - More durable and energy-efficient
@@ -58,6 +65,7 @@ Non-volatile memory that stores data permanently (or semi-permanently), even whe
 - Types: SATA, NVMe (much faster)
 
 ### Optical Drives (CD/DVD/Blu-Ray)
+
 Devices that read and sometimes write to optical discs.
 
 - **Types**:
@@ -68,6 +76,7 @@ Devices that read and sometimes write to optical discs.
 - **Uses**: Less common in modern systems as digital distribution becomes standard
 
 ## PSU (Power Supply Unit)
+
 Converts AC power from wall outlets to DC power for computer components.
 
 - **Specifications**:
@@ -77,6 +86,7 @@ Converts AC power from wall outlets to DC power for computer components.
   - **Modularity**: Non-modular, semi-modular, fully-modular (detachable cables)
 
 ## GPU (Graphics Processing Unit)
+
 Specialized processor designed to accelerate graphics rendering.
 
 - **Uses**:
@@ -92,16 +102,19 @@ Specialized processor designed to accelerate graphics rendering.
   - **Popular manufacturers**: NVIDIA, AMD, Intel
 
 ## Cooling Systems
+
 - **Air cooling**: Heat sinks and fans
 - **Liquid cooling**: Closed-loop or custom water cooling systems
 - **Passive cooling**: Heat sinks without fans for silent operation
 
 ## Input/Output Devices
+
 - **Peripherals**: Keyboard, mouse, monitors
 - **Ports**: USB, HDMI, DisplayPort, Ethernet, audio jacks
 - **Expansion cards**: Sound cards, capture cards, network adapters
 
 ## Network Hardware
+
 - **Network Interface Card (NIC)**: Built into most motherboards
 - **Wi-Fi adapters**: For wireless connectivity
 - **Bluetooth modules**: For connecting to Bluetooth peripherals
