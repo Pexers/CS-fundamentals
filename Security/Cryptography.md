@@ -21,10 +21,10 @@ Common algorithms: **AES** (Advanced Encryption Standard), the most widely used,
 
 ## Asymmetric Encryption
 
-Asymmetric encryption, also known as public-key cryptography, uses two different keys to encrypt communications between two parties. It is the foundation of protocols such as TLS (see [Web Security](./Web%20Security.md#https)), SSH and GPG.
+Asymmetric encryption, also known as public-key cryptography, uses a pair of keys: one public and one private. It's the foundation of protocols such as TLS (see [Web Security](./Web%20Security.md#https)), SSH and GPG.
 
-- **Private key**: controlled by its owner and kept, as the name suggests, private. For instance, on a website it lives on the web server and is used to decrypt information encrypted by the public key.
-- **Public key**: available to everyone who wants to interact with the owner in a way that's secure. Information that's encrypted by the public key can only be decrypted by the private key.
+- **Private key**: kept secret by its owner. It decrypts data encrypted with the public key and creates digital signatures. For instance, a web server uses its private key to prove its identity during the TLS handshake.
+- **Public key**: shared with everyone who wants to communicate securely with the owner. Data encrypted with the public key can only be decrypted with the matching private key.
 
 Asymmetric encryption solves the key distribution problem, but it's much slower than symmetric encryption. That's why protocols like TLS use **hybrid encryption**: asymmetric cryptography is used to authenticate the server and agree on a shared secret key, and then symmetric encryption (e.g., AES) is used for the rest of the communication.
 
@@ -47,7 +47,7 @@ Hashes are used to verify the integrity of files and messages, in digital signat
 
 ### Password hashing
 
-Passwords should never be stored in plain text or encrypted, but hashed. Since general-purpose hash functions are designed to be fast, they make brute force attacks easy, so passwords should use slow, dedicated algorithms such as **Argon2**, **bcrypt** or **scrypt**, combined with a **salt**: a random value added to each password before hashing, so that identical passwords produce different hashes and precomputed tables (_rainbow tables_) become useless.
+Passwords should be hashed, never stored in plain text or encrypted. General-purpose hash functions are designed to be fast, which makes brute force attacks easy. Passwords should instead use slow, dedicated algorithms such as **Argon2**, **bcrypt** or **scrypt**, combined with a **salt**: a random value added to each password before hashing. Salts make identical passwords produce different hashes, and make precomputed tables (_rainbow tables_) useless.
 
 ## Digital Signatures
 
@@ -66,10 +66,21 @@ A public key alone doesn't prove who it belongs to. A **digital certificate** (X
 GPG (GNU Privacy Guard) is an implementation of the OpenPGP standard used to encrypt, decrypt and sign data.
 
 ```sh
-$ gpg --list-keys  # List all keys
-$ gpg --generate-key --batch <(echo 'Key-Type: 1'; echo 'Name-Real: REAL_NAME'; echo 'Name-Email: RECIPIENT'; echo '%no-protection')  # Generate passwordless key pair
-$ gpg --encrypt --output ENCRYPTED_FILE.gpg --batch --yes --recipient RECIPIENT FILE  # Encrypt file using key
-$ gpg --decrypt --yes --output FILE ENCRYPTED_FILE.gpg  # Decrypt GPG file
-$ gpg --delete-secret-key RECIPIENT  # Delete private key
-$ gpg --delete-key RECIPIENT  # Delete public key
+# List all keys
+$ gpg --list-keys
+
+# Generate a key pair without a passphrase
+$ gpg --generate-key --batch <(echo 'Key-Type: 1'; echo 'Name-Real: REAL_NAME'; echo 'Name-Email: RECIPIENT'; echo '%no-protection')
+
+# Encrypt a file with the recipient's public key
+$ gpg --encrypt --output ENCRYPTED_FILE.gpg --batch --yes --recipient RECIPIENT FILE
+
+# Decrypt a GPG file
+$ gpg --decrypt --yes --output FILE ENCRYPTED_FILE.gpg
+
+# Delete a private key
+$ gpg --delete-secret-key RECIPIENT
+
+# Delete a public key
+$ gpg --delete-key RECIPIENT
 ```

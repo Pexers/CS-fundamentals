@@ -2,29 +2,55 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-Docker is the most popular container engine. For the concepts behind containerization and how containers compare to virtual machines, see [Virtualization](../../Computing%20Systems/Virtualization.md).
+A container engine builds images and runs containers on a single host. Docker is the most popular one. For the concepts behind containerization and how containers compare to virtual machines, see [Virtualization](../../Computing%20Systems/Virtualization.md).
 
 ## Docker Engine
 
-The Docker Engine is an open source containerization technology for building and containerizing applications. Before Docker, an application was entirely tied to the machine/server it was running on. With Docker, we can now take this application and _contain it_ in a **docker image**, and redeployed it later in any other server to duplicate its functionality. Therefore, Docker's container-based platform allows for highly portable workloads.
+Docker Engine is an open source container engine for building and running containerized applications. Without containers, an application is tied to the machine it runs on. Docker packages the application and its dependencies into a **Docker image**, which can then run on any other machine with Docker. This makes workloads highly portable.
 
-Docker also promotes the usage of microservices. Microservices decentralize packages and divide tasks into separate, stand-alone integrations that collaborate with each other. These are much easier to scale when compared to monoliths. Organizations can deploy multiple services or applications on a machine through containers while maintaining a degree of isolation between them.
+Containers are a good fit for [microservices](../../Development/Architectural%20%26%20Design%20Patterns.md#system-patterns). Each service runs in its own container, isolated from the others, so many services can share one machine and scale independently.
 
-Docker can fully run in WSL 2. This means that Linux containers can run natively without emulation, resulting in better performance and interoperability between Windows and Linux tools.
+On Windows, Docker Desktop can use WSL (Windows Subsystem for Linux) as its backend. Linux containers then run on a real Linux kernel without full emulation, which gives better performance and interoperability between Windows and Linux tools.
 
-**Docker Hub**: a hosted repository service provided by Docker for finding and sharing container images.
+Docker Engine is a client-server application. The `docker` CLI sends commands to the Docker daemon (`dockerd`). The daemon delegates container management to _containerd_, which uses _runc_ to create each container.
+
+## Images and Registries
+
+An image is a read-only template for creating containers. It's made of stacked **layers**, each holding the file changes made by one build instruction (`RUN`, `COPY` or `ADD`). Layers are identified by a hash of their content, so images share common layers on disk, and a pull only downloads the layers that are missing.
+
+A running container adds a thin writable layer on top of its image. When the container modifies a file, the file is first copied up to this layer (_copy-on-write_). The writable layer is deleted with the container, so data that must outlive it belongs in a [volume](#storage).
+
+Images are named `REGISTRY/REPOSITORY:TAG`, e.g. `docker.io/library/nginx:alpine`. If the registry is omitted, Docker uses Docker Hub. If the tag is omitted, it uses `latest`. Tags are mutable and can be moved to a new image at any time, so refer to an image by its digest (`IMAGE@sha256:DIGEST`) when you need an exact version.
+
+A **registry** stores and distributes images. **Docker Hub** is Docker's public registry. Others include GitHub Container Registry, Amazon ECR, Google Artifact Registry, and self-hosted registries such as Harbor.
+
+## Open Container Initiative
+
+The Open Container Initiative (OCI) is a Linux Foundation project that defines open standards for containers:
+- _Image spec_: the format of an image and its layers.
+- _Runtime spec_: how to run a container from an unpacked image. runc is its reference implementation.
+- _Distribution spec_: the API that registries use to push and pull images.
+
+Docker and the other engines follow these specs, so an image built with one tool runs on any OCI-compliant engine or runtime, including Kubernetes.
+
+### Docker alternatives
+
+- **Podman**: an engine led by Red Hat that runs without a daemon, so containers don't depend on a single privileged background process. Containers started by a regular user run rootless (without root privileges on the host). Its CLI is compatible with Docker's, and it can group containers into pods, like Kubernetes.
+- **Buildah**: builds OCI images without a daemon. Podman uses it for `podman build`.
+- **containerd** and **CRI-O**: lower-level runtimes used by Kubernetes to run containers, without Docker's build tools (see [Kubernetes components](./Container%20Orchestration.md#kubernetes-components)).
 
 ## Dockerfile
 
-Docker can build images automatically by reading the instructions from a Dockerfile. A Dockerfile is a text document that contains instructions for packaging an application into an image that can be run anywhere using Docker.
+Docker builds images by reading the instructions in a Dockerfile. A Dockerfile is a text file that describes how to package an application into an image.
 
-Instruction are not case-sensitive. However, convention is for them to be UPPERCASE to distinguish them from arguments more easily. Docker runs instructions in a Dockerfile in order. A Dockerfile must begin with a `FROM` instruction. The `FROM` instruction specifies the _parent image_ from which you are building. Commands that are less likely to change should be placed higher on the Dockerfile.
+Instructions are not case-sensitive, but by convention they are UPPERCASE to tell them apart from arguments. Docker runs the instructions in order. A Dockerfile must begin with a `FROM` instruction, which sets the _parent image_ you build from. Put instructions that change less often near the top, so Docker can reuse their cached layers.
 
 ### _Dockerfile example_
 
 ```dockerfile
 FROM node:alpine
-EXPOSE 8080  # Target port (optional)
+# Documents the port the app listens on (optional)
+EXPOSE 8080
 
 WORKDIR /usr/src/app
 COPY package*.json ./
@@ -34,101 +60,103 @@ COPY ./ /usr/src/app
 ENTRYPOINT ["node", "server.js"]
 ```
 
-Take a look at the official [docs](https://github.com/docker-library/official-images) to find out about the best practices when writing a Dockerfile.
+See Docker's [best practices](https://docs.docker.com/build/building/best-practices/) for writing Dockerfiles.
 
 ### Multi-stage builds
 
-One of the most challenging things about building images is keeping the image size down. Each `RUN`, `COPY`, and `ADD` instruction in the Dockerfile adds a layer to the image, and you need to remember to clean up any artifacts you don't need before moving on to the next layer.
+Keeping images small is one of the hardest parts of building them. Each `RUN`, `COPY`, and `ADD` instruction adds a layer to the image, and you need to clean up any artifacts you don't need before moving on to the next layer.
 
-With multi-stage builds, we can use multiple `FROM` statements in a Dockerfile. Each `FROM` instruction can use a different base, and each of them begins a new stage of the build. We can selectively copy artifacts from one stage to another, leaving behind everything we don't want in the final image. 
+With multi-stage builds, a Dockerfile has multiple `FROM` instructions. Each `FROM` starts a new build stage and can use a different base image. You copy only the artifacts you need from one stage to the next and leave everything else behind.
 
 #### _Dockerfile with multi-stage building_
 
 ```dockerfile
-# Use 'AS' to tag multi-stage builds
+# Use 'AS' to name a build stage
 FROM golang:alpine AS builder
 
 WORKDIR /go/src/app
 COPY main.go .
-RUN go build -o webserver .
+RUN go build -o webserver main.go
 
-# Starts a new stage build
+# Start a new build stage
 FROM alpine
 WORKDIR /app
-# Copy binaries from the previous stage
-COPY --from=builder /go/src/app /app
+# Copy only the binary from the previous stage
+COPY --from=builder /go/src/app/webserver /app/
 CMD ["./webserver"]
 ```
 
 ### _A Dockerfile_
 
 ```dockerfile
-# FROM must be the first non-comment instruction in the Dockerfile
+# Starts a build stage. Only comments, parser directives and ARG can come before the first FROM
 FROM image
 FROM image[:tag]
 FROM image[@digest]
 
-# Allows you to set the Author field of the generated images. MAINTAINER is deprecated
-MAINTAINER company <admin@company.com>
+# Adds metadata to the image, e.g. the author (replaces the deprecated MAINTAINER instruction)
+LABEL key=value
 LABEL org.opencontainers.image.authors="company <admin@company.com>"
 
-# Sets the user name or UID to use when running the image and for any RUN, CMD and ENTRYPOINT instructions that follow it in the Dockerfile
+# Sets the user (name or UID) for the RUN, CMD and ENTRYPOINT instructions that follow it, and for the running container
 USER username
 
-# Sets the working directory for any RUN, CMD, ENTRYPOINT, COPY, and ADD instructions that follow it
+# Sets the working directory for the RUN, CMD, ENTRYPOINT, COPY, and ADD instructions that follow it
 WORKDIR /path/to/workdir
 
-# Executes commands always on a new image layer. Often used to install software packages and applications
+# Runs commands at build time, in a new image layer. Often used to install packages
 RUN command
 RUN ["executable", "param1", "param2"]
 
-# Used to configure the executables that will always run after the container is initiated, for instance, a script
-# Unlike RUN, CMD and ENTRYPOINT only execute when the container is started
-# Unlike CMD, the ENTRYPOINT is not overridden by default, extra arguments are used as parameters 
-ENTRYPOINT ["executable"]
-# Use [-c] flag to pass a String of commands
-ENTRYPOINT ['/bin/sh', '-c', 'COMMAND_1 && COMMAND_2']
+# Sets the executable that runs when the container starts (RUN only runs at build time)
+# Arguments passed to 'docker run IMAGE ARGS' are appended to it. Override it with 'docker run --entrypoint'
+ENTRYPOINT ["executable", "param1"]
+# Use 'sh -c' to run several commands
+ENTRYPOINT ["/bin/sh", "-c", "COMMAND_1 && COMMAND_2"]
 
-# CMD parameters can be overridden when running the Docker image, unlike ENTRYPOINT. When something can be parameterized we should use CMD
+# Sets the default command, or the default arguments for ENTRYPOINT when both are set
+# Arguments passed to 'docker run IMAGE ARGS' replace it, so use CMD for anything users may want to change
 CMD ["executable", "param1", "param2"]
 
-# Copies new files or directories from source directory and adds them to the filesystem of the image at the path destination
+# Copies files or directories from the build context into the image
 COPY src dest
-COPY ["src", ... "dest"] # Copy multiple sources into dest
+COPY ["src1", "src2", "dest/"]
 
-# Sets an environment key to a value
+# Sets an environment variable
 ENV key=value
 
-# Defines a variable that users can pass at build-time. These are visible to any user of the image with the docker history command
+# Defines a variable that users can pass at build time (docker build --build-arg name=value)
+# Values are visible to any user of the image with 'docker history', so don't use it for secrets
 ARG name[=default value]
 
-# Adds to the image a trigger instruction to be executed at a later time, when the image is used as the base for another build
+# Adds a trigger instruction that runs later, when the image is used as the base for another build
 ONBUILD dockerfile_instruction
 
-# ADD does the same as COPY, but in addition, it also supports 2 other sources: (i) a URL instead of a local file/directory, and (ii) extract tar from the source directory into the destination
+# Same as COPY, but the source can also be a URL, and local tar archives are extracted into dest
 ADD src dest
-ADD ["src", ... "dest"]
+ADD ["src1", "src2", "dest/"]
 
-# Adds metadata to the image
-LABEL key=value
-
-# Informs Docker that the container listens on the specified network port(s) at runtime (optional)
+# Documents the port(s) the container listens on at runtime. It doesn't publish them; use 'docker run -p' for that
 EXPOSE port
 
-# Creates a mount point with the specified name and marks it as holding externally mounted volumes from native host or other containers
+# Creates a mount point for volumes mounted from the host or from other containers
 VOLUME path
 
-# Tells Docker how to test a container to check that it is still working
+# Tells Docker how to check that the container is still working
 HEALTHCHECK [options] CMD command
 
-# Allows the default shell used for the shell form of commands to be overridden
+# Overrides the default shell used by the shell form of commands
 SHELL ["executable", "param1", "param2"]
 
-# Sets the system call signal that will be sent to the container to exit
+# Sets the system call signal sent to the container to stop it
 STOPSIGNAL signal
 ```
 
-### _A docker-compose YAML file_
+## Docker Compose
+
+Docker Compose defines and runs multi-container applications from a single YAML file, usually named `compose.yaml` (the older `docker-compose.yaml` name still works). It ships with Docker as the `docker compose` command, which replaced the legacy `docker-compose` tool.
+
+### _A Compose file_
 
 ```yaml
 services:
@@ -137,13 +165,12 @@ services:
     labels:
       app: cloud-challenge
     build:
-      context: services/calculator  # To locate the Dockerfile
+      context: services/calculator  # Directory that contains the Dockerfile
       dockerfile: Dockerfile
-    # Each microservice has its own image with its own sources on Docker Hub
-    image: pexers/calculator
+    image: pexers/calculator  # Each microservice has its own image on Docker Hub
     ports:
-      - 80:8080  # EXPOSED_PORT:CONTAINER_PORT
-    links:  # Docker creates env. variables and adds containers to the "known hosts" so that they can discover each other
+      - "80:8080"  # HOST_PORT:CONTAINER_PORT
+    depends_on:
       - addition
       - division
       - multiplication
@@ -157,20 +184,55 @@ services:
       context: services/addition
       dockerfile: Dockerfile
     image: pexers/addition
-    ports:
-      - 80:8080
-      
+    # No 'ports': only other services can reach it, at http://addition:8080
+
   division: ...
 ```
-- _links_: instructs Docker to link containers over a network. Docker creates environment variables and adds containers to the known hosts list so that they can discover each other.
-- _depends_on_: sets the order in which services must start and stop.
+- Compose puts all services on a shared default network, where they reach each other by service name. The legacy `links` option isn't needed.
+- _ports_: publishes a container port on the host. Two services can't publish the same host port.
+- _depends_on_: sets the order in which services start and stop. By default, it doesn't wait for a service to be ready, only started.
 
-## Configuring a static IPv4 for containers
+## Storage
 
-Do not forget to *prune* any existing networks before creating the new one.
+A container's writable layer is deleted with the container. To persist or share data, mount storage into it:
+- **Volumes**: managed by Docker and stored in a Docker-owned directory on the host. They are the preferred way to persist data, such as a database's files, and can be shared between containers.
+- **Bind mounts**: mount a file or directory from the host into the container. Useful in development, e.g. to see code changes without rebuilding the image, but they depend on the host's directory layout.
+- **tmpfs mounts**: kept only in the host's memory and never written to disk. Useful for temporary or sensitive data (Linux only).
+
+```sh
+# Start a container with a named volume (created if it doesn't exist)
+$ docker run -d -v VOLUME:CONTAINER_PATH IMAGE
+
+# Start a container with a bind mount of a host directory
+$ docker run -d -v HOST_PATH:CONTAINER_PATH IMAGE
+
+# List volumes
+$ docker volume ls
+```
+
+## Networking
+
+Docker connects containers through network drivers:
+- **bridge** (default): each container gets a private IP on a virtual network inside the host, and reaches the outside through NAT. Other machines can only reach a container through ports published with `-p`. On user-defined bridge networks, containers also reach each other by name, through Docker's built-in DNS. The default bridge network doesn't provide this.
+- **host**: the container shares the host's network stack, with no network isolation and no port mapping.
+- **none**: the container has no network interface other than loopback.
+- **overlay**: connects containers running on different hosts, e.g. in Docker Swarm.
+
+```sh
+# Create a user-defined bridge network
+$ docker network create NETWORK
+
+# Start a container on that network
+$ docker run -d --name CONTAINER --network NETWORK IMAGE
+```
+
+### Configuring a static IPv4 for containers
+
+Define a network with its own subnet, then assign a fixed IP to the container. If an existing network already uses that subnet, remove it first (e.g. `docker network prune`).
 ```yaml
-calculator:
-    ...
+services:
+  calculator:
+    # ... other settings of the service
     networks:
       app-network:
         ipv4_address: 172.19.0.3
@@ -188,15 +250,14 @@ networks:
 ### _Manage images_
 
 ```sh
-# Build and tag an image from a Dockerfile
-# --progress=plain
+# Build and tag an image from a Dockerfile (add --progress=plain to see the full build output)
 $ docker build -t IMAGE[:TAG] DIRECTORY
 
-# Tag existing images
+# Tag an existing image
 $ docker image tag IMAGE[:TAG] NEW_IMAGE[:TAG]
 
-# Push an image to a repository on DockerHub
-$ docker push USERNAME/REPOSITORY
+# Push an image to a repository on Docker Hub
+$ docker push USERNAME/REPOSITORY[:TAG]
 
 # Download an image with an optional tag
 $ docker pull IMAGE[:TAG]
@@ -217,24 +278,26 @@ $ docker load -i TAR_FILE
 ### _Manage containers_
 
 ```sh
-# Start a new container in the background [-d] with no input or output (detached mode)
+# Start a new container in the background [-d] (detached mode)
 $ docker run --name CONTAINER -d IMAGE
 
 # Start a new container in interactive mode [-it]
 $ docker run --name CONTAINER -it IMAGE EXECUTABLE  # Use '/bin/bash' or '/bin/sh'
 
-# Start a new container in interactive mode with custom entry point
+# Start a new container in interactive mode with a custom entry point
 $ docker run -it --entrypoint=/bin/bash IMAGE
 
-# Run and map a port on the Docker host
-$ docker run --name CONTAINER -d -p EXPOSED_PORT:CONTAINER_PORT IMAGE
+# Start a new container and publish a container port on the host
+$ docker run --name CONTAINER -d -p HOST_PORT:CONTAINER_PORT IMAGE
 
-# Start a new container with environment variables
-$ docker run --name CONTAINER IMAGE -e ENV_VAR_NAME=ENV_VAR_VALUE
+# Start a new container with environment variables (options must come before the image)
+$ docker run --name CONTAINER -e ENV_VAR_NAME=ENV_VAR_VALUE IMAGE
 
-# Run and add a DNS entry. Useful when a service within the container needs to connect to an external host
+# Add a hosts entry to the container. Useful when a service in the container needs to reach an external host by name
 $ docker run --add-host HOSTNAME:IP_ADDRESS IMAGE
-$ docker run --network=host IMAGE  # Shares the host's networking namespace
+
+# Start a new container that shares the host's network stack
+$ docker run --network=host IMAGE
 
 # Start a shell inside a running container
 $ docker exec -it CONTAINER EXECUTABLE  # Use '/bin/bash' or '/bin/sh'
@@ -243,7 +306,7 @@ $ docker exec -it --user root CONTAINER EXECUTABLE  # Root access
 # List running containers or all containers [-a]
 $ docker ps [-a]
 
-# Copy a file from a container to the host
+# Copy a file from a container to the host (also works on stopped containers)
 $ docker cp CONTAINER:SOURCE TARGET
 
 # Copy a file from the host to a container
@@ -252,11 +315,12 @@ $ docker cp SOURCE CONTAINER:TARGET
 # Show logs of a container
 $ docker logs CONTAINER
 
-# Access files of stopped container
+# Create a new image from a container's current state
 $ docker commit CONTAINER IMAGE
 
-# Stop/Start a container
-$ docker stop/start CONTAINER
+# Stop or start a container
+$ docker stop CONTAINER
+$ docker start CONTAINER
 
 # Delete a container
 $ docker rm CONTAINER
@@ -267,30 +331,28 @@ $ docker rm -f CONTAINER
 # Rename a container
 $ docker rename OLD_NAME NEW_NAME
 
-# Show mapped ports of a container
+# Show the port mappings of a container
 $ docker port CONTAINER
 ```
 
 ### _Other_
 
 ```sh
-# Display information regarding the amount of disk space used by the docker daemon
+# Show the disk space used by Docker
 $ docker system df
 
-# Delete all running containers and attached volumes:
+# Delete all containers (running or stopped) and all volumes
 $ docker rm -f $(docker ps -a -q); docker volume rm $(docker volume ls -q)
 
-# Docker remove resources with prune
-$ docker system prune --all --force # Removes everything basically
-$ docker builder prune --all --force  # Remove all cache
-$ docker volume prune --all --force  # Remove all volumes
-$ docker image prune --all --force  # Remove all images
-$ docker container prune --force  # Remove all containers
+# Remove unused resources with prune
+$ docker system prune --all --force  # Stopped containers, unused networks, unused images and build cache (add --volumes for volumes)
+$ docker builder prune --all --force  # All build cache
+$ docker volume prune --all --force  # All unused volumes (without --all, only anonymous ones)
+$ docker image prune --all --force  # All unused images (without --all, only dangling ones)
+$ docker container prune --force  # All stopped containers
 
-# Running containers indefinitely
-sleep infinity
-tail -f /dev/null
-while true; do sleep 1; done
+# Keep a container running indefinitely (alternatives: 'tail -f /dev/null', 'while true; do sleep 1; done')
+$ docker run -d --name CONTAINER IMAGE sleep infinity
 ```
 
 ## Docker Compose CLI cheatsheet
@@ -298,34 +360,34 @@ while true; do sleep 1; done
 ### _Manage Docker Compose containers_
 
 ```sh
-# Build docker images defined in docker-compose.yaml
+# Build the images defined in compose.yaml
 $ docker compose build
 
-# Start application stack in background defined in docker-compose.yaml
+# Start the application stack defined in compose.yaml in the background
 $ docker compose up -d
 
-# Remove application stack defined in docker-compose.yaml
-$ docker compose down [-v]  # [-v] includes volumes
+# Stop and remove the application stack defined in compose.yaml
+$ docker compose down [-v]  # [-v] also removes volumes
 
-# Force recreation of containers images
+# Rebuild the images and recreate the containers
 $ docker compose up --force-recreate --build
 
-# Push images defined in docker-compose.yaml quietly
+# Push the images defined in compose.yaml quietly
 $ docker compose push --quiet
 ```
 
 ## Docker Buildx CLI cheatsheet
 
 ```sh
-# Create buildx driver
+# Create a builder
 $ docker buildx create --name multi-arch-builder --platform linux/amd64,linux/arm64
 
-# List created drivers
+# List builders
 $ docker buildx ls
 
-# Use driver
+# Switch to a builder
 $ docker buildx use multi-arch-builder
 
-# Build, Tag and Push a Docker image for different platforms
-$ docker buildx build --tag IMAGE --push ./ --platform linux/amd64,linux/arm64
+# Build, tag and push an image for several platforms
+$ docker buildx build --platform linux/amd64,linux/arm64 --tag IMAGE --push ./
 ```

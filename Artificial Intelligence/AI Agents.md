@@ -2,61 +2,50 @@
 
 Copyright &copy; 2026, [Pexers](https://github.com/Pexers)
 
-An AI coding agent is a model wrapped in a harness and placed in an environment, so it can work through multi-step tasks such as reading, editing and running code.
+An AI agent is a model wrapped in a harness and placed in an environment, so it can work through multi-step tasks on its own, such as reading, editing and running code.
 
 ## Agent Components
 
-- **Model** - The thinking engine (e.g., Claude Opus, GPT-5, GLM, Llama). Models process inputs and generate outputs—either on remote servers via APIs or locally on your hardware. They are inherently stateless: they receive a context window, return a response, and retain no memory between calls on their own (see [Large Language Models](./Large%20Language%20Models.md)).
-- **Harness** - The runtime orchestration layer that wraps the model and connects it to the environment (e.g., Claude Code, Pi, or the backend orchestration engines inside ChatGPT and Copilot). The harness drives the execution loop, manages memory/state across calls, determines which tools are available, enforces permissions and guardrails, and handles how the model interacts with the outside world.
-- **Environment** - The outside world the agent interacts with and acts upon: your local filesystem, a sandboxed container, terminal/shell, external APIs, the open web, databases, or enterprise workspaces (like Microsoft 365).
-- **Agent** - A harnessed model operating in an environment. An agent isn't a standalone entity, but the active combination of a model + harness + environment working together to complete multi-step tasks:
-	- (i) Claude Opus + Claude Code (harness) + your local filesystem (environment).
-	- (ii) GLM + Pi (harness) + your local filesystem (environment).
-	- (iii) GPT + ChatGPT's runtime (harness) + a sandboxed code container & web search (environment).
-	- (iv) Claude/GPT + GitHub Copilot Agent Mode (harness) + your IDE & terminal (environment).
-- **Product** / **Interface** (ChatGPT, Copilot, etc.) - The complete, user-facing application that bundles the UI + Harness + Model(s) + Hosted Environment into one cohesive package. While developer tools like Claude Code or Pi focus purely on being a harness you bring your own API keys and local environment to, consumer and enterprise products like ChatGPT and Microsoft Copilot abstract away the plumbing so everything works out of the box.
+- **Model** - The engine that does the thinking (e.g., Claude, GPT, Gemini, GLM, Llama). It runs on a provider's servers behind an API, or locally on your hardware. Models are stateless: they receive a context, return a response, and remember nothing between calls (see [Large Language Models](./Large%20Language%20Models.md)).
+- **Harness** - The runtime that wraps the model and connects it to the environment (e.g., Claude Code, Codex CLI, Pi, GitHub Copilot). It runs the execution loop, keeps state across calls, decides which tools the model can use, enforces permissions and guardrails, and executes the tool calls.
+- **Environment** - What the agent can see and act on: a local filesystem, a sandboxed container, a terminal, external APIs, the web, databases, or workspaces such as Microsoft 365.
+- **Agent** - The combination of model + harness + environment working together. For example:
+	- Claude + Claude Code (harness) + your local filesystem (environment).
+	- GLM + Pi (harness) + your local filesystem (environment).
+	- GPT + ChatGPT's runtime (harness) + a sandboxed container and web search (environment).
+	- Claude or GPT + GitHub Copilot agent mode (harness) + your IDE and terminal (environment).
+- **Product** - The user-facing application that bundles a UI, a harness, one or more models and a hosted environment (e.g., ChatGPT, Microsoft Copilot). Developer tools like Claude Code or Pi are mostly a harness: you bring your own API keys and environment.
 
-People go crazy for the model. Everyone wants to swap in the latest and greatest model and expects everything to become amazing. But the model is just one aspect in a larger ecosystem. It's just the engine of the car.
-
-If you want your agent to perform better, you can do more than just swap out the model. You can think about:
-- Improving the harness;
-- Improving the environment in which the harness and model operate.
-
-Training a new model is unbelievably expensive and out of reach for most people and companies. So your work is going to be in improving the harness and improving the environment that the agent works in.
+The model is only one part of an agent, like the engine of a car. Training a new model is out of reach for most people and companies, so the practical ways to make an agent perform better are to improve the harness (instructions, tools, permissions) and the environment it works in (e.g., clear code, fast tests, good documentation).
 
 ## Execution Flow
 
 ### Turns and Model Provider Requests
 
 - **Model Provider Request** - One round trip to the model (request + response).
-- **Tool Call** - The model's instruction to use a tool (not the execution).
-- **Tool Result** - The output of executing that tool.
-- **Turn** - The entire cycle from user message to agent response, including all tool calls and results.
+- **Tool Call** - The model's instruction to use a tool. The harness, not the model, executes it.
+- **Tool Result** - The output of executing that tool, which is sent back to the model in the next request.
+- **Turn** - The whole cycle from a user message to the agent's final response, including all tool calls and results.
 
 A single turn can last hours and contain hundreds of model provider requests.
 
 ### Sessions and Context
 
-All of the text produced by request logs, the instructions on how to use Git, the parameters, the scope, all of these different tool calls, these are what we call the agent's context. It's the available information that the agent has access to.
+The **context** is everything the model receives in a request: the system prompt, instructions, tool definitions, the conversation so far, and every tool call and result. A **session** is the sequence of turns that builds up that context.
 
-When we build up the context over multiple turns, this is called a session.
-
-Managing the text that's in your context is really, really important. Every time you send a request to a model provider, you are going to get billed for that text.
-
-There's a maximum amount of context that any model can receive. This is called a [context window](./Large%20Language%20Models.md#context-window), and it's a somewhat arbitrary number. It's picked by the developers based on how much context they think their model and infrastructure can handle.
-
-In long chats, context compaction can replace older turns with a summary.
+Context has to be managed carefully:
+- Every request is billed by the size of its context.
+- Every model has a maximum context size, the [context window](./Large%20Language%20Models.md#context-window), and quality degrades well before reaching it.
+- In long sessions, harnesses use **context compaction**: older turns are replaced by a summary to free up space.
 
 ### Statelessness
 
-- The model is totally stateless across requests, carries no information forward.
-- The harness is stateful through the duration of a session. As soon as a new session is created, it starts from scratch.
-- The environment can be used to preserve state across sessions.
+- The **model** is stateless: it carries nothing forward between requests.
+- The **harness** keeps state for the duration of a session. A new session starts from scratch.
+- The **environment** is where state survives across sessions, for example in files, instruction files or a memory store.
 
 ## Subagents
 
-Lots of harnesses employ a really smart solution: they delegate it to another agent. The main agent spawns another agent, and that agent can spend lots of tokens really in-depth exploring the code base, then summarize that information back to the main agent. This is kind of like a senior developer going to a junior developer and saying: "Just research something for me and then report your findings."
+To avoid filling the main context, many harnesses let the main agent delegate work to **subagents**. A subagent starts with a fresh context, spends as many tokens as it needs (e.g., exploring a codebase), and returns only a short summary to the main agent. It's like a senior developer asking a junior developer to research something and report back.
 
-The main agent (the orchestrator) can also spawn multiple subagents at the same time in parallel to do different tasks. Maybe it needs to research two things at the same time while those two junior developers can go and work in parallel and report their findings.
-
-A subagent can have its own system prompt, model, and effort level.
+The main agent (the _orchestrator_) can also run several subagents in parallel on independent tasks. Each subagent can have its own system prompt, model and effort level.

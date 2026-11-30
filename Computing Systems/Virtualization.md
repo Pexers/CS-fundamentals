@@ -2,53 +2,55 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-Virtualization is the creation of a virtual (rather than actual) version of something, such as a server, a desktop, a storage device, an operating system or network resources.
+Virtualization is the creation of a virtual (rather than physical) version of a resource, such as a server, a desktop, a storage device, an operating system or a network.
 
-There are many different types of virtualization:
+There are many types of virtualization:
 - Hardware Virtualization;
 - Operating System (OS) Virtualization;
 - Network Virtualization;
 - Storage Virtualization;
 - (...)
 
-For the purposes of this document, we're going focus more on computer system's virtualization.
+This document focuses on hardware and OS virtualization: virtual machines and containers.
 
 ## Virtual Machines Vs Containers
 
-A **virtual machine** (VM) is a computer file, typically called an image, that behaves like another computer within a host computer. The mechanism behind it is capable of emulating system software (with its own guest OS, kernel, etc.), but also physical computer hardware (CPU cores, memory, disk space), and divide it into multiple separate computers (VMs). Therefore, it is considered a **hardware-level** virtualization.
+A **virtual machine** (VM) is a virtual computer that runs inside a physical host computer. Each VM has its own guest OS and kernel, and runs on virtual hardware (CPU cores, memory, disk, network) carved out of the host's physical resources. A VM's disk is stored on the host as one or more files, called images. Since it virtualizes hardware, it's considered **hardware-level** virtualization.
 
-A **container** is defined as a standard unit of software that packages up code and all its dependencies so that the application can run quickly and reliably from one computing environment to another. However, containers do not come with a full operating system image, but instead with a very small subset of it. This mechanism is called _Containerization_, and it is defined as a form of **OS-level** virtualization through which applications are packaged in isolated environments (containers). Unlike VMs, containers share the **host's OS kernel**, usually a Linux kernel, but at the same time isolate the application processes from the rest of the system. This enables multiple workloads to run on a single OS kernel instance. Since they share the same kernel, they do not need to boot an entire new OS every startup.
+A **container** is a standard unit of software that packages code and all its dependencies, so that the application runs the same way in any environment. Unlike VMs, containers don't include a full OS. Instead, they share the **host's OS kernel** (usually Linux) and the kernel isolates each container's processes from the rest of the system. This is called _containerization_, a form of **OS-level** virtualization. Since containers don't boot their own OS, they start almost instantly.
 <p align="center">
   <img alt="Virtual machines vs containers architecture" src="https://user-images.githubusercontent.com/47757441/213234299-3f515b43-eca0-4a40-8531-4ac9b27f3515.png" width="700">
 </p>
 
 - **Virtualization software**
-  - _Hypervisor_: also known as a _virtual machine monitor_ (VMM), is a piece of software that creates and runs virtual machines. It allows one host computer to support multiple guest VMs by virtually sharing its resources, such as processing (CPU), memory (RAM) and disk space. Two of the most popular hypervisors are the Oracle Virtual Box and VMware.
-  - _Container engine_: a piece of software that accepts user requests, including command line options, pulls images, and from the end user's perspective runs containers. Not to be confused with a _container runtime_, which is a low-level component of the container engine that mounts the container and works with the host's OS kernel to start and support the containerization process. Popular container engines include Docker, RKT ("Rocket") from RedHat, and LXD (Linux Containers).
+  - _Hypervisor_: also known as a _virtual machine monitor_ (VMM), is software that creates and runs VMs and shares the host's resources (CPU, RAM, disk) between them. There are two types:
+    - _Type 1_ (bare-metal): runs directly on the hardware, e.g., VMware ESXi, Microsoft Hyper-V, KVM and Xen. Used in data centers and the cloud.
+    - _Type 2_ (hosted): runs as an application on top of a host OS, e.g., Oracle VirtualBox and VMware Workstation.
+  - _Container engine_: software that accepts user commands, pulls images and runs containers. It relies on a _container runtime_, a lower-level component that works with the host's OS kernel to create and run the containers (e.g., containerd and runc). Popular container engines include Docker, Podman, and LXD (Canonical's manager for LXC system containers).
 
 - **Storage space**
-  - Virtual machines can take up a lot of storage space since they virtualize an entire machine down to the hardware layers. They can quickly grow to several gigabytes in size. This can lead to disk space shortage issues on the VMs' host machine.
-  - Containers take up much less space than VMs, given that container images are typically only a few megabytes in size. Containers can handle more applications, and reduce the need for multiple VMs and operating systems. This allows far more containers to run on the same compute capacity as a single VM.
+  - VMs virtualize an entire machine, including a full OS, so their images usually take several gigabytes. Many VMs can quickly fill up the host's disk.
+  - Container images are much smaller, often just tens of megabytes. As a result, far more containers than VMs can run on the same hardware.
 
 - **Portability**
-  - Virtual machines can be relocated as needed among the physical computers in a network. This makes it possible to allocate workloads to servers that have spare computing power. However, it's an entire operating system along with all additional user and system data being replicated, which means we're looking at one or more files that total a few GB in size. As such, VMs are portable but will take significantly longer than containers to move from one location to another.
-  - With containers, applications can be built once, placed inside a container image – or series of images, if the app is composed of multiple services – and executed on the host's OS kernel that supports a container engine (e.g. Docker). We can't run Windows containers on Linux, but the other way around is possible thanks to **WSL 2** (Windows Subsystem for Linux, version 2). On macOS, containers must run a Linux host VM.
+  - VMs can be moved between physical hosts, e.g., to servers with spare capacity. However, moving a VM means copying a whole OS and its data, often several gigabytes, so it takes much longer than moving a container.
+  - Containers are built once into an image (or several images, for apps made of multiple services) and run on any host with a container engine. However, a container needs a kernel of the same type: Linux containers need a Linux kernel, and Windows containers need a Windows kernel. Windows can run Linux containers through a lightweight Linux VM, such as the one used by **WSL** (Windows Subsystem for Linux), but Linux can't run Windows containers. On macOS, containers also run inside a Linux VM.
  
 - **Scalability** 
-  - Virtual machines can be scaled as necessary by adding more computing power, or by adding extra VMs that help carry the workload. Since they require a separate OS for each instance, they consume much more resources, such as memory and storage, when compared to containers. 
-  - Containers offer near limitless scalability thanks to being lightweight and their almost instantaneous start-up time. An orchestration system, such as Google Kubernetes is capable of determining, based upon traffic patterns, when the quantity of containers needs to be scaled out – replication of container images automatically – or removed from the system.
+  - VMs can be scaled by giving them more resources or by adding more VMs. Since each VM runs its own OS, each new instance uses much more memory and storage than a container.
+  - Containers are lightweight and start in seconds or less, so they scale quickly. An orchestrator, such as Kubernetes, can automatically add or remove container instances based on load.
 
 - **Performance**
-  - Virtual machines are ideal for supporting applications that require an operating system's full functionality. This can happen when there is a need to manage a wide variety of operating systems. However, VMs are time consuming to build and regenerate because they encompass a full stack system. Any modifications to a virtual machine snapshot can take significant time to regenerate and validate they behave as expected.
-  - Containers enable greater server efficiency, cost-effectiveness, and reduced overhead over VMs. A container doesn't require its own operating system which corresponds to faster boot times, smaller memory footprints, and generally better performance. Containers also help trim hardware, storage, operating system, and server costs as they reduce the need for using VMs.
+  - VMs are needed when an application requires a full OS, or a different OS than the host. However, each guest OS adds memory and CPU overhead, and VMs take longer to boot, build and update.
+  - Containers run as regular processes on the host kernel, so they have near-native performance, small memory footprints and fast startup. They also reduce hardware, licensing and server costs, since fewer VMs are needed.
 
 - **Maintainability**
-  - Each OS in every VM instance needs to be maintained and updated separately. This is a time consuming and exhausting task, especially if we have multiple VMs.
-  - For all the reasons specified above, containers are easier to maintain than VMs.
+  - The OS of each VM must be patched and updated separately, which takes a lot of effort when there are many VMs.
+  - Containers are usually rebuilt from an image definition (e.g., a Dockerfile) instead of being patched in place, which makes them easier to update and keep consistent.
 
 - **Security**
-  - Virtual machines improve security in several ways when compared to operating systems running directly on hardware. A VM is a file that can be scanned for malicious software by an external program. You can create an entire snapshot of the VM at any point in time and then restore it to that state if it becomes infected with malware, effectively taking the VM back in time.
-  - Given that all containers share the same underlying hardware system below the OS layer, it is possible that an _exploit_ in one container could break out of the container and affect the shared hardware. Moreover, popular container engines have public repositories of pre-built container images. There is a security risk in using one of these public images as they may contain exploits or may be vulnerable to being hijacked by malicious attackers.
+  - Each VM has its own kernel, and the hypervisor strongly isolates VMs from each other and from the host. A compromised VM rarely affects other VMs. VM snapshots also let you roll back to a known clean state, e.g., after a malware infection.
+  - All containers share the host's kernel. A kernel vulnerability or a misconfiguration (e.g., a privileged container) can let an attacker escape a container and take over the host and the other containers. Also, public images from container registries may contain vulnerabilities or malware, so use trusted images and scan them.
   
 _In summary:_
 
@@ -57,7 +59,7 @@ _In summary:_
 | _Virtual&nbsp;machines_ |       ⭐       |     ⭐⭐      |      ⭐      |     ⭐⭐      |        ⭐        |   ⭐⭐⭐    |
 | _Containers_            |      ⭐⭐⭐      |     ⭐⭐      |     ⭐⭐⭐     |     ⭐⭐⭐     |       ⭐⭐⭐       |    ⭐⭐    |
 
-Both containers and virtual machines will continue to have new use cases as enterprises seek to leverage the power of their infrastructure – or the cloud – in new ways to support heavy-duty application and networking workloads. Containers are an excellent choice for tasks with a short lifecycle and for deployment of microservices. Virtual machines have a longer lifecycle than containers, and are best used for longer periods of time. In short, containers are lighter weight, more rapid, and more maintainable than VMs.
+Containers are a great fit for short-lived tasks and microservices. VMs are better for long-running workloads that need a full OS, a different kernel, or stronger isolation. The two are often combined: in the cloud, containers usually run inside VMs.
 
 ## Related Topics
 

@@ -2,79 +2,142 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-> [!NOTE]
-> Work in progress.
-
-Continuous Integration, Delivery and Deployment (CI/CD) are practices that seek to speed up the process of releasing software by shortening feedback loops and automating repetitive tasks. They are one of the foundations of [DevOps](../../Development/Methodologies.md#5-devops).
+Continuous Integration, Delivery and Deployment (CI/CD) are practices that speed up software releases by automating repetitive tasks and shortening feedback loops. They are one of the foundations of [DevOps](../../Development/Methodologies.md#5-devops).
 
 ## Continuous Integration Vs Delivery Vs Deployment
 
-1. _Continuous Integration_: automatically building and unit testing an entire application whenever a code change is checked into source control by developers regularly. If something breaks, there are far fewer changes to go through in order to find the source of the problem. Getting feedback quickly to developers also makes it easier to fix any issues, because they don't lose the context of what they were doing. At this stage we can also use a static code analysis tool, such as SonarQube, to evaluate code quality and look for evident security vulnerabilities.
-2. _Continuous Delivery_: an extension of continuous integration where each successful build is automatically deployed to each of the **pre-production** environments, with confidence in the quality increasing with every stage. These can be testing environments for additional layers of testing, such as security, load and performance tests; sandbox environments for support and sales teams to familiarize themselves with new features; and acceptance testing environments for QA and product professionals to verify that changes work as intended.
-3. _Continuous Deployment_: if a build passes all previous stages in the pipeline successfully, it is automatically released to **production**. Continuous deployment shortens the feedback loop from code change to use in production, giving the team timely insight into how their changes perform in the real world without having to compromise on quality. Even with all the previous measures in place, continuous deployment can feel like a risky practice. What happens if a bug goes undetected in testing only to emerge in production? Time, money and reputation are all potentially at stake. This is where being proactive in looking for signs of trouble rather than waiting for bug reports to come in makes all the difference. Monitoring stats for any change from the norm, particularly just after a release, can alert engineers to issues before they cause a noticeable problem for users.
+1. _Continuous Integration_: developers merge their changes into a shared branch often, and each change is automatically built and tested. If something breaks, there are only a few changes to look through to find the cause, and developers fix it while the context is still fresh. This stage can also run static code analysis tools, such as SonarQube, to check code quality and find obvious security vulnerabilities.
+2. _Continuous Delivery_: extends continuous integration by automatically deploying each successful build to the **pre-production** environments, with confidence in its quality growing at every stage. These can include testing environments for security, load and performance tests, sandbox environments where support and sales teams learn about new features, and acceptance environments where QA and product teams check that changes work as intended. The release to production is still a manual decision.
+3. _Continuous Deployment_: every build that passes all previous stages is automatically released to **production**. This gives the team fast feedback on how changes behave in the real world. The risk is that a bug missed by the tests reaches users, so teams must monitor the system closely, especially right after a release, to catch issues before users notice them (see [Monitoring](../Observability/Monitoring.md)).
 
-Popular CI/CD tools include: Jenkins, GitLab CI/CD, GitHub Actions, Azure DevOps, CircleCI.
+Popular CI/CD tools include [GitHub Actions](#github-actions), [Jenkins](#jenkins), GitLab CI/CD, Azure DevOps and CircleCI.
+
+## GitHub Actions
+
+GitHub Actions is the CI/CD platform built into GitHub. Unlike [Jenkins](#jenkins), there's no server to maintain: pipelines run on runners hosted by GitHub, or on our own _self-hosted_ runners.
+
+- **Workflow**: a pipeline, defined in a YAML file inside the repository's `.github/workflows/` folder.
+- **Event**: what triggers the workflow, set with `on:` (see [Pipeline Triggers](#pipeline-triggers)).
+- **Job**: a set of steps that run on the same runner. Jobs run in parallel by default; `needs:` makes a job wait for others.
+- **Step**: either a shell command (`run:`) or an action (`uses:`).
+- **Action**: a reusable step, such as checking out the code or installing a JDK. Thousands are shared on the GitHub Marketplace.
+- **Runner**: the machine that executes a job (e.g., `ubuntu-latest`, `windows-latest`, `macos-latest`).
+- **Secrets**: encrypted values, such as API tokens, read with `${{ secrets.NAME }}`. GitHub masks them in the logs.
+- **Environments**: deployment targets (e.g., `staging`, `production`) with their own secrets and protection rules, such as requiring a reviewer's approval before a job runs.
+
+### _Workflow example_
+
+```yaml
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: the GITHUB_TOKEN can only read the repository
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@VERSION
+      - uses: actions/setup-java@VERSION
+        with:
+          distribution: temurin
+          java-version: 'JAVA_VERSION'
+          cache: maven
+      - name: Build and test
+        run: mvn --batch-mode verify
+
+  deploy:
+    needs: build  # Only runs if the build job succeeds
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production  # Waits for the environment's protection rules
+    steps:
+      - uses: actions/checkout@VERSION
+      - name: Deploy
+        run: ./deploy.sh
+        env:
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+```
+
+Since actions are code from other repositories, a compromised action can steal secrets. Pin third-party actions to a full commit SHA instead of a tag, which can be moved to point to different code, and grant each workflow only the `permissions:` it needs. This repository's own [README workflow](../../.github/workflows/readme-auto-update.yml) follows both rules.
 
 ## Jenkins
 
-Jenkins is an open source automation platform which enables developers to reliably build, test, and deploy their software using pipelines. It's not limited to creating pipelines for code, it can be used to automate any task, such as running Bash and Python scripts as well as Ansible playbooks.
+Jenkins is an open source automation server that lets developers build, test and deploy their software using pipelines. It can automate any task, not only code pipelines, such as running Bash and Python scripts or Ansible playbooks.
 
-Jenkins provides a web GUI where we can create jobs and customize all the functionality that we want, such as Source Control Management (SCM), pre/post build actions, as well as build triggers. We can run tasks on demand by clicking a button, or have them triggered automatically via webhooks.
+Jenkins provides a web UI to create jobs and configure them, such as their Source Control Management (SCM), pre/post build actions and build triggers. Jobs can run on demand with the click of a button, or be triggered automatically, for example by webhooks.
 
 ### Running Jenkins system
 
-Jenkins' source code is mostly Java, with a few Groovy, Ruby, and Antlr files. We  can run the Jenkins WAR standalone or as a servlet in a Java application server such as Tomcat. In either case, it produces a web user interface and accepts calls to its REST API. 
+Jenkins is mostly written in Java. It can run as a standalone WAR file or inside a Java application server such as Tomcat. Either way, it serves a web UI and a REST API.
 
-The recommended way to install Jenkins is though Docker. The Docker image to use is the official `jenkins/jenkins` image from the Docker Hub repository. This image contains the current Long-Term Support (LTS) release of Jenkins (which is production-ready). However this image doesn't have docker CLI inside it and is not bundled with frequently used Blue Ocean plugins and features. 
+A common way to run Jenkins is with Docker, using the official `jenkins/jenkins` image from Docker Hub. The `lts` tags contain the current Long-Term Support (LTS) release, which is the one recommended for production. The image doesn't include the Docker CLI, so pipelines that run `docker` commands need a custom image.
 
-Blue Ocean as it stands provides easy-to-use Pipeline visualization. It was intended to be a rethink of the Jenkins user experience, designed from the ground up for Jenkins Pipeline. Blue Ocean was intended to reduce clutter and increases clarity for all users.
+The Blue Ocean plugin used to be the recommended pipeline UI, but it's deprecated and no longer receives security fixes. The **Pipeline Graph View** plugin is its replacement for visualizing pipelines.
 
-#### _Build the Jenkins BlueOcean Docker Image_
+#### _Custom Jenkins Docker image_
 
-```sh
-$ docker build -t myjenkins-blueocean:TAG .
+```dockerfile
+FROM jenkins/jenkins:lts
+# Add the Docker CLI, so that pipelines can run docker commands
+COPY --from=docker:cli /usr/local/bin/docker /usr/local/bin/docker
+# Install plugins for Docker pipelines and pipeline visualization
+RUN jenkins-plugin-cli --plugins docker-workflow pipeline-graph-view
 ```
 
+```sh
+# Build the custom image
+$ docker build -t myjenkins:TAG .
+
+# Run Jenkins, exposing the web UI (8080) and the port used by inbound agents (50000)
+$ docker run -d -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home myjenkins:TAG
+```
+
+The Docker CLI still needs access to a Docker daemon, such as the host's socket (`/var/run/docker.sock`) mounted into the container, or a separate `docker:dind` container.
+
 <p align="center">
-  <img alt="Jenkins master server and agents" src="https://user-images.githubusercontent.com/47757441/222973544-9780c963-3e02-4c08-94d2-4b33ceafd99f.png" width="350">
+  <img alt="Jenkins controller and agents" src="https://user-images.githubusercontent.com/47757441/222973544-9780c963-3e02-4c08-94d2-4b33ceafd99f.png" width="350">
 </p>
 
-- Jenkins requires Java 11 or 17 since Jenkins 2.357 and LTS 2.361.1.
-- SSH should also be installed given that the Master server usually makes connections over SSH.
-- Any type of build tools should be installed on Agents. Agents are going to be the work horses that run builds.
+- Jenkins only runs on the Java versions listed in its [Java support policy](https://www.jenkins.io/doc/book/platform-information/support-policy-java/), which drops older versions over time.
+- SSH should also be installed, since the **controller** (formerly called _master_) usually connects to agents over SSH.
+- Agents are the workhorses that run the builds, so they need the build tools installed (e.g., JDK, Node.js, Docker).
 
 ### Setting up agents
 
-TODO:
-**Menu**: _Dashboard :arrow_right: Manage Jenkins :arrow_right: Manage Nodes and Clouds_.
-- _Permanent Agent_:
-- _Cloud Agent_:
+**Menu**: _Dashboard :arrow_right: Manage Jenkins :arrow_right: Nodes_ (permanent agents) or _Clouds_ (cloud agents).
+- _Permanent Agent_: a dedicated machine (physical, VM or container) that stays connected to the controller. Either the controller connects to it over SSH, or the agent connects to the controller itself (_inbound agent_). We configure its number of executors, its working directory (_remote root directory_) and its labels, which pipelines use to choose where to run.
+- _Cloud Agent_: a temporary agent that a cloud plugin (e.g., Docker, Kubernetes, Amazon EC2) creates on demand when builds are queued, and removes when it's idle. Capacity follows the load, and we only pay for agents while they run.
 
-Specifications to consider when setting up Jenkins Slaves Cloud Agents:
-- The node CPU/memory.
-- The Docker image the slave agent will be based on and what libraries the job builds will need.
+Things to consider when setting up cloud agents:
+- The node's CPU and memory.
+- The Docker image the agent is based on, and the libraries the builds need.
 - Cloud permissions. Does the job communicate with other cloud services?
-- What network security group will be assigned, in case we want to restrict the slave's network traffic.
-- Logging configuration, what will be their destination?
+- The network security group assigned to the agent, if its network traffic must be restricted.
+- Logging configuration. Where should the logs go?
 
 ### Pipeline syntax
 
-A Pipeline can be created in one of the following ways:
-- Through Blue Ocean: after setting up a Pipeline project in Blue Ocean, the Blue Ocean UI helps you write the Pipeline's Jenkinsfile and commit it to source control.
-- Through the classic UI: you can enter a basic Pipeline directly in Jenkins through the classic UI.
-- In Source Code Management (SCM): you can write a Jenkinsfile manually, which you can commit to your project's source control repository.
+A Pipeline can be defined in one of the following ways:
+- In the classic UI: typing the Pipeline script directly in the job's configuration.
+- In Source Control (SCM): writing a `Jenkinsfile` and committing it to the project's repository.
 
-The syntax for defining a Pipeline with either approach is the same, but while Jenkins supports entering Pipeline directly into the classic UI, it is generally considered best practice to define the Pipeline in a Jenkinsfile which Jenkins will then load directly from source control.
+The syntax is the same in both cases, but the best practice is to use a `Jenkinsfile`, so that the pipeline is versioned and reviewed like any other code.
 
 - **Scripted**:
-    - Fully written using Groovy.
-    - We gain access to the wide group of APIs packaged with the Java Development Kit (JDK).
-    - Usually more complex than declarative pipelines.
-    - Can lead to the creation of unstable pipeline code that is difficult to maintain and interpret.
+    - Written in Groovy, with full access to Groovy and to the Java Development Kit (JDK) APIs.
+    - Very flexible, but usually more complex than declarative pipelines.
+    - Can lead to unstable pipeline code that is hard to read and maintain.
 - **Declarative**:
-    - A more strict and pre-defined structure.
-    - Easy to read syntax.
-    - Ideal choice for simpler CI/CD pipelines.
+    - A stricter, predefined structure.
+    - Easy to read.
+    - The recommended choice for most CI/CD pipelines.
 
 #### _Jenkinsfile - Declarative pipeline_
 
@@ -82,36 +145,33 @@ The syntax for defining a Pipeline with either approach is the same, but while J
 pipeline {
     agent { label 'docker-agent-alpine' }  // Agent configured with Docker installed
     environment {
-        // It is a good practice to generate an Access Token in Docker Hub and use it as the password 
-        DOCKERHUB_CREDENTIALS=credentials('dockerhub-credentials')
+        // It is a good practice to generate an Access Token in Docker Hub and use it as the password
+        DOCKERHUB_CREDENTIALS = credentials('dockerhub-credentials')
 
-        // Setting environment variable dynamically using returnStdout
-        A_ENV_VARIABLE="""${sh(
+        // Setting an environment variable dynamically using returnStdout
+        A_ENV_VARIABLE = """${sh(
                 returnStdout: true,
                 script: 'echo "A value"'
-            )}""" 
+            ).trim()}"""
     }
 
     stages {
         stage('Build') {
             steps {
-                // Use current build number as the Docker image tag
-                sh 'docker build -t user/image_repo:$BUILD_NUMBER'
+                // Use the current build number as the Docker image tag
+                sh 'docker build -t user/image_repo:$BUILD_NUMBER .'
             }
         }
         stage('Test') {
-            options {  // Avoid pipeline hanging forever using timeouts
+            options {  // Avoid the pipeline hanging forever using timeouts
                 timeout(time: 5, unit: 'MINUTES')
             }
             steps {
-                // Run container in interactive mode & run NPM tests
-                sh '''
-                docker run -it IMAGE EXECUTABLE
-                npm run test
-                '''
+                // Run the NPM tests inside the built image. No '-it', since pipelines have no TTY
+                sh 'docker run --rm user/image_repo:$BUILD_NUMBER npm run test'
             }
         }
-        stage('Package') {  // Log in & Push image to Docker Hub
+        stage('Package') {  // Log in & push the image to Docker Hub
             steps {
                 // DOCKERHUB_CREDENTIALS => DOCKERHUB_CREDENTIALS_PSW=password; DOCKERHUB_CREDENTIALS_USR=user
                 sh 'echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin'
@@ -120,10 +180,10 @@ pipeline {
         }
         stage('Deployment') {
             when {
-              expression {
-                // If there were any test failures, the value would be UNSTABLE
-                currentBuild.result == null || currentBuild.result == 'SUCCESS'
-              }
+                expression {
+                    // The result would be UNSTABLE if, for example, test reports had failures
+                    currentBuild.currentResult == 'SUCCESS'
+                }
             }
             steps {
                 echo 'Deploying...'
@@ -131,49 +191,62 @@ pipeline {
         }
     }
     post {
-		always {
-			sh 'docker logout'
-		}
-	}
+        always {
+            sh 'docker logout'
+        }
+    }
 }
 ```
-The `agent` instructs Jenkins to allocate an executor (on any available agent/node in the Jenkins environment) and workspace for the entire Pipeline.
 
-Groovy string interpolation **should never** be used with credentials. This is because the sensitive environment variable will be interpolated during Groovy evaluation, and the environment variable's value could be made available earlier than intended, resulting in sensitive data leaking in various contexts.
+The top-level `agent` tells Jenkins to allocate an executor and a workspace for the entire Pipeline, on an agent that matches the given label.
 
-## Deployment Strategies
-
-- Blue/Green Deployment (zero downtime): A blue/green deployment process is a common technique for organizations practicing continuous deployment, as it makes it easier to roll back a release in the event of a problem by keeping the old code online until you're confident that the changes are working as expected. If required, you can follow an initial canary deployment with a blue/green rollout.
-- Hot Deployment
-- Canary Deployment
-
-## Fixing Production Bugs
-
-- **Hotfix**: engineers rollout a new update quickly that fixes previous version bugs.
-
-## Pipeline Performance Metrics
-
-- **Code coverage**: automated tests should provide the majority of your test coverage, freeing up your QA engineers to focus on exploratory testing and defining new test cases.
-- **Build duration**: build duration or build time measures the time taken to complete the various stages of the automated pipeline.
-- **Test pass rate**: the percentage of test cases that passed successfully for a given build.
-- **Time to fix tests**: time to fix tests is the time between a build reporting a failed test and the same test passing on a subsequent build. This metric gives you an indication of how quickly you're able to respond to issues identified in the pipeline.
+**Never** use Groovy string interpolation (double quotes) with credentials. Groovy would insert the secret into the command before it runs, which can leak it, for example in the build log or the process list. Use single quotes instead, so that the shell expands the variable, as in the `Package` stage above.
 
 ## Pipeline Triggers
 
-Events that can trigger a CI/CD pipeline (e.g., webhooks in GitLab):
+| Trigger | Runs the pipeline when... | GitHub Actions (`on:`) | GitLab CI/CD (`CI_PIPELINE_SOURCE`) |
+| ------- | ------------------------- | ------------------------ | ------------------------------------- |
+| Push | Commits are pushed to a branch. | `push` | `push` |
+| Pull/merge request | A pull/merge request is opened or updated. | `pull_request` | `merge_request_event` |
+| Tag/release | A tag is pushed or a release is published. | `push` (`tags:`), `release` | `push` (with `CI_COMMIT_TAG` set) |
+| Schedule | A cron schedule fires (e.g., nightly builds). | `schedule` | `schedule` |
+| Manual | Someone starts it from the UI. | `workflow_dispatch` | `web` |
+| Another pipeline | Another pipeline finishes or triggers it. | `workflow_run` | `pipeline`, `parent_pipeline` |
+| API/webhook | An external system calls the API. | `repository_dispatch` | `api`, `trigger` |
 
-| Event | Description |
-| ----- | ----------- |
-| Push event | A push is made to the repository. |
-| Tag event | Tags are created or deleted in the repository. |
-| Issue event | A new issue is created or an existing issue is updated, closed, or reopened. |
-| Comment event | A new comment is made on commits, merge requests, issues, and code snippets. |
-| Merge request event | A merge request is created, updated, merged, or closed, or a commit is added in the source branch. |
-| Wiki page event | A wiki page is created, updated, or deleted. |
-| Pipeline event | A pipeline status changes. |
-| Job event | A job status changes. |
-| Deployment event | A deployment starts, succeeds, fails, or is canceled. |
-| Group member event | A user is added or removed from a group, or a user's access level or access expiration date changes. |
-| Subgroup event | A subgroup is created or removed from a group. |
-| Feature flag event | A feature flag is turned on or off. |
-| Release event | A release is created or updated. |
+Pull/merge request pipelines are the main CI gate: they test changes before they're merged, and branch protection rules can block the merge until they pass.
+
+## Deployment Strategies
+
+- **Blue/Green Deployment** (zero downtime): two identical environments run side by side. _Blue_ serves the current version while the new version is deployed to _green_. Once green is verified, the traffic is switched to it (e.g., at the load balancer). Rolling back only means switching the traffic back to blue, but running two environments doubles the infrastructure cost during the release. A canary deployment can be done first, followed by a blue/green rollout.
+- **Rolling Deployment** (zero downtime): instances are replaced with the new version a few at a time, until all of them are updated. It needs no extra environment, but both versions serve traffic during the rollout, so they must be compatible, and rolling back takes as long as rolling forward. It's the default strategy for Kubernetes Deployments (see [Container Orchestration](../Containerization/Container%20Orchestration.md#kubernetes-objects)).
+- **Canary Deployment**: the new version is first released to a small share of users or traffic (e.g., 5%). If its error rate and latency stay healthy, the share is gradually increased until it serves everyone. Otherwise, it's rolled back, having affected only a few users.
+- **Hot Deployment**: new code is loaded into a running application server without restarting it (e.g., replacing a WAR file in Tomcat). It avoids restart downtime, but can leave the application in an inconsistent state or leak memory, so it's mostly used in development.
+- **Feature Flags** (or toggles): new code is deployed switched off, and is turned on at runtime for chosen users, without a new deployment. This separates _deploying_ code from _releasing_ a feature, and turning a flag off is the fastest rollback. Old flags must be removed, or they pile up as technical debt.
+
+## Push Vs Pull-based Deployment
+
+- **Push-based**: the pipeline deploys to the target, for example by running `kubectl apply` or a deploy script. It's simple, but the CI system needs credentials to every environment.
+- **Pull-based** (**GitOps**): the desired state of each environment is stored in a Git repository. An agent running inside the target, such as Argo CD or Flux for Kubernetes, watches the repository and applies any change. The pipeline only updates Git, so it needs no credentials to the environment. The agent also reverts manual changes ([drift](./Infrastructure%20as%20Code.md#state-and-drift)), and every deployment is a Git commit that can be reviewed and reverted.
+
+## Fixing Production Bugs
+
+- **Hotfix**: a small, urgent fix released quickly to correct a bug in production, usually outside of the regular release cycle.
+- **Rollback**: redeploying the previous working version while the bug is fixed.
+
+## Pipeline Performance Metrics
+
+- **Code coverage**: the percentage of code exercised by automated tests. Automated tests should cover most of the code, so that QA engineers can focus on exploratory testing and on defining new test cases.
+- **Build duration**: the time taken to complete the stages of the automated pipeline.
+- **Test pass rate**: the percentage of test cases that passed for a given build.
+- **Time to fix tests**: the time between a build reporting a failed test and the same test passing in a later build. It shows how quickly the team responds to issues found by the pipeline.
+
+### DORA metrics
+
+The four metrics from Google's DevOps Research and Assessment (DORA) program are the standard way to measure a team's delivery performance:
+- **Deployment frequency**: how often the team deploys to production.
+- **Lead time for changes**: the time from a commit to that commit running in production.
+- **Change failure rate**: the percentage of deployments that cause a failure in production.
+- **Failed deployment recovery time**: how long it takes to recover from a failed deployment.
+
+The first two measure speed and the last two measure stability. High-performing teams do well on both.

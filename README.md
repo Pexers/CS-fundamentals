@@ -1,5 +1,5 @@
 # Computer Science Fundamentals 📖💻
-A sum up of fundamental concepts in the fields of **Computer Science**.
+A summary of fundamental concepts in **Computer Science**.
 
 > [!NOTE]
 > - Code snippets are written in **Java** programming language.
@@ -49,6 +49,7 @@ A sum up of fundamental concepts in the fields of **Computer Science**.
 - ### Networking
 	- [**Area Networks**](/Networking/Area%20Networks.md)
 	- [**Domain Name System**](/Networking/Domain%20Name%20System.md)
+	- [**IP Addressing**](/Networking/IP%20Addressing.md)
 	- [**Network Models**](/Networking/Network%20Models.md)
 	- [**Network Protocols**](/Networking/Network%20Protocols.md)
 	- [**Proxy Servers**](/Networking/Proxy%20Servers.md)

@@ -5,7 +5,7 @@ const root = process.env.GITHUB_WORKSPACE || path.resolve(__dirname, '../..')
 const readmePath = path.join(root, 'README.md')
 const startMarker = '<!-- toc:start -->'
 const endMarker = '<!-- toc:end -->'
-const ignoredNames = new Set(['LICENSE', 'README.md', 'desktop.ini'])
+const ignoredNames = new Set(['AGENTS.md', 'LICENSE', 'README.md', 'desktop.ini'])
 
 function escapeMarkdown(value) {
   return value.replace(/[\\`*_[\]<>]/g, '\\$&')

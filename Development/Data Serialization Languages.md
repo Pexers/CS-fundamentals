@@ -2,13 +2,14 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-Data serialization languages are formats used to encode data structures or objects so they can be stored, transmitted, and reconstructed later. They are essential for data exchange between systems, APIs, and configuration files.
+Data serialization languages are formats that encode data structures or objects so they can be stored, sent, and rebuilt later. Systems use them to exchange data, for example in APIs and configuration files.
 
 ## Common Data Serialization Languages
 
 - **BSON (Binary JSON):**
-	- Binary-encoded serialization of JSON-like documents.
-	- Used by MongoDB for efficient storage and retrieval.
+	- Binary encoding of JSON-like documents.
+	- Adds types that JSON lacks, such as dates and binary data.
+	- Used by MongoDB to store and query documents efficiently.
 
 - **JSON (JavaScript Object Notation):**
 	- Lightweight, human-readable, and easy to parse.
@@ -17,12 +18,12 @@ Data serialization languages are formats used to encode data structures or objec
 
 - **Protocol Buffers (protobuf):**
 	- Language-neutral, platform-neutral, extensible binary format developed by Google.
-	- Requires schema definition; used for high-performance communication between services.
+	- Requires a schema definition. Used for high-performance communication between services (e.g., gRPC).
 
 - **TOML (Tom's Obvious, Minimal Language):**
 	- Minimal, human-readable configuration file format.
 	- Supports hierarchical data using tables and arrays.
-	- Popular in Rust and Python projects for configuration.
+	- Popular in Rust and Python projects for configuration (e.g., `Cargo.toml`, `pyproject.toml`).
 
 - **XML (eXtensible Markup Language):**
 	- Text-based, hierarchical, and self-descriptive.
@@ -38,7 +39,7 @@ Data serialization languages are formats used to encode data structures or objec
 
 ### BSON Example
 
-BSON is a binary format, but its structure is similar to JSON. Example (conceptual):
+BSON is binary and not human-readable. Conceptually, a document looks like JSON:
 ```javascript
 {
 	name: "John Doe",
@@ -46,7 +47,6 @@ BSON is a binary format, but its structure is similar to JSON. Example (conceptu
 	languages: ["Python", "JavaScript", "Go"]
 }
 ```
-Actual BSON is not human-readable, but tools like MongoDB use this structure internally.
 
 ### JSON Example
 
@@ -60,11 +60,12 @@ Actual BSON is not human-readable, but tools like MongoDB use this structure int
 
 ### Protocol Buffers Example
 
-Protocol Buffers require a schema definition. Example schema and data:
+Protocol Buffers require a schema definition:
 
 **Schema (person.proto):**
 ```proto
 syntax = "proto3";
+
 message Person {
 	string name = 1;
 	int32 age = 2;
@@ -72,8 +73,7 @@ message Person {
 }
 ```
 
-**Serialized Data (binary, not human-readable):**
-The data is encoded in a compact binary format after compiling the schema.
+The `protoc` compiler generates classes from the schema for a target language (e.g., Java). These classes serialize `Person` objects to a compact binary format that isn't human-readable.
 
 ### TOML Example
 
@@ -90,16 +90,16 @@ languages = ["Python", "JavaScript", "Go"]
 	<name>John Doe</name>
 	<age>30</age>
 	<languages>
-		 <language>Python</language>
-		 <language>JavaScript</language>
-		 <language>Go</language>
+		<language>Python</language>
+		<language>JavaScript</language>
+		<language>Go</language>
 	</languages>
 </person>
 ```
 
 ### YAML Example
 
-YAML documents start with three dashes (`---`), indicating the beginning of a new document. YAML supports multiple documents in a single file, separated by these dashes.
+Three dashes (`---`) mark the start of a document. They're optional for a single document, but let one file hold multiple documents.
 
 ```yaml
 ---
@@ -110,5 +110,3 @@ languages:
   - JavaScript
   - Go
 ```
-
-Compliant YAML parsers recognize each set of dashes as the start of a new document.

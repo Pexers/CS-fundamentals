@@ -12,7 +12,7 @@ Patterns are proven, reusable solutions to problems that occur over and over aga
 ### Presentation patterns
 
 These patterns separate the user interface from the business logic, following the Separation of Concerns principle:
-- **MVC** (Model-View-Controller): the _Model_ holds the data and business logic, the _View_ renders it, and the _Controller_ handles user input and updates the Model. Widely used by web frameworks such as Spring MVC, Ruby on Rails and Django.
+- **MVC** (Model-View-Controller): the _Model_ holds the data and business logic, the _View_ renders it, and the _Controller_ handles user input and updates the Model. Widely used by web frameworks such as Spring MVC, Ruby on Rails and Django (which calls its variant MTV: Model-Template-View).
 - **MVP** (Model-View-Presenter): similar to MVC, but the View is passive and all presentation logic lives in the _Presenter_, which makes it easier to unit test.
 - **MVVM** (Model-View-ViewModel): the _ViewModel_ exposes data and commands that the View binds to, so the View updates automatically when the data changes. Common in Android, WPF and modern frontend frameworks.
 - **VIPER** (View-Interactor-Presenter-Entity-Router): splits each screen into five components with a single responsibility each. Mostly used in iOS applications.
@@ -33,7 +33,9 @@ Dependency Injection (DI) is a technique where an object receives the objects it
 class OrderService {
 	private final EmailSender sender = new SmtpEmailSender();
 }
+```
 
+```java
 // With DI: the dependency is injected through the constructor
 class OrderService {
 	private final EmailSender sender;
@@ -46,19 +48,19 @@ class OrderService {
 
 ## Design Patterns
 
-Popularized by the "_Design Patterns: Elements of Reusable Object-Oriented Software_" book by the _Gang of Four_, there are three types of design patterns:
+Popularized by the book "_Design Patterns: Elements of Reusable Object-Oriented Software_" (1994) by the _Gang of Four_ (Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides), design patterns are divided into three types:
 
-- **Creational Patterns**: These patterns provide freedom of choice between creating objects by hiding the logic. The objects constructed are decoupled from the implemented system. Some of the examples of creational patterns are: Factory, Abstract Factory, Builder, Prototype and Singleton.
-- **Structural Patterns**: These patterns help in defining how the structures of classes and objects should be like for defining the composition between classes, interfaces and objects. Some of the examples of structural patterns are: Adapter, Facade, Decorator and Proxy.
-- **Behavioral Patterns**: These patterns help to define how the objects should communicate and interact with one another. Some of the examples of behavioral patterns are: Command, Iterator, Observer and Strategy.
+- **Creational Patterns**: deal with object creation. They hide the creation logic, so the code is decoupled from the concrete classes it instantiates. Examples: Factory Method, Abstract Factory, Builder, Prototype and Singleton.
+- **Structural Patterns**: define how classes and objects are composed into larger structures. Examples: Adapter, Facade, Decorator and Proxy.
+- **Behavioral Patterns**: define how objects communicate and share responsibilities. Examples: Command, Iterator, Observer and Strategy.
 
-| Pattern   | Type        | Problem it solves                                                                       |
-| --------- | ----------- | --------------------------------------------------------------------------------------- |
-| Singleton | Creational  | Ensures a class has only one instance, such as a shared configuration or connection pool. |
-| Factory   | Creational  | Creates objects without exposing which concrete class is instantiated.                  |
-| Builder   | Creational  | Builds complex objects step by step, avoiding constructors with many parameters.        |
-| Adapter   | Structural  | Lets classes with incompatible interfaces work together.                                |
-| Decorator | Structural  | Adds behavior to an object dynamically, without changing its class.                     |
-| Facade    | Structural  | Provides a simple interface to a complex subsystem.                                     |
-| Observer  | Behavioral  | Notifies multiple objects automatically when the state of another object changes.       |
-| Strategy  | Behavioral  | Makes a family of algorithms interchangeable at runtime.                                |
+| Pattern        | Type        | Problem it solves                                                                         |
+| -------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| Singleton      | Creational  | Ensures a class has only one instance, such as a shared configuration or connection pool. |
+| Factory Method | Creational  | Creates objects without exposing which concrete class is instantiated.                    |
+| Builder        | Creational  | Builds complex objects step by step, avoiding constructors with many parameters.          |
+| Adapter        | Structural  | Lets classes with incompatible interfaces work together.                                  |
+| Decorator      | Structural  | Adds behavior to an object dynamically, without changing its class.                       |
+| Facade         | Structural  | Provides a simple interface to a complex subsystem.                                       |
+| Observer       | Behavioral  | Notifies multiple objects automatically when the state of another object changes.         |
+| Strategy       | Behavioral  | Makes a family of algorithms interchangeable at runtime.                                  |

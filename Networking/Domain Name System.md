@@ -2,18 +2,18 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-The **Domain Name System (DNS)** is a hierarchical and distributed naming system that translates human-readable domain names, such as `www.example.com`, into machine-readable IP addresses, such as `93.184.216.34`. It is often described as the "phonebook of the Internet" because it allows users to access resources using memorable names instead of numeric addresses.
+The **Domain Name System (DNS)** is a hierarchical and distributed naming system that translates human-readable domain names, such as `www.example.com`, into IP addresses, such as `192.0.2.1`. It's often called the "phonebook of the Internet", because it lets users reach resources by name instead of by numeric address.
 
-DNS operates on a client-server model using the **UDP** protocol on port **53** for standard queries, with **TCP** port **53** used for zone transfers and large responses.
+DNS follows a client-server model. Standard queries use **UDP** port **53**, while zone transfers and large responses use **TCP** port **53**.
 
 ## How DNS Works
 
-At its core, DNS maps domain names to IP addresses through a globally distributed database of records. When a user enters a domain name into a browser, a DNS resolver is responsible for finding the corresponding IP address by querying multiple DNS servers on behalf of the client.
+DNS maps domain names to IP addresses through a globally distributed database of records. When a user enters a domain name in a browser, a DNS resolver finds the matching IP address by querying several DNS servers on behalf of the client.
 
-Key components include:
+Key components:
 
 - **DNS Resolver**: A server that receives queries from clients and recursively resolves them by querying other DNS servers.
-- **Root Name Server**: The top-level DNS server that directs queries to the appropriate TLD name server.
+- **Root Name Server**: The top-level DNS server that directs queries to the appropriate TLD name server. There are 13 root server identities (`a.root-servers.net` to `m.root-servers.net`), each served by many machines around the world that share the same IP address (_anycast_).
 - **TLD Name Server**: Manages domains under a specific top-level domain, such as `.com`, `.org`, or `.net`.
 - **Authoritative Name Server**: Holds the actual DNS records for a domain and provides definitive answers.
 
@@ -23,11 +23,11 @@ The DNS namespace is structured as an inverted tree, read from right to left:
 
 ```text
 www.example.com.
-│   │       │   │
-│   │       │   └── Root domain (implied trailing dot)
-│   │       └────── Top-Level Domain (TLD): .com
-│   └────────────── Second-Level Domain: example
-└────────────────── Subdomain/Host: www
+│   │       │  │
+│   │       │  └── Root domain (implied trailing dot)
+│   │       └───── Top-Level Domain (TLD): .com
+│   └───────────── Second-Level Domain: example
+└───────────────── Subdomain/Host: www
 ```
 
 - **Root Domain** (`.`): The highest level of the DNS hierarchy, managed by root name servers.
@@ -37,36 +37,34 @@ www.example.com.
 
 ## DNS Record Types
 
-DNS records are entries stored on authoritative name servers that provide information about a domain. The most common record types are described below.
+DNS records are entries stored on authoritative name servers that provide information about a domain. The most common types are:
 
 ### A Record
 
 An **A record** maps a domain name to an IPv4 address.
 
 ```text
-example.com.    IN    A    93.184.216.34
+example.com.    IN    A    192.0.2.1
 ```
-
-Use an A record when you want a hostname to resolve directly to an IPv4 address.
 
 ### AAAA Record
 
 An **AAAA record** (quad-A record) maps a domain name to an IPv6 address.
 
 ```text
-example.com.    IN    AAAA    2606:2800:220:1:248:1893:25c8:1946
+example.com.    IN    AAAA    2001:db8::1
 ```
 
 ### CNAME Record
 
-A **CNAME record** (Canonical Name record) maps one domain name to another, instead of pointing directly to an IP address. It is commonly used to alias one name to another.
+A **CNAME record** (Canonical Name record) makes one domain name an alias of another, instead of pointing directly to an IP address.
 
 ```text
 www.example.com.    IN    CNAME    example.com.
 ```
 
 > [!IMPORTANT]
-> A CNAME record cannot coexist with other records for the same name. Additionally, CNAME records should not be placed at the root of a domain (apex); use an **ALIAS** or **ANAME** record if your DNS provider supports it.
+> A CNAME record cannot coexist with other records for the same name. For this reason, it can't be placed at the root of a domain (apex), which always has SOA and NS records. Use an **ALIAS** or **ANAME** record instead if your DNS provider supports it.
 
 ### MX Record
 
@@ -88,10 +86,10 @@ example.com.    IN    NS    ns2.example.com.
 
 ### PTR Record
 
-A **PTR record** (Pointer record) maps an IP address back to a domain name. It is primarily used for reverse DNS lookups, often for email anti-spam verification.
+A **PTR record** (Pointer record) maps an IP address back to a domain name. It's used for reverse DNS lookups, often by mail servers to detect spam. The IPv4 address is written in reverse order under the special `in-addr.arpa` domain.
 
 ```text
-34.216.184.93.in-addr.arpa.    IN    PTR    example.com.
+1.2.0.192.in-addr.arpa.    IN    PTR    example.com.
 ```
 
 ### SOA Record
@@ -104,13 +102,13 @@ example.com.    IN    SOA    ns1.example.com. admin.example.com. (
                         3600        ; Refresh
                         1800        ; Retry
                         604800      ; Expire
-                        86400       ; Minimum TTL
+                        86400       ; Negative caching TTL (how long "not found" answers are cached)
 )
 ```
 
 ### TXT Record
 
-A **TXT record** (Text record) stores arbitrary text information associated with a domain. It is commonly used for domain verification, SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), and DMARC policies.
+A **TXT record** (Text record) stores arbitrary text for a domain. It's commonly used for domain verification, SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), and DMARC policies.
 
 ```text
 example.com.    IN    TXT    "v=spf1 include:_spf.example.com ~all"
@@ -126,7 +124,7 @@ _sip._tcp.example.com.    IN    SRV    10 5 5060 sipserver.example.com.
 
 ### CAA Record
 
-A **CAA record** (Certification Authority Authorization record) specifies which certificate authorities are permitted to issue SSL/TLS certificates for a domain.
+A **CAA record** (Certification Authority Authorization record) specifies which certificate authorities are allowed to issue TLS certificates for a domain.
 
 ```text
 example.com.    IN    CAA    0 issue "letsencrypt.org"
@@ -134,53 +132,49 @@ example.com.    IN    CAA    0 issue "letsencrypt.org"
 
 ## DNS Resolution Process
 
-When a client requests the IP address for `www.example.com`, the following steps occur:
+When a client looks up the IP address of `www.example.com`:
 
-1. **Client Query**: The client sends a query to its configured DNS resolver, typically provided by the operating system or local network.
+1. **Client Query**: If the answer isn't in the browser cache, the OS cache or the `hosts` file, the client sends a query to its configured DNS resolver. The resolver is usually provided by the ISP or the local network, or is a public one, such as `1.1.1.1` or `8.8.8.8`.
 2. **Resolver Cache**: The resolver checks its cache for a recent answer. If found, it returns the result immediately.
 3. **Root Server Query**: If the answer is not cached, the resolver queries a root name server for the `.com` TLD name servers.
 4. **TLD Server Query**: The resolver queries a `.com` TLD server for the authoritative name servers of `example.com`.
 5. **Authoritative Server Query**: The resolver queries the authoritative name server for `example.com`, which returns the A record for `www.example.com`.
 6. **Response to Client**: The resolver caches the result and returns the IP address to the client.
 
-This process is known as **recursive resolution**, while the queries between resolver and authoritative servers are called **iterative queries**.
+The client's query to the resolver is a **recursive query**, since the resolver does all the work. The resolver's queries to the root, TLD and authoritative servers are **iterative queries**, since each server only points to the next one.
 
 ## DNS Caching and TTL
 
-DNS responses are cached at multiple levels to improve performance and reduce load on authoritative servers:
+DNS responses are cached at several levels to improve performance and reduce the load on authoritative servers:
 
-- **Browser Cache**: Modern browsers cache DNS records for a short period.
+- **Browser Cache**: Browsers cache DNS records for a short period.
 - **Operating System Cache**: The OS maintains a local DNS cache.
 - **Resolver Cache**: DNS resolvers cache responses based on the record's TTL value.
 
-The **Time To Live (TTL)** is a value in seconds that tells caches how long a DNS record should be considered valid. After the TTL expires, the cache must query the authoritative server again for an updated value.
+The **Time To Live (TTL)** is a value in seconds that tells caches how long a DNS record is valid. When the TTL expires, the record must be looked up again.
 
 > [!TIP]
 > Lower TTL values allow faster propagation of DNS changes but increase query load. Higher TTL values reduce query load but slow down propagation.
 
 ## DNSSEC
 
-**DNSSEC** (Domain Name System Security Extensions) adds a layer of security to DNS by enabling cryptographic verification of DNS responses. It protects against attacks such as DNS spoofing and cache poisoning by allowing resolvers to verify that DNS data has not been tampered with and originates from the legitimate authoritative source.
+**DNSSEC** (Domain Name System Security Extensions) lets resolvers verify that DNS responses come from the legitimate authoritative server and weren't tampered with. It protects against attacks such as DNS spoofing and cache poisoning.
 
-DNSSEC uses digital signatures and public-key cryptography but does not encrypt DNS traffic itself.
+DNSSEC uses [digital signatures](../Security/Cryptography.md#digital-signatures), but it doesn't encrypt DNS traffic. Protocols such as DNS over TLS (DoT, TCP port 853) and DNS over HTTPS (DoH, port 443) do.
 
 ## Common DNS Tools
 
-Several command-line tools are useful for querying and troubleshooting DNS:
+```sh
+# Query a specific record type (flexible DNS lookup utility)
+$ dig www.example.com A
 
-- **`dig`**: A flexible DNS lookup utility.
-  ```bash
-  dig www.example.com A
-  ```
-- **`nslookup`**: A simple tool for querying DNS records.
-  ```bash
-  nslookup www.example.com
-  ```
-- **`host`**: A straightforward utility for DNS lookups.
-  ```bash
-  host www.example.com
-  ```
-- **`whois`**: Retrieves domain registration information.
-  ```bash
-  whois example.com
-  ```
+# Follow the resolution from the root servers down to the authoritative server
+$ dig +trace www.example.com
+
+# Simple DNS lookup
+$ nslookup www.example.com
+$ host www.example.com
+
+# Get domain registration information
+$ whois example.com
+```

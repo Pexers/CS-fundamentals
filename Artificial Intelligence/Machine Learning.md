@@ -35,7 +35,7 @@ A neural network is made of layers of interconnected _neurons_. Each connection 
 	3. **Backpropagation** calculates how much each parameter contributed to the error.
 	4. **Gradient descent** nudges every parameter in the direction that reduces the loss.
 	5. This repeats over the whole dataset multiple times (_epochs_).
-- **Inference**: using the trained model, with its parameters frozen, to make predictions on new data. Training is done once and is very expensive, while inference happens on every request.
+- **Inference**: using the trained model, with its parameters frozen, to make predictions on new data. Training is expensive and happens rarely, while inference happens on every request.
 
 Training typically requires GPUs (see [Hardware Components](../Computing%20Systems/Hardware%20Components.md#gpu-graphics-processing-unit)) because it consists of massive amounts of parallel matrix multiplications.
 

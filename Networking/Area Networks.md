@@ -2,57 +2,36 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-> [!NOTE]
-> Work in progress.
+A network is a group of connected computers that can send data to each other. Networks are usually classified by the area they cover and by their purpose:
 
-A network is a group of connected computers that are able to send data to each other.
+1. **Personal Area Network (PAN)**: the smallest type of network. It connects the devices around one person, such as a phone, laptop, smartwatch and headphones, within a few meters. It typically uses Bluetooth or USB.
+2. **Local Area Network (LAN)**: connects computers and devices within a small area, such as a home, an office or a single building, usually over Ethernet. LANs connect to wide area networks (WANs) through routers.
+3. **Wireless Local Area Network (WLAN)**: a LAN that uses wireless technology, such as Wi-Fi, instead of cables.
+4. **Virtual Local Area Network (VLAN)**: splits one physical LAN into several isolated logical networks, by tagging each Ethernet frame with a VLAN ID (IEEE 802.1Q). Devices in different VLANs can only talk through a router, even if they share the same switch.
+5. **Campus Area Network (CAN)**: connects several LANs across nearby buildings, such as a university or a company campus. It's larger than a LAN, but smaller than a MAN.
+6. **Metropolitan Area Network (MAN)**: covers a town or a city. It's larger than a CAN, but smaller than a WAN, and is usually owned by a city council, a utility company or an ISP.
+7. **Wide Area Network (WAN)**: connects networks across large distances, such as cities, countries or continents. Companies build WANs with leased lines, MPLS or SD-WAN to connect their offices. The Internet is the largest WAN, and no single organization owns it.
+8. **Storage Area Network (SAN)**: a dedicated high-speed network that connects servers to shared storage devices, separate from the LAN. Servers access SAN storage as if it were a locally attached drive. It typically uses Fibre Channel or iSCSI.
+9. **System Area Network (also known as SAN)**: a local, high-speed and low-latency network that connects the nodes of a cluster (e.g., with InfiniBand), so that they operate as a single system.
+10. **Passive Optical LAN (POLAN)**: an alternative to switch-based copper Ethernet LANs that uses [PON](#pon-network-structure) technology inside a building. A single-mode optical fiber is split by passive optical splitters to serve many users and devices (point-to-multipoint).
+11. **Enterprise Private Network (EPN)**: a private network that a company builds to securely connect its offices and share resources.
+12. **Virtual Private Network (VPN)**: extends a private network across the Internet through an encrypted tunnel. Users can access the private network remotely, as if their devices were directly connected to it.
 
-1. Personal Area Network (PAN)
-The smallest and most basic type of network, a PAN is made up of a wireless modem, a computer or two, phones, printers, tablets, etc., and revolves around one person in one building. These types of networks are typically found in small offices or residences, and are managed by one person or organization from a single device.
+## PON Network Structure
 
-2. Local Area Network (LAN)
-We're confident that you've heard of these types of networks before – LANs are the most frequently discussed networks, one of the most common, one of the most original and one of the simplest types of networks. LANs connect groups of computers and low-voltage devices together across short distances (within a building or between a group of two or three buildings in close proximity to each other) to share information and resources. Enterprises typically manage and maintain LANs.
-Using routers, LANs can connect to wide area networks (WANs, explained below) to rapidly and safely transfer data.
+A **Passive Optical Network (PON)** is a point-to-multipoint fiber network that ISPs use to deliver fiber to the home (FTTH). It's called _passive_ because the equipment between the ISP and its customers, the optical splitters, needs no power. A single fiber from the ISP is split to serve up to 32, 64 or 128 customers, who share its bandwidth. Common standards are **GPON** (2.5 Gbps download, 1.25 Gbps upload) and **XGS-PON** (10 Gbps both ways).
 
-3. Wireless Local Area Network (WLAN)
-Functioning like a LAN, WLANs make use of wireless network technology, such as Wi-Fi. Typically seen in the same types of applications as LANs, these types of networks don't require that devices rely on physical cables to connect to the network.
+```text
+ISP network ── OLT ── fiber ── Splitter ─┬─ ONT (customer 1)
+                                         ├─ ONT (customer 2)
+                                         └─ ...
+```
 
-4. Campus Area Network (CAN)
-Larger than LANs, but smaller than metropolitan area networks (MANs, explained below), these types of networks are typically seen in universities, large K-12 school districts or small businesses. They can be spread across several buildings that are fairly close to each other so users can share resources.
+### OLT Vs ONT/ONU Vs ONR
 
-5. Metropolitan Area Network (MAN)
-These types of networks are larger than LANs but smaller than WANs – and incorporate elements from both types of networks. MANs span an entire geographic area (typically a town or city, but sometimes a campus). Ownership and maintenance is handled by either a single person or company (a local council, a large company, etc.).
-
-6. Wide Area Network (WAN)
-Slightly more complex than a LAN, a WAN connects computers together across longer physical distances. This allows computers and low-voltage devices to be remotely connected to each other over one large network to communicate even when they're miles apart.
-The Internet is the most basic example of a WAN, connecting all computers together around the world. Because of a WAN's vast reach, it is typically owned and maintained by multiple administrators or the public.
-
-7. Storage-Area Network (SAN)
-As a dedicated high-speed network that connects shared pools of storage devices to several servers, these types of networks don't rely on a LAN or WAN. Instead, they move storage resources away from the network and place them into their own high-performance network. SANs can be accessed in the same fashion as a drive attached to a server. Types of storage-area networks include converged, virtual and unified SANs.
-
-8. System-Area Network (also known as SAN)
-This term is fairly new within the past two decades. It is used to explain a relatively local network that is designed to provide high-speed connection in server-to-server applications (cluster environments), storage area networks (called “SANs” as well) and processor-to-processor applications. The computers connected on a SAN operate as a single system at very high speeds.
-
-9. Passive Optical Local Area Network (POLAN)
-As an alternative to traditional switch-based Ethernet LANs, POLAN technology can be integrated into structured cabling to overcome concerns about supporting traditional Ethernet protocols and network applications such as PoE (Power over Ethernet). A point-to-multipoint LAN architecture, POLAN uses optical splitters to split an optical signal from one strand of singlemode optical fiber into multiple signals to serve users and devices.
-
-10. Enterprise Private Network (EPN)
-These types of networks are built and owned by businesses that want to securely connect its various locations to share computer resources.
-
-11. Virtual Private Network (VPN)
-By extending a private network across the Internet, a VPN lets its users send and receive data as if their devices were connected to the private network – even if they're not. Through a virtual point-to-point connection, users can access a private network remotely.
-
-----
-
-### PON Network Structure
-
-TODO:
-
-#### OLT Vs ONT/ONU Vs ONR
-
-Optical Line Terminal (OLT) - where fiber comes from (MEO)
-Optical Network Terminal (ONT) or Optional Network Unit (ONU) - device that receives the fiber (UFiber NanoG).
-Optical Network Router (ONR) - MEO Router
+- **Optical Line Terminal (OLT)**: the ISP's equipment, where the fiber starts. It connects the PON to the ISP's network and manages the ONTs.
+- **Optical Network Terminal (ONT)** or **Optical Network Unit (ONU)**: the device at the customer's premises that receives the fiber and converts the optical signal to Ethernet. The two terms are often used interchangeably.
+- **Optical Network Router (ONR)**: an ONT with a built-in router, so a single device both terminates the fiber and provides the home network (e.g., Wi-Fi). Many ISPs supply this type of device.
 
 > [!TIP]
 > For forward and reverse proxies, see [Proxy Servers](./Proxy%20Servers.md).

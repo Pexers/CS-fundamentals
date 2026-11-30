@@ -19,7 +19,7 @@ SELECT customers.name, COUNT(orders.id) AS total_orders
 FROM customers
 JOIN orders ON orders.customer_id = customers.id
 WHERE orders.created_at >= '2026-01-01'
-GROUP BY customers.name
+GROUP BY customers.id, customers.name
 ORDER BY total_orders DESC;
 ```
 
@@ -52,6 +52,6 @@ Relational databases remain the default choice for most applications. NoSQL data
 
 ## Replication & Partitioning
 
-As databases grow, a single machine is no longer enough. Two techniques are used to distribute them (see [Consistency & Availability](../Infrastructure/Distributed%20Systems/Consistency%20%26%20Availability.md)):
+As databases grow, a single machine is no longer enough. Two techniques distribute them across machines (see [Consistency & Availability](../Infrastructure/Distributed%20Systems/Consistency%20%26%20Availability.md)):
 - **Replication**: copies the same data across multiple nodes. A common setup has a single _primary_ that accepts writes and multiple _replicas_ that serve reads and can take over if the primary fails.
-- **Partitioning** (or **sharding**): splits the data across multiple nodes, so that each one stores only a subset (e.g., customers A-M on one node, N-Z on another). This allows scaling writes and storage beyond a single machine.
+- **Partitioning**: splits the data into subsets (e.g., customers A-M and N-Z). When the partitions are spread across multiple nodes, it's called **sharding**. This allows scaling writes and storage beyond a single machine.

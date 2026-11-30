@@ -2,43 +2,61 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-> [!NOTE]
-> Work in progress.
+A proxy server is an intermediary server that forwards requests and responses between clients and servers.
 
-## Forward Proxy vs. Reverse Proxy
+## Forward Proxy Vs Reverse Proxy
 
-A forward proxy, often simply called a proxy, proxy server, or web proxy, is a server that sits in front of a group of client machines. When those computers make requests to sites and services on the Internet, the proxy server intercepts those requests and communicates with web servers on behalf of those clients, like a middleman.
-- Protect identity online: in some cases, regular Internet users simply desire increased anonymity online, but in other cases, Internet users live in places where the government can impose serious consequences to political dissidents. Criticizing the government in a web forum or on social media can lead to fines or imprisonment for these users. If one of these dissidents uses a forward proxy to connect to a website where they post politically sensitive comments, the IP address used to post the comments will be harder to trace back to the dissident. Only the IP address of the proxy server will be visible.
-- Avoid institutional browsing restrictions: some governments, schools, and other organizations use firewalls to give their users access to a limited version of the Internet. A forward proxy can be used to get around these restrictions, as they let the user connect to the proxy rather than directly to the sites they are visiting.
-- Block access to certain content:  proxies can also be set up to block a group of users from accessing certain sites. For example, a school network might be configured to connect to the web through a proxy which enables content filtering rules, refusing to forward responses from Facebook and other social media sites.
+A **forward proxy**, often just called a proxy, proxy server or web proxy, sits in front of a group of client machines. When those clients make requests to the Internet, the proxy intercepts them and talks to the web servers on their behalf, like a middleman. It's used to:
+- **Protect identity online**: websites only see the proxy's IP address, not the client's. This makes it harder to trace users, such as journalists or political dissidents, back to their activity.
+- **Bypass browsing restrictions**: some governments, schools and companies use firewalls to limit which sites users can access. Users can get around these restrictions by connecting to a proxy instead of directly to the sites.
+- **Block access to certain content**: organizations can also use proxies to filter content. For example, a school network might route all traffic through a proxy that refuses to forward requests to social media sites.
 
-A reverse proxy is a server that sits in front of web servers and forwards client (e.g. web browser) requests to those web servers. Reverse proxies are typically implemented to help increase security, performance, and reliability.
-- Load balancing - A popular website that gets millions of users every day may not be able to handle all of its incoming site traffic with a single origin server. Instead, the site can be distributed among a pool of different servers, all handling requests for the same site. In this case, a reverse proxy can provide a load balancing solution which will distribute the incoming traffic evenly among the different servers to prevent any single server from becoming overloaded. In the event that a server fails completely, other servers can step up to handle the traffic.
-- Protection from attacks - With a reverse proxy in place, a web site or service never needs to reveal the IP address of their origin server(s). This makes it much harder for attackers to leverage a targeted attack against them, such as a DDoS attack. Instead the attackers will only be able to target the reverse proxy, which will have tighter security and more resources to fend off a cyber attack.
-- Global Server Load Balancing (GSLB) - In this form of load balancing, a website can be distributed on several servers around the globe and the reverse proxy will send clients to the server that's geographically closest to them. This decreases the distances that requests and responses need to travel, minimizing load times.
-- Caching - A reverse proxy can also cache content, resulting in faster performance. For example, if a user in Paris visits a reverse-proxied website with web servers in Los Angeles, the user might actually connect to a local reverse proxy server in Paris, which will then have to communicate with an origin server in L.A. The proxy server can then cache (or temporarily save) the response data. Subsequent Parisian users who browse the site will then get the locally cached version from the Parisian reverse proxy server, resulting in much faster performance.
-- SSL encryption - Encrypting and decrypting SSL (or TLS) communications for each client can be computationally expensive for an origin server. A reverse proxy can be configured to decrypt all incoming requests and encrypt all outgoing responses, freeing up valuable resources on the origin server.
+A **reverse proxy** sits in front of web servers and forwards client (e.g., web browser) requests to them. It's used to improve security, performance and reliability:
+- **Load balancing**: a single origin server may not handle all the traffic of a popular website. A reverse proxy can spread the incoming traffic across a pool of servers, so that none of them gets overloaded (see [Load Balancing Algorithms](#load-balancing-algorithms)). If a server fails, the others take over its traffic.
+- **Protection from attacks**: the website never needs to reveal the IP address of its origin servers. This makes targeted attacks, such as DDoS, much harder, since attackers can only target the reverse proxy, which usually has tighter security and more resources.
+- **Global Server Load Balancing (GSLB)**: the website is distributed across servers around the world, and clients are sent to the closest one. This reduces the distance that requests and responses travel, and therefore load times.
+- **Caching**: a reverse proxy can cache responses. For example, a user in Paris visiting a website hosted in Los Angeles might connect to a reverse proxy in Paris, which fetches the content from L.A. and caches it. Other users in Paris then get the cached copy, which is much faster. A **Content Delivery Network (CDN)** is a worldwide network of such caching reverse proxies.
+- **TLS termination**: encrypting and decrypting TLS traffic is computationally expensive. A reverse proxy can decrypt incoming requests and encrypt outgoing responses, freeing up resources on the origin servers.
 
 <p align="center">
   <img alt="Reverse proxy diagram" src="https://user-images.githubusercontent.com/47757441/226172537-9465e191-ac6a-4ba0-a3cb-b85986527234.jpg" width="570">
 </p>
 
-## Why is it called 'reversed' proxy?
+## Why is it called a 'reverse' proxy?
 
-While a forward proxy proxies on **behalf of clients** (or requesting hosts), a reverse proxy proxies **on behalf of servers**. In forward we protect the clients, while in reverse, we're protecting the servers.
+A forward proxy acts **on behalf of clients**, while a reverse proxy acts **on behalf of servers**. The first protects the clients, the second protects the servers.
 
-## Forward Proxy vs VPN
+## Load Balancing Algorithms
 
-A VPN and proxy server both mask the IP address. But a VPN will also encrypt the data you send and receive, something that a proxy server doesn't do. If you are already using a VPN, then, connecting to a website or app through a proxy server would be an unnecessary step.
+A load balancer, such as a reverse proxy, uses an algorithm to pick which server handles each request:
+
+| Algorithm         | How it picks a server                                                                 | Best for                                                       |
+| ----------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Round robin       | Each server in turn. _Weighted_ round robin sends more requests to stronger servers.  | Servers of similar capacity and requests of similar cost.      |
+| Least connections | The server with the fewest active connections.                                         | Requests that take very different times, or long-lived connections. |
+| IP hash           | A hash of the client's IP address, so the same client always reaches the same server. | Keeping a client on the same server (_sticky sessions_).       |
+
+Load balancers also run _health checks_ and stop sending traffic to servers that fail them. For layer 4 and layer 7 load balancers, see [Cloud Networking](../Infrastructure/Cloud%20Computing/Cloud%20Networking.md#load-balancers).
+
+## Forward Proxy Vs VPN
+
+Both a forward proxy and a [VPN](./Area%20Networks.md) hide your IP address. However:
+- A proxy usually handles the traffic of a single application, such as a browser, and doesn't encrypt it by itself.
+- A VPN works at the operating system level, so it handles all the device's traffic, and encrypts it between the device and the VPN server.
+
+If you already use a VPN, also connecting through a proxy is usually unnecessary.
 
 ## NGINX
 
-NGINX is a popular web server that is commonly used as a reverse proxy and load balancer.
+NGINX is a popular web server, commonly used as a reverse proxy and load balancer.
 
-A templated reverse proxy configuration with HTTP to HTTPS redirection, Let's Encrypt certificates and SSL hardening is available in [nginx-reverse-proxy-ssl.conf](./templates/nginx-reverse-proxy-ssl.conf). Placeholders such as `{{ tool }}` and `{{ server_full_domain }}` use Jinja2 syntax, so the file can be rendered by tools like Ansible.
+The [nginx-reverse-proxy-ssl.conf](./templates/nginx-reverse-proxy-ssl.conf) template configures a reverse proxy with HTTP to HTTPS redirection, Let's Encrypt certificates, TLS hardening and WebSocket support. Placeholders such as `{{ tool }}` and `{{ server_full_domain }}` use Jinja2 syntax, so tools like Ansible can render the file.
+
+NGINX uses round robin by default. Adding `least_conn;` or `ip_hash;` to an `upstream` block switches the algorithm.
 
 ### NGINX cheatsheet
 
 ```sh
-$ nginx -t && nginx -s reload  # Test the configuration and reload it if valid
+# Test the configuration and reload it if valid
+$ nginx -t && nginx -s reload
 ```

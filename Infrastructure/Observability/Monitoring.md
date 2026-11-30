@@ -56,9 +56,10 @@ Dashboards provide a visual overview of the system. Good dashboards are focused 
 
 ## Prometheus
 
-Prometheus is an open-source monitoring system and time-series database. It follows a **pull** model (see [Pull Vs Push Collection](./Telemetry.md#pull-vs-push-collection)): it periodically _scrapes_ metrics exposed by targets over HTTP, usually on a `/metrics` endpoint.
+Prometheus is an open-source monitoring system and time-series database. It follows a **pull** model (see [Pull Vs Push Collection](./Telemetry.md#pull-vs-push-collection)): it periodically _scrapes_ metrics exposed by targets over HTTP, usually on a `/metrics` endpoint. It can also be configured to receive metrics pushed over OpenTelemetry's protocol, OTLP (see [Instrumentation](./Telemetry.md#instrumentation)).
 
 - **Exporters** expose metrics for systems that don't do it natively, such as the _node_exporter_ for Linux hosts.
+- **Pushgateway** lets short-lived batch jobs push their metrics before they exit. Prometheus then scrapes them from the Pushgateway.
 - **PromQL** is the query language used to aggregate and analyze metrics.
 - **Alertmanager** receives alerts fired by Prometheus rules, then groups, deduplicates and routes them to channels such as email, Slack or PagerDuty.
 
@@ -77,5 +78,5 @@ histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[
 
 ### Scaling Prometheus
 
-- The metrics database is able to scale using tools such as Mimir, Thanos or Cortex, which provide long-term, horizontally scalable storage for Prometheus metrics.
-- In terms of performance, the last time I searched about this concern, I came to the conclusion that Prometheus is mostly scaled vertically. The community has made some heavy testing to ensure it can handle thousands of machines being scraped every 15 seconds or so, using a single Prometheus instance.
+- **Performance**: Prometheus mostly scales vertically. A single instance can scrape thousands of targets every 15 seconds or so. Beyond that, the targets can be split across several Prometheus servers (_sharding_), for example one per team or service.
+- **Storage**: Prometheus keeps its data on local disk, which limits retention and availability. Tools such as Mimir, Thanos or Cortex provide long-term, horizontally scalable storage for Prometheus metrics, and a single view to query across all instances.

@@ -2,77 +2,76 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-> [!NOTE]
-> Work in progress.
+The Internet is a global collection of networks that connect to each other. The name comes from this idea: _interconnected networks_. Because these networks are all connected, a computer can exchange data with another computer anywhere in the world.
 
-The Internet is a vast, sprawling collection of networks that connect to each other. In fact, the word "Internet" could be said to come from this concept: interconnected networks.
-
-Since computers connect to each other within networks and these networks also all connect with each other, one computer can talk to another computer in a faraway network thanks to the Internet. This makes it possible to rapidly exchange information between computers across the world.
-
-An **Internet Service Provider (ISP)** is an organization that provides services for accessing, using, managing, or participating in the Internet, using standard internet protocols such as TCP/IP and HTTP (see [Network Models](./Network%20Models.md)).
+An **Internet Service Provider (ISP)** is a company that provides access to the Internet. ISPs connect their networks to each other, and they all exchange data using the TCP/IP protocol suite (see [Network Models](./Network%20Models.md#tcpip-model)).
 
 ## Physical infrastructure
 
-A lot of different kinds of hardware and infrastructure go into making the Internet work for everyone. Some of the most important types include the following:
+Many kinds of hardware make the Internet work. The most important are:
 
-- **Routers**: forward packets to different computer networks based on their destination. Routers are like the traffic cops of the Internet, making sure that Internet traffic goes to the right networks.
-- **Switches**: connect devices that share a single network. They use packet switching to forward packets to the correct devices. They also receive outbound packets from those devices and pass them along to the right destination.
-- **Web servers**: specialized high-powered computers that store and serve content (webpages, images, videos) to users, in addition to hosting applications and databases. Servers also respond to DNS queries and perform other important tasks to keep the Internet up and running. Most servers are kept in large data centers, which are located throughout the world.
+- **Routers**: forward packets between networks based on their destination [IP address](./IP%20Addressing.md) (see [Routing](#routing)).
+- **Switches**: connect devices within the same network, forwarding data to the right device based on its [MAC address](./IP%20Addressing.md#mac-addresses-and-arp).
+- **Firewalls**: allow or block traffic between networks based on rules, such as the source and destination IP addresses, ports and protocol. _Stateful_ firewalls track connections, so they automatically allow the replies to allowed traffic. Firewalls can be dedicated devices or software running on routers and servers (see also [cloud traffic filtering](../Infrastructure/Cloud%20Computing/Cloud%20Networking.md#traffic-filtering)).
+- **Servers**: computers that store and serve content (web pages, images, videos) and run applications and databases. Other servers, such as [DNS](./Domain%20Name%20System.md) servers, keep the Internet running. Most servers live in large data centers around the world.
 
-Consider this document. In order for you to see it, it was sent over the Internet piece by piece in the form of several thousand data packets. These packets traveled over cables and radio waves and through routers and switches from a web server to your computer or device. The specific steps involved in this process are:
-1. _DNS query_: When your browser started to load this webpage, it likely first made a DNS query to find out the website's IP address.
-2. _TCP handshake_: Your browser opened a connection with that IP address (see [TCP three-way handshake](./Network%20Protocols.md#tcp-three-way-handshake)).
-3. _TLS handshake_: Your browser also set up encryption between a web server and your device so that attackers cannot read the data packets that travel between those two endpoints.
-4. _HTTP request_: Your browser requested the content that appears on this webpage (see [HTTP](./Network%20Protocols.md#http)).
-5. _HTTP response_: A server transmitted the content in the form of HTML, CSS, and JavaScript code, broken up into a series of data packets. Once your device received the packets and verified it had received all of them, your browser interpreted the HTML, CSS, and JavaScript code contained in the packets to render this document.
+For example, to show you this document, a web server sent it over the Internet as thousands of data packets. They traveled over cables and radio waves, through routers and switches, to your device:
+1. _DNS query_: your browser looked up the website's IP address (see [DNS Resolution Process](./Domain%20Name%20System.md#dns-resolution-process)).
+2. _TCP handshake_: your browser opened a connection to that IP address (see [TCP three-way handshake](./Network%20Protocols.md#tcp-three-way-handshake)).
+3. _TLS handshake_: your browser and the web server set up encryption, so that attackers can't read the packets sent between them (see [TLS](./Network%20Protocols.md#tls)).
+4. _HTTP request_: your browser requested the content of the page (see [HTTP](./Network%20Protocols.md#http)).
+5. _HTTP response_: the server sent the content as HTML, CSS and JavaScript, split into packets. Once your device received all of them, your browser used that code to render this document.
 
-## Public Vs Private IP Addresses
+## Routing
 
-The main difference between public and private IP addresses is how far they reach, and what they're connected to. A public IP address identifies you to the wider internet so that all the information you're searching for can find you. A private IP address is used within a private network to connect securely to other devices within that same network.
-<p align="center">
-  <img alt="Public vs private IP addresses" src="https://user-images.githubusercontent.com/47757441/222959414-c82ad031-6768-4665-aa87-17617ea7f84f.png" width="400">
-</p>
+**Routing** is choosing the path that a packet takes to reach its destination. Each router and device keeps a **routing table** that maps destination networks, written in [CIDR notation](./IP%20Addressing.md#subnets-and-cidr), to the next router (_next hop_) to send packets to. When several routes match, the most specific one (longest prefix) wins.
 
-| Public IP address                                                                      | Private IP address                                                                                                                              |
-| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| External (global) reach.                                                               | Internal (local) reach.                                                                                                                         |
-| Used for communicating outside your private network, over the internet.                | Used for communicating within your private network, with other devices in your home or office.                                                  |
-| A unique numeric code never reused by other devices.                                   | A non-unique numeric code that may be reused by other devices in other private networks.                                                        |
-| Found by Googling: "What is my IP address?".                                           | Found via your device's internal settings.                                                                                                      |
-| Assigned and controlled by your internet service provider.                             | Assigned to your specific device within a private network.                                                                                      |
-| Not free.                                                                              | Free.                                                                                                                                           |
-| Any number not included in the reserved private IP address range.</br>Example: 8.8.8.8 | Class A: 10.0.0.0 — 10.255.255.255</br>Class B: 172.16.0.0 — 172.31.255.255</br>Class C: 192.168.0.0 — 192.168.255.255</br>Example: 10.11.12.13 |
+- **Default gateway**: the router that a device sends packets to when the destination is outside its own subnet. It's the route for `0.0.0.0/0`, which matches any address. At home, it's your home router.
+- **Autonomous System (AS)**: a network run by a single organization, such as an ISP, a cloud provider or a large company, and identified by an AS number (ASN). The Internet is made of tens of thousands of ASes.
+- **Border Gateway Protocol (BGP)**: the protocol that ASes use to tell each other which IP ranges they can reach. It ties the Internet together, so a wrong BGP announcement can make large services unreachable, as in Facebook's 2021 outage. Inside an AS, protocols such as OSPF choose the paths.
 
-## URI vs URL vs Domain
+```sh
+# Show the routing table, including the default gateway (Linux; route print on Windows)
+$ ip route
 
-- **URI** (Uniform Resource Identifier): any identifier of a specific resource of the internet. Like a page, or book, or a document.
-- **URL** (Uniform Resource Locator): a type of URI, that not only identifies a resource but also provides a way to access it through a scheme (protocol).
-- **Domain**: the core part of a web address that identifies the website. It serves as an easy-to-remember alias for an IP address.
+# Show each router (hop) on the path to a host (tracert on Windows)
+$ traceroute example.com
+```
+
+> [!TIP]
+> For public and private IP addresses and NAT, see [IP Addressing](./IP%20Addressing.md#public-vs-private-ip-addresses).
+
+## URI Vs URL Vs Domain
+
+- **URI** (Uniform Resource Identifier): any string that identifies a resource, such as a web page, a book or a document.
+- **URL** (Uniform Resource Locator): a type of URI that also says how to access the resource, through a scheme (protocol).
+- **Domain**: the part of a web address that identifies the website. It's an easy-to-remember alias for an IP address (see [Domain Name System](./Domain%20Name%20System.md)).
 
 ### _Example_
 
 ```sh
-# URI
-mailto:someone@example.com
+# URI (a URN, which names a book by its ISBN, but doesn't say how to access it)
+urn:isbn:0451450523
 
 # URL
 https://www.example.com.pt
-sftp://username@hostname:/path/to/file
-file://C:/Users/Username/Documents/file.txt # Local file address
+sftp://username@hostname/path/to/file
+file:///C:/Users/Username/Documents/file.txt # Local file address
 
 # Domain
 www.example.com.pt
 ```
 ```sh
 # URL 
-{scheme}://{sub-domain}.{second-level-domain}.{top-level-domain}.{country-code-top-level-domain}:{port}/{path}
+{scheme}://{sub-domain}.{second-level-domain}.{top-level-domain}:{port}/{path}?{query}#{fragment}
 ```
 
-1. Scheme/Protocol/Method: `HTTPS`, `SFTP`, `MTQP`, etc.
+1. Scheme/Protocol: `https`, `sftp`, `mqtt`, etc.
 2. [optional] Sub-domain: `www`
 3. Second-level domain (SLD): `example`, `google`
-4. Top-level domain (TLD): `.com`, `.dev`
-5. [optional] Country code top-level domain: `.pt`, `.de`
-    - Some countries have multiple TLDs for different purposes: `gov.pt` (government), `edu.pt` (educational institutions)
-6. Port: can be any port, but most commons are `80` for HTTP, `443` for HTTPS
-7. Path: path to the web resource
+4. Top-level domain (TLD): generic TLDs such as `.com` and `.dev`, or country code TLDs (ccTLDs) such as `.pt` and `.de`.
+    - Some ccTLDs have second-level domains for different purposes, such as `.com.pt` (commercial), `.gov.pt` (government) or `.co.uk`. In `example.com.pt`, the TLD is `.pt`, and `example` is registered under `.com.pt`.
+5. [optional] Port: defaults to `80` for HTTP and `443` for HTTPS.
+6. Path: path to the resource.
+7. [optional] Query: parameters sent to the server, such as `?page=2&sort=asc`.
+8. [optional] Fragment: points to a section of the page, such as `#example`. The browser handles it and doesn't send it to the server.

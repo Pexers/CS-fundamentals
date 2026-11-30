@@ -2,13 +2,15 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-Object-Oriented Programming (OOP) is a programming paradigm based on the concept of "objects", which can contain data and code to manipulate that data. OOP helps organize software design around data, or objects, rather than functions and logic. It is widely used in modern software development for its modularity, reusability, and scalability.
+Object-Oriented Programming (OOP) is a programming paradigm based on "objects", which hold data and the code that works on that data. OOP organizes software around objects rather than functions and logic. It makes code more modular and reusable.
 
 ## Core Concepts
 
+The examples leave out the enclosing class and `main` method to keep them short, so they run as they are in JShell, Java's interactive shell.
+
 ### Object
 
-An object is an instance of a class that encapsulates data and behavior. Objects interact with one another and represent real-world entities in software.
+An object is an instance of a class. It bundles data and behavior. Objects interact with one another and often model real-world entities.
 
 ```java
 // Example: Creating an object
@@ -40,7 +42,7 @@ class Animal {
 
 ### Inheritance
 
-Inheritance allows a class (subclass/derived/child) to inherit properties and methods from another class (superclass/base/parent). This promotes code reuse and hierarchical relationships.
+Inheritance lets a class (subclass) inherit fields and methods from another class (superclass). This allows code reuse and models "is-a" relationships.
 
 ```java
 // Example: Inheritance
@@ -63,7 +65,7 @@ d.bark(); // Dog's own method
 
 ### Polymorphism
 
-Polymorphism enables objects of different classes to be treated as objects of a common superclass. It allows methods to be used interchangeably, providing flexibility and dynamic behavior.
+Polymorphism lets code treat objects of different classes through a common superclass or interface. When a subclass overrides a method, the version that runs depends on the object's actual class at runtime, not on the variable's type. Method overloading (same name, different parameters) is the compile-time form of polymorphism.
 
 ```java
 // Example: Polymorphism
@@ -74,6 +76,7 @@ class Animal {
 }
 
 class Cat extends Animal {
+	@Override
 	void speak() {
 		System.out.println("Cat meows.");
 	}
@@ -85,7 +88,7 @@ a.speak(); // Output: Cat meows.
 
 ### Abstraction
 
-Abstraction hides complex implementation details and exposes only the necessary features of an object. It simplifies interaction and reduces complexity.
+Abstraction hides implementation details and exposes only what callers need. This reduces complexity.
 
 ```java
 // Example: Abstraction using abstract class
@@ -94,6 +97,7 @@ abstract class Shape {
 }
 
 class Circle extends Shape {
+	@Override
 	void draw() {
 		System.out.println("Drawing a circle.");
 	}
@@ -105,7 +109,7 @@ s.draw();
 
 ### Encapsulation
 
-Encapsulation restricts direct access to some of an object's components, protecting the integrity of the data. It is achieved by using access modifiers (private, protected, public).
+Encapsulation restricts direct access to an object's data to protect its integrity. In Java, fields are usually made `private` and exposed through methods (getters and setters). Access modifiers (`private`, package-private, `protected`, `public`) control what is visible.
 
 ```java
 // Example: Encapsulation
@@ -128,7 +132,7 @@ System.out.println(p.getName());
 
 ### Interface
 
-An interface defines a contract of methods that implementing classes must provide, without specifying how these methods are implemented. Interfaces enable abstraction and polymorphism, allowing unrelated classes to implement the same set of behaviors.
+An interface defines a contract: a set of methods that implementing classes must provide. It usually doesn't say how to implement them (Java also allows `default` methods with a body). Unrelated classes can implement the same interface, which enables abstraction and polymorphism. A class can implement many interfaces but extend only one class.
 
 ```java
 // Example: Interface
@@ -148,6 +152,7 @@ d.draw();
 
 ## Terminology
 
-- **subclass = derived class = child class:** These terms are equivalent and refer to a class that inherits from another class.
-- **superclass = base class = parent class:** These terms are equivalent and refer to the class being inherited from.
-- **concrete class:** A class that can be instantiated (i.e., you can create objects from it). It provides implementations for all its methods.
+- **subclass = derived class = child class:** A class that inherits from another class.
+- **superclass = base class = parent class:** The class being inherited from.
+- **concrete class:** A class you can instantiate (create objects from). It implements all its methods.
+- **abstract class:** A class you can't instantiate. It may declare `abstract` methods that subclasses must implement.

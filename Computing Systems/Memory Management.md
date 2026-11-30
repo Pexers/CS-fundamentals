@@ -2,31 +2,39 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-> [!NOTE]
-> Work in progress.
-
 ## Virtual Memory
 
-Virtual memory is an area of a computer system's secondary memory storage space, such as an HDD or SSD, that acts as if it were a part of the system's RAM or primary memory.
+Virtual memory is an abstraction that gives each process its own private address space. Programs use _virtual addresses_, which the CPU's MMU (Memory Management Unit) translates to _physical addresses_ in RAM, using tables managed by the OS. This has several benefits:
+- **Isolation**: a process can't read or overwrite the memory of another process or of the kernel.
+- **Simplicity**: each process sees a large, contiguous address space, even if its data is scattered across RAM.
+- **More memory than RAM**: rarely used pages can be moved to disk (see [Swap Space](#swap-space)), so processes can use more memory than is physically available.
+
+### Paging
+
+Most operating systems implement virtual memory with _paging_:
+- **Page**: a fixed-size block of virtual memory, usually 4KB. Physical RAM is divided into _frames_ of the same size.
+- **Page table**: a per-process table that maps each virtual page to a physical frame. The CPU caches recent translations in the TLB (Translation Lookaside Buffer) to avoid reading the page table on every access.
+- **Page fault**: an exception raised when a process accesses a page that isn't in RAM. The OS loads the page (e.g., from swap or from a file), updates the page table and resumes the process. If the address is invalid, the OS stops the process instead (a _segmentation fault_ on Linux).
 
 ## Swap Space
 
-Like virtual memory, swap space is a secondary memory. It's used by the OS when there is no physical memory (RAM) available for further execution of the processes. If the OS faces a situation when it needs memory, but the RAM is full, it moves the inactive pages from RAM to swap memory. If these pages are needed in the future, the OS can move them again from swap space to RAM.
-It offers a slower access time compared to RAM since it is located in the disk memory. Swap space is actually a part of the virtual memory.
+Swap space is an area of disk (a swap partition or file on Linux, the page file on Windows) that backs virtual memory. When RAM is full, the OS moves inactive pages from RAM to swap. If a process accesses one of these pages again, a page fault brings it back to RAM.
+
+Disk is much slower than RAM, so swapping slows the system down. If the system spends most of its time moving pages between RAM and disk, it's called _thrashing_.
 
 ## Stack Vs Heap Memory
 
-If we have a variable which is intended to outlive the execution of the method that created it, it needs to be on the _heap_. This applies both to primitive and non-primitive data types.
+The examples below use Java, where every thread has its own _stack_ and all threads share the _heap_.
 
-If a variable is intended to go out of scope shortly after its creation – say, at the end of the method in which it's created, or even earlier – then it's appropriate for that variable to be created on the _stack_. Local variables and method arguments fit this criterion; if they are primitives, the actual value will be on the _stack_, and if they are references to the object (but not the object itself) it will be on the _stack_ as well.
+The _stack_ stores method calls in LIFO (Last-In-First-Out) order. Each method call creates a new block (stack frame) that holds its local variables and arguments. Primitive values are stored directly in the frame. For objects, the frame only holds the reference, not the object itself. When the method returns, its frame is freed. The stack is fast but small; too many nested calls (e.g., infinite recursion) throw a `StackOverflowError`.
 
-_Stack_ memory is always referenced in LIFO (Last-In-First-Out) order. Whenever a method is invoked, a new block is created in the _stack_ memory for the method to hold local primitive values and reference to other objects. As soon as the method ends, the block becomes unused and becomes available for the next method. _Stack_ memory size is very less compared to _heap_ memory.
+The _heap_ stores all objects, including their fields (both primitive and non-primitive), and static variables. Objects on the heap outlive the method that created them, as long as something still references them. The heap is much larger than the stack and is managed by the [garbage collector](#garbage-collection). When it's full, the JVM throws an `OutOfMemoryError`.
 
 ### _Practical example_
 
 ```java
 public class Memory {
-	public static int counter = 0;  // Heap, global variable
+	public static int counter = 0;  // Heap, static variable
 
 	public static void main(String[] args) {  // Stack, main method block
 		int i = 1;  // Stack
@@ -35,9 +43,18 @@ public class Memory {
 		mem.foo(obj);  // New Stack block created for foo method
 	}  // Method block becomes free in Stack
 
-	private static void foo(Object param) {  // Stack, foo method block
-		String str = param.toString();  // 'str' reference in Stack, String object in Heap (within the String pool)
-		System.out.println(str);
+	private void foo(Object param) {  // Stack, foo method block
+		String str = param.toString();  // 'str' reference in Stack, String object in Heap
+		String greeting = "Hello";  // 'greeting' reference in Stack, String literal in the String pool (part of the Heap)
+		System.out.println(greeting + " " + str);
 	}  // Method block becomes free in Stack
 }
 ```
+
+## Garbage Collection
+
+In Java, heap memory is freed automatically by the garbage collector (GC). The GC finds objects that can no longer be reached from any _GC root_, such as local variables on thread stacks or static variables, and reclaims their memory.
+
+Most JVM collectors are _generational_. New objects are allocated in the _young generation_, which is collected often and quickly, since most objects die young. Objects that survive several collections are moved to the _old generation_, which is collected less often. G1 is the default collector in the HotSpot JVM.
+
+Garbage collection prevents dangling pointers and most memory leaks, but not all of them: objects that are still referenced but no longer needed (e.g., entries that are never removed from a static `Map`) are never collected.

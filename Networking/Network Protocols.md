@@ -57,17 +57,53 @@ An idempotent method produces the same result whether it's called once or multip
 - **HTTP/2**: binary protocol that _multiplexes_ many requests over a single TCP connection and compresses headers.
 - **HTTP/3**: runs over **QUIC**, a protocol built on top of UDP, which avoids TCP's head-of-line blocking (one lost packet delaying all the others) and makes connections faster to establish.
 
+## TLS
+
+**Transport Layer Security (TLS)** encrypts and authenticates the data exchanged over a connection, such as a TCP connection. It's the "S" in HTTPS (see [Web Security](../Security/Web%20Security.md#https)). Only TLS 1.2 and 1.3 are considered secure: SSL and TLS 1.0 and 1.1 are deprecated.
+
+### _TLS handshake_
+
+After the [TCP handshake](#tcp-three-way-handshake), a TLS 1.3 handshake takes a single round trip:
+1. **ClientHello**: the client sends the TLS versions and cipher suites it supports, and its half of a key exchange.
+2. **ServerHello**: the server picks the version and cipher suite and sends its half of the key exchange. Both sides can now derive the same session keys, without ever sending them. The server also sends its [certificate](../Security/Cryptography.md#certificates-and-pki) and a [signature](../Security/Cryptography.md#digital-signatures) that proves it owns the certificate's private key.
+3. **Finished**: the client checks that a trusted CA issued the certificate for the requested domain, and both sides confirm that the handshake wasn't tampered with. From then on, all data is encrypted with the session keys ([symmetric encryption](../Security/Cryptography.md#symmetric-encryption)).
+
+TLS 1.2 needs two round trips. QUIC (HTTP/3) merges the transport and TLS handshakes into one.
+
+## WebSocket
+
+**WebSocket** keeps a single connection open, so that the client and the server can both send messages at any time. This suits real-time applications, such as chats, live dashboards and multiplayer games, where the server must push data without waiting for a request. The connection starts as an HTTP request with an `Upgrade: websocket` header, and the server answers with `101 Switching Protocols`. WebSocket URLs use the `ws://` and `wss://` (encrypted) schemes.
+
+## gRPC
+
+**gRPC** is a Remote Procedure Call (RPC) framework: a client calls a method on a remote server as if it were a local method. Services and messages are defined in a schema and serialized with [Protocol Buffers](../Development/Data%20Serialization%20Languages.md), a compact binary format. It runs over HTTP/2 and supports streaming in both directions. It's popular for communication between microservices, while browser clients usually use REST APIs over HTTP instead.
+
+## ICMP
+
+The **Internet Control Message Protocol (ICMP)** is a network layer protocol that devices use to report errors and diagnostic information, such as _destination unreachable_ or _time exceeded_. Unlike TCP and UDP, it has no ports.
+- `ping` sends ICMP _Echo Request_ messages and waits for _Echo Reply_ messages, to check if a host is reachable and measure the round-trip time.
+- `traceroute` sends packets with an increasing Time To Live (TTL), the maximum number of routers a packet can cross. Each router that drops a packet because its TTL ran out replies with an ICMP _Time Exceeded_ message, revealing the path (see [Routing](./The%20Internet.md#routing)).
+
+```sh
+# Send 4 echo requests to a host (-n on Windows)
+$ ping -c 4 example.com
+```
+
 ## Common Ports
+
+A **port** is a number from 0 to 65535 that TCP and UDP use to identify which application on a device should receive the data, so that one IP address can serve many applications. Ports 0 to 1023 are _well-known ports_, reserved for standard services.
 
 | Port   | Protocol | Description                                   |
 | :----: | -------- | --------------------------------------------- |
 | 20, 21 | FTP      | File transfer (data and control)              |
 | 22     | SSH      | Secure remote shell, also used by SFTP and SCP |
-| 25     | SMTP     | Sending email                                 |
+| 25     | SMTP     | Email transfer between mail servers           |
 | 53     | DNS      | Domain name resolution (see [Domain Name System](./Domain%20Name%20System.md)) |
+| 67, 68 | DHCP     | Automatic IP configuration (server and client, see [DHCP](./IP%20Addressing.md#dhcp)) |
 | 80     | HTTP     | Web traffic                                   |
 | 123    | NTP      | Clock synchronization                         |
-| 443    | HTTPS    | Encrypted web traffic                         |
+| 443    | HTTPS    | Encrypted web traffic (over UDP for HTTP/3)   |
+| 587    | SMTP     | Email submission from clients to mail servers |
 | 3306   | MySQL    | MySQL database                                |
 | 5432   | PostgreSQL | PostgreSQL database                         |
 | 6379   | Redis    | Redis key-value store                         |

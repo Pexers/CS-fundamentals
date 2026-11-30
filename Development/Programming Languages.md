@@ -4,54 +4,51 @@ Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 ## Compiled Languages
 
-Compiled languages are converted directly into machine code that the processor can execute. As a result, they tend to be faster and more efficient to execute than interpreted languages. They also give the developer more control over hardware aspects, like memory management and CPU usage. Compiled languages need a "build" step – they need to be manually compiled first. You need to "rebuild" the program every time you need to make a change. 
+Compiled languages are translated ahead of time into machine code that the processor runs directly. As a result, they tend to run faster and use fewer resources than interpreted languages. Lower-level ones, like C, C++, and Rust, also give the developer more control over hardware, such as memory management. Compiled languages need a build step: you must recompile the program after every change.
 
-Pure compiled languages:
+Examples:
 - C
 - C++
 - Rust
-- Go: the Go compiler turns the code into bytes ready to execute on a system which can run compiled C code.
+- Go: compiles to a single native binary, usually statically linked.
 
 ## Interpreted Languages
 
-Interpreted languages are those in which the source code is not directly executed by the hardware. Instead, another program, called an interpreter, reads and executes the instructions line by line or statement by statement. This process allows for greater flexibility and easier debugging, but traditionally comes at the cost of slower execution compared to compiled languages. Modern interpreters often use techniques like just-in-time (JIT) compilation to improve performance, narrowing the speed gap with compiled languages.
+In interpreted languages, the hardware doesn't run the source code directly. Instead, another program, called an interpreter, reads and runs it statement by statement. This makes development and debugging more flexible, but traditionally runs slower than compiled code. Modern runtimes often use just-in-time (JIT) compilation to narrow the speed gap.
 
-Popular interpreted languages include:
-- Python (can also be compiled)
+Popular interpreted languages:
+- Python
 - JavaScript
 - Ruby
 - PHP
 
 ## Languages that are both Compiled and Interpreted
 
-Many programming languages offer both compiled and interpreted implementations. The distinction often depends on how the language is used or the environment in which it runs, rather than the language itself.
+Many languages are first compiled to an intermediate form (bytecode), which a virtual machine then interprets or JIT-compiles. Whether a language counts as "compiled" or "interpreted" often depends on the implementation, not the language itself.
 
 For example:
- - **Python** can be run as a compiled program or interpreted interactively.
- - **Java** source code is compiled into bytecode, which is then executed by the Java Virtual Machine (JVM)—acting as an interpreter or using JIT compilation.
- - **C#** is compiled into Intermediate Language (IL) files, which are executed by the .NET runtime.
- - **Kotlin** can be compiled to JVM bytecode or JavaScript, depending on the target platform.
+ - **Python** (CPython) compiles source code to bytecode (`.pyc` files), which the Python virtual machine then interprets.
+ - **Java** compiles source code to bytecode, which the Java Virtual Machine (JVM) interprets or JIT-compiles to machine code.
+ - **C#** compiles to Intermediate Language (IL), which the .NET runtime JIT-compiles to machine code.
+ - **Kotlin** compiles to JVM bytecode, JavaScript, WebAssembly, or native machine code (Kotlin/Native), depending on the target platform.
 
-## Library vs Package vs Dependency
+## Library Vs Package Vs Dependency
 
-- **Library:** A collection of pre-written code that provides functionality for use in programs. Libraries are typically imported and used directly.
-- **Package:** A way to organize related modules or libraries, often distributed as a single unit. In some languages, packages also provide namespaces.
-- **Dependency:** Any external code (library, package, framework) that a project relies on to function. Dependencies must be managed and installed for the project to work correctly.
+- **Library:** A collection of pre-written code that programs import and call to reuse functionality.
+- **Package:** A unit that groups related modules or libraries, usually distributed together. In some languages, packages also provide namespaces.
+- **Dependency:** Any external code (library, package, framework) that a project needs to work. Dependencies must be declared and installed for the project to run.
 
 ### Python Virtual Environment
 
-A virtual environment isolates the dependencies of a Python project from the system-wide installation and from other projects.
+A virtual environment isolates a Python project's dependencies from the system-wide installation and from other projects. Python includes the `venv` module for this.
 
-1. Install required packages
-    ```sh
-    $ brew install virtualenv virtualenvwrapper
-    ```
-2. Add the following to your `~/zshrc` or `~/bash_profile` file.
-   ```sh
-   source virtualenvwrapper.sh
-   ```
-3. Create and activate the virtual environment
-    ```sh
-    $ mkvirtualenv venv
-    $ workon venv
-    ```
+```sh
+# Create a virtual environment in the .venv folder
+$ python3 -m venv .venv
+# Activate it (on Windows: .venv\Scripts\activate)
+$ source .venv/bin/activate
+# Install dependencies inside it
+$ pip install -r requirements.txt
+# Deactivate it
+$ deactivate
+```
