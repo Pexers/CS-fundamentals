@@ -1,4 +1,4 @@
-<h1 align='center'>Kubernetes</h1>
+<h1 align='center'>Container Orchestration</h1>
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
@@ -7,7 +7,7 @@ Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 ## Kubernetes
 
-Often misunderstood as a choice between one or the other, Kubernetes and Docker are different yet complementary technologies for running containerized applications. Docker is not an alternative to Kubernetes, the difference relates to the role each play in containerizing and running applications. Kubernetes, also known as _kube_ or _K8s_, is not a container engine software, per se, but rather a **container orchestrator**.
+Often misunderstood as a choice between one or the other, Kubernetes and [Docker](./Container%20Engines.md) are different yet complementary technologies for running containerized applications. Docker is not an alternative to Kubernetes, the difference relates to the role each play in containerizing and running applications. Kubernetes, also known as _kube_ or _K8s_, is not a container engine software, per se, but rather a **container orchestrator**.
 
 Originally designed by Google, Kubernetes provides automated container orchestration, improves reliability and reduces the time and resources attributed to daily operations. 
 

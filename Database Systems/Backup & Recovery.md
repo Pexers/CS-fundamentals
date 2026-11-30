@@ -1,4 +1,4 @@
-<h1 align='center'>Transactions</h1>
+<h1 align='center'>Backup & Recovery</h1>
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
@@ -20,7 +20,7 @@ Backup and recovery are essential processes to protect data from loss, corruptio
 
 - **Restore from Backup:** Rebuild the database from backup files after a failure.
 - **Point-in-Time Recovery:** Restore the database to a specific moment using transaction logs and backups.
-- **Replication:** Use standby or replica databases for quick failover and minimal downtime.
+- **Replication:** Use standby or replica databases for quick failover and minimal downtime (see [Replication & Partitioning](./Database%20Models.md#replication--partitioning)).
 
 ### Best Practices
 

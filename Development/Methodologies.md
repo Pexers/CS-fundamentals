@@ -154,10 +154,7 @@ Continuous Integration, Delivery and Deployment (CI/CD) are practices that seek 
 
 ### Foundations
 
-- **Continuous Integration, Delivery and Deployment (CI/CD)**
-  1. _Continuous Integration_: automatically building and unit testing an entire application whenever a code change is checked into source control by developers regularly. If something breaks, there are far fewer changes to go through in order to find the source of the problem. Getting feedback quickly to developers also makes it easier to fix any issues, because they don't lose the context of what they were doing. At this stage we can also use a static code analysis tool, such as SonarQube, to evaluate code quality and look for evident security vulnerabilities.
-  2. _Continuous Delivery_: an extension of continuous integration where each successful build is automatically deployed to each of the **pre-production** environments, with confidence in the quality increasing with every stage. These can be testing environments for additional layers of testing, such as security, load and performance tests; sandbox environments for support and sales teams to familiarize themselves with new features; and acceptance testing environments for QA and product professionals to verify that changes work as intended.
-  3. _Continuous Deployment_: if a build passes all previous stages in the pipeline successfully, it is automatically released to **production**. Continuous deployment shortens the feedback loop from code change to use in production, giving the team timely insight into how their changes perform in the real world without having to compromise on quality. Even with all the previous measures in place, continuous deployment can feel like a risky practice. What happens if a bug goes undetected in testing only to emerge in production? Time, money and reputation are all potentially at stake. This is where being proactive in looking for signs of trouble rather than waiting for bug reports to come in makes all the difference. Monitoring stats for any change from the norm, particularly just after a release, can alert engineers to issues before they cause a noticeable problem for users.
+- **Continuous Integration, Delivery and Deployment (CI/CD)**: automating the build, test and release of every code change, from the developer's commit up to production. See [Continuous Integration & Deployment](../Infrastructure/Automation/Continuous%20Integration%20%26%20Deployment.md) for the differences between each stage, tools and deployment strategies.
 - **DevSecOps**: stresses the importance of incorporating security into the software development lifecycle (SDLC). Building security into your team's culture, process and tools avoids silos (system parts isolated from the rest) and ensures that rapid delivery is not at the expense of security vulnerabilities.
 
 ### Best practices
@@ -169,7 +166,7 @@ Continuous Integration, Delivery and Deployment (CI/CD) are practices that seek 
 5. Implement test automation.
 6. Monitor the right metrics.
 7. Integrated change management.
-8. Observability.
+8. Observability (see [Monitoring Vs Observability](../Infrastructure/Observability/Monitoring.md#monitoring-vs-observability)).
 9. Switch to microservices.
 10. Build a collaborative culture.
 

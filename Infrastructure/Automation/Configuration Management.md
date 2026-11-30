@@ -11,7 +11,7 @@ The process of maintaining systems, such as computer hardware and software, in a
 
 ### Ansible
 
-An infrastructure as Code tool. Enables to make changes on multiple machines at once using the "Control Station". Avoids the tedious time-consuming manual work of SSH to every machine one by one to do the same tasks over and over again.
+A configuration management tool that can also be used for [Infrastructure as Code](./Infrastructure%20as%20Code.md). Enables to make changes on multiple machines at once using the "Control Station". Avoids the tedious time-consuming manual work of SSH to every machine one by one to do the same tasks over and over again.
 
 - Owned by RedHat
 - Agentless: connects over SSH and runs commands. We don't need to configure an agent on each machine we want to interact with.

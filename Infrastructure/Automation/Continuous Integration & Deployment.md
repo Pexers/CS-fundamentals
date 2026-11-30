@@ -5,13 +5,23 @@ Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 > [!NOTE]
 > Work in progress.
 
-### Jenkins
+Continuous Integration, Delivery and Deployment (CI/CD) are practices that seek to speed up the process of releasing software by shortening feedback loops and automating repetitive tasks. They are one of the foundations of [DevOps](../../Development/Methodologies.md#5-devops).
+
+## Continuous Integration Vs Delivery Vs Deployment
+
+1. _Continuous Integration_: automatically building and unit testing an entire application whenever a code change is checked into source control by developers regularly. If something breaks, there are far fewer changes to go through in order to find the source of the problem. Getting feedback quickly to developers also makes it easier to fix any issues, because they don't lose the context of what they were doing. At this stage we can also use a static code analysis tool, such as SonarQube, to evaluate code quality and look for evident security vulnerabilities.
+2. _Continuous Delivery_: an extension of continuous integration where each successful build is automatically deployed to each of the **pre-production** environments, with confidence in the quality increasing with every stage. These can be testing environments for additional layers of testing, such as security, load and performance tests; sandbox environments for support and sales teams to familiarize themselves with new features; and acceptance testing environments for QA and product professionals to verify that changes work as intended.
+3. _Continuous Deployment_: if a build passes all previous stages in the pipeline successfully, it is automatically released to **production**. Continuous deployment shortens the feedback loop from code change to use in production, giving the team timely insight into how their changes perform in the real world without having to compromise on quality. Even with all the previous measures in place, continuous deployment can feel like a risky practice. What happens if a bug goes undetected in testing only to emerge in production? Time, money and reputation are all potentially at stake. This is where being proactive in looking for signs of trouble rather than waiting for bug reports to come in makes all the difference. Monitoring stats for any change from the norm, particularly just after a release, can alert engineers to issues before they cause a noticeable problem for users.
+
+Popular CI/CD tools include: Jenkins, GitLab CI/CD, GitHub Actions, Azure DevOps, CircleCI.
+
+## Jenkins
 
 Jenkins is an open source automation platform which enables developers to reliably build, test, and deploy their software using pipelines. It's not limited to creating pipelines for code, it can be used to automate any task, such as running Bash and Python scripts as well as Ansible playbooks.
 
 Jenkins provides a web GUI where we can create jobs and customize all the functionality that we want, such as Source Control Management (SCM), pre/post build actions, as well as build triggers. We can run tasks on demand by clicking a button, or have them triggered automatically via webhooks.
 
-#### Running Jenkins system
+### Running Jenkins system
 
 Jenkins' source code is mostly Java, with a few Groovy, Ruby, and Antlr files. We  can run the Jenkins WAR standalone or as a servlet in a Java application server such as Tomcat. In either case, it produces a web user interface and accepts calls to its REST API. 
 
@@ -19,7 +29,7 @@ The recommended way to install Jenkins is though Docker. The Docker image to use
 
 Blue Ocean as it stands provides easy-to-use Pipeline visualization. It was intended to be a rethink of the Jenkins user experience, designed from the ground up for Jenkins Pipeline. Blue Ocean was intended to reduce clutter and increases clarity for all users.
 
-##### _Build the Jenkins BlueOcean Docker Image_
+#### _Build the Jenkins BlueOcean Docker Image_
 
 ```sh
 $ docker build -t myjenkins-blueocean:TAG .
@@ -33,7 +43,7 @@ $ docker build -t myjenkins-blueocean:TAG .
 - SSH should also be installed given that the Master server usually makes connections over SSH.
 - Any type of build tools should be installed on Agents. Agents are going to be the work horses that run builds.
 
-#### Setting up agents
+### Setting up agents
 
 TODO:
 **Menu**: _Dashboard :arrow_right: Manage Jenkins :arrow_right: Manage Nodes and Clouds_.
@@ -47,7 +57,7 @@ Specifications to consider when setting up Jenkins Slaves Cloud Agents:
 - What network security group will be assigned, in case we want to restrict the slave's network traffic.
 - Logging configuration, what will be their destination?
 
-#### Pipeline syntax
+### Pipeline syntax
 
 A Pipeline can be created in one of the following ways:
 - Through Blue Ocean: after setting up a Pipeline project in Blue Ocean, the Blue Ocean UI helps you write the Pipeline's Jenkinsfile and commit it to source control.
@@ -66,7 +76,7 @@ The syntax for defining a Pipeline with either approach is the same, but while J
     - Easy to read syntax.
     - Ideal choice for simpler CI/CD pipelines.
 
-##### _Jenkinsfile - Declarative pipeline_
+#### _Jenkinsfile - Declarative pipeline_
 
 ```groovy
 pipeline {
@@ -131,34 +141,39 @@ The `agent` instructs Jenkins to allocate an executor (on any available agent/no
 
 Groovy string interpolation **should never** be used with credentials. This is because the sensitive environment variable will be interpolated during Groovy evaluation, and the environment variable's value could be made available earlier than intended, resulting in sensitive data leaking in various contexts.
 
----
-
-Jenkins, GitLab CI/CD, GitHub Actions, Azure DevOps, Circle CI
+## Deployment Strategies
 
 - Blue/Green Deployment (zero downtime): A blue/green deployment process is a common technique for organizations practicing continuous deployment, as it makes it easier to roll back a release in the event of a problem by keeping the old code online until you're confident that the changes are working as expected. If required, you can follow an initial canary deployment with a blue/green rollout.
 - Hot Deployment
 - Canary Deployment
 
-Fix production bugs:
-- hot fix: engineers rollout a new update quickly that fixes previous version bugs.
+## Fixing Production Bugs
 
-Pipeline performance metrics:
+- **Hotfix**: engineers rollout a new update quickly that fixes previous version bugs.
+
+## Pipeline Performance Metrics
+
 - **Code coverage**: automated tests should provide the majority of your test coverage, freeing up your QA engineers to focus on exploratory testing and defining new test cases.
 - **Build duration**: build duration or build time measures the time taken to complete the various stages of the automated pipeline.
 - **Test pass rate**: the percentage of test cases that passed successfully for a given build.
 - **Time to fix tests**: time to fix tests is the time between a build reporting a failed test and the same test passing on a subsequent build. This metric gives you an indication of how quickly you're able to respond to issues identified in the pipeline.
 
-CI/CD Pipelines:
-Push event	A push is made to the repository.
-Tag event	Tags are created or deleted in the repository.
-Issue event	A new issue is created or an existing issue is updated, closed, or reopened.
-Comment event	A new comment is made on commits, merge requests, issues, and code snippets.
-Merge request event	A merge request is created, updated, merged, or closed, or a commit is added in the source branch.
-Wiki page event	A wiki page is created, updated, or deleted.
-Pipeline event	A pipeline status changes.
-Job event	A job status changes.
-Deployment event	A deployment starts, succeeds, fails, or is canceled.
-Group member event	A user is added or removed from a group, or a user's access level or access expiration date changes.
-Subgroup event	A subgroup is created or removed from a group.
-Feature flag event	A feature flag is turned on or off.
-Release event	A release is created or updated.
+## Pipeline Triggers
+
+Events that can trigger a CI/CD pipeline (e.g., webhooks in GitLab):
+
+| Event | Description |
+| ----- | ----------- |
+| Push event | A push is made to the repository. |
+| Tag event | Tags are created or deleted in the repository. |
+| Issue event | A new issue is created or an existing issue is updated, closed, or reopened. |
+| Comment event | A new comment is made on commits, merge requests, issues, and code snippets. |
+| Merge request event | A merge request is created, updated, merged, or closed, or a commit is added in the source branch. |
+| Wiki page event | A wiki page is created, updated, or deleted. |
+| Pipeline event | A pipeline status changes. |
+| Job event | A job status changes. |
+| Deployment event | A deployment starts, succeeds, fails, or is canceled. |
+| Group member event | A user is added or removed from a group, or a user's access level or access expiration date changes. |
+| Subgroup event | A subgroup is created or removed from a group. |
+| Feature flag event | A feature flag is turned on or off. |
+| Release event | A release is created or updated. |

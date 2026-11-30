@@ -5,7 +5,7 @@ const root = process.env.GITHUB_WORKSPACE || path.resolve(__dirname, '../..')
 const readmePath = path.join(root, 'README.md')
 const startMarker = '<!-- toc:start -->'
 const endMarker = '<!-- toc:end -->'
-const ignoredNames = new Set(['LICENSE', 'README.md'])
+const ignoredNames = new Set(['LICENSE', 'README.md', 'desktop.ini'])
 
 function escapeMarkdown(value) {
   return value.replace(/[\\`*_[\]<>]/g, '\\$&')
@@ -31,7 +31,7 @@ function buildIndex(directory = root, level = 0) {
       if (children.length === 0) continue
       const name = escapeMarkdown(entry.name)
       lines.push(`${indentation}${level === 0 ? `- ### ${name}` : `- _/${name}_`}`, ...children)
-    } else if (entry.isFile()) {
+    } else if (entry.isFile() && path.extname(entry.name).toLowerCase() === '.md') {
       const name = escapeMarkdown(path.parse(entry.name).name)
       const url = '/' + path.relative(root, entryPath).split(path.sep).map(encodeSegment).join('/')
       lines.push(`${indentation}- [**${name}**](${url})`)

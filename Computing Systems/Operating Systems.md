@@ -5,6 +5,24 @@ Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 > [!NOTE]
 > Work in progress.
 
+An operating system (OS) is the software that manages a computer's [hardware](./Hardware%20Components.md) and provides common services to the programs running on it. It decides which program gets to use the CPU, how memory is shared, and how programs access files and devices.
+
+## Core Concepts
+
+- **Kernel**: the core of the OS, which has full control over the hardware. It manages processes, memory, devices and file systems.
+- **Kernel space Vs User space**: the kernel runs in a privileged mode with unrestricted access to the hardware, while applications run in an unprivileged _user space_. This isolation prevents a faulty or malicious program from crashing the entire system.
+- **System calls**: the interface applications use to request services from the kernel, such as reading a file (`read`), creating a process (`fork`) or opening a network connection (`socket`).
+- **Shell**: a program that interprets user commands and turns them into system calls, such as Bash or Zsh.
+- **File system**: organizes how data is stored and retrieved on storage devices, such as ext4 on Linux, NTFS on Windows and APFS on macOS.
+- **Device drivers**: kernel modules that allow the OS to communicate with specific hardware, such as GPUs or network cards.
+
+### Processes Vs Threads
+
+- **Process**: an instance of a running program, with its own isolated memory space, file descriptors and resources. A crash in one process doesn't affect the others.
+- **Thread**: the smallest unit of execution within a process. Threads of the same process share its memory, which makes communication between them fast but requires synchronization (e.g., locks) to avoid _race conditions_.
+
+The **scheduler** decides which process or thread runs on each CPU core and for how long. Switching between them is called a _context switch_, which is cheaper between threads than between processes since they share the same memory. See [Memory Management](./Memory%20Management.md) for how the OS manages memory.
+
 ## Linux
 
 ### Linux Vs Unix
@@ -200,6 +218,19 @@ $ apt install openssh-server  # Listens for incoming connection requests (usuall
 $ apt install openssh-client  # Establishes secure and authenticated SSH connections to SSH servers
 ```
 
+##### _Port forwarding_
+
+There are three types of port forwarding with SSH:
+- **Local port forwarding**: connections from the SSH client are forwarded via the SSH server, then to a destination server. This is the most common type. For example, local port forwarding lets you bypass a company firewall that blocks Wikipedia.
+- **Remote port forwarding**: connections from the SSH server are forwarded via the SSH client, then to a destination server. This is less common. For example, remote port forwarding lets you connect from your SSH server to a computer on your company's intranet.
+- **Dynamic port forwarding**: connections from various programs are forwarded via the SSH client, then via the SSH server, and finally to several destination servers. This is rarely used. For example, dynamic port forwarding lets you bypass a company firewall that blocks web access altogether. Although this is very powerful, it takes a lot of work to set up, and it's usually easier to use local port forwarding for the specific sites you want to access.
+
+```sh
+$ ssh -L LOCAL_PORT:DESTINATION_HOST:DESTINATION_PORT USERNAME@SSH_SERVER  # Local port forwarding
+$ ssh -R REMOTE_PORT:DESTINATION_HOST:DESTINATION_PORT USERNAME@SSH_SERVER  # Remote port forwarding
+$ ssh -D LOCAL_PORT USERNAME@SSH_SERVER  # Dynamic port forwarding (SOCKS proxy)
+```
+
 #### `$PATH` environment variable
 
 The `$PATH` environment variable contains a colon-delimited list of directories that tells the shell which directories to search for executable files when you enter a command. The shell checks directories in order from left to right.
@@ -275,17 +306,8 @@ $ logrotate -fv /etc/logrotate.conf # Force logrotate in verbose
 $ cat /var/lib/logrotate/status # See last log rotations
 ```
 
-##### _Encryption_
-
-```sh
-# GPG (GNU Privacy Guard)
-$ gpg --list-keys  # List all keys
-$ gpg --generate-key --batch <(echo 'Key-Type: 1'; echo 'Name-Real: REAL_NAME'; echo 'Name-Email: RECIPIENT'; echo '%no-protection')  # Generate passwordless key pair
-$ gpg --encrypt --output ENCRYPTED_FILE.gpg --batch --yes --recipient RECIPIENT FILE  # Encrypt file using key
-$ gpg --decrypt --yes --output destroy-demo-server.env  destroy-demo-server.gpg  # Decrypt GPG file
-$ gpg --delete-secret-key RECIPIENT  # Delete private key
-$ gpg --delete-key RECIPIENT  # Delete public key
-```
+> [!TIP]
+> For file encryption with GPG, see [Cryptography](../Security/Cryptography.md#gpg-cli-cheatsheet).
 
 #### Bash Vs Shell
 

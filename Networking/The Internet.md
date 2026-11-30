@@ -9,7 +9,9 @@ The Internet is a vast, sprawling collection of networks that connect to each ot
 
 Since computers connect to each other within networks and these networks also all connect with each other, one computer can talk to another computer in a faraway network thanks to the Internet. This makes it possible to rapidly exchange information between computers across the world.
 
-#### Physical infrastructure
+An **Internet Service Provider (ISP)** is an organization that provides services for accessing, using, managing, or participating in the Internet, using standard internet protocols such as TCP/IP and HTTP (see [Network Models](./Network%20Models.md)).
+
+## Physical infrastructure
 
 A lot of different kinds of hardware and infrastructure go into making the Internet work for everyone. Some of the most important types include the following:
 
@@ -19,12 +21,12 @@ A lot of different kinds of hardware and infrastructure go into making the Inter
 
 Consider this document. In order for you to see it, it was sent over the Internet piece by piece in the form of several thousand data packets. These packets traveled over cables and radio waves and through routers and switches from a web server to your computer or device. The specific steps involved in this process are:
 1. _DNS query_: When your browser started to load this webpage, it likely first made a DNS query to find out the website's IP address.
-2. _TCP handshake_: Your browser opened a connection with that IP address.
+2. _TCP handshake_: Your browser opened a connection with that IP address (see [TCP three-way handshake](./Network%20Protocols.md#tcp-three-way-handshake)).
 3. _TLS handshake_: Your browser also set up encryption between a web server and your device so that attackers cannot read the data packets that travel between those two endpoints.
-4. _HTTP request_: Your browser requested the content that appears on this webpage.
+4. _HTTP request_: Your browser requested the content that appears on this webpage (see [HTTP](./Network%20Protocols.md#http)).
 5. _HTTP response_: A server transmitted the content in the form of HTML, CSS, and JavaScript code, broken up into a series of data packets. Once your device received the packets and verified it had received all of them, your browser interpreted the HTML, CSS, and JavaScript code contained in the packets to render this document.
 
-#### Public Vs Private IP Addresses
+## Public Vs Private IP Addresses
 
 The main difference between public and private IP addresses is how far they reach, and what they're connected to. A public IP address identifies you to the wider internet so that all the information you're searching for can find you. A private IP address is used within a private network to connect securely to other devices within that same network.
 <p align="center">

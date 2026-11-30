@@ -4,7 +4,7 @@ Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 Data serialization languages are formats used to encode data structures or objects so they can be stored, transmitted, and reconstructed later. They are essential for data exchange between systems, APIs, and configuration files.
 
-### Common Data Serialization Languages
+## Common Data Serialization Languages
 
 - **BSON (Binary JSON):**
 	- Binary-encoded serialization of JSON-like documents.
@@ -33,6 +33,8 @@ Data serialization languages are formats used to encode data structures or objec
 	- Human-friendly, indentation-based format.
 	- Supports complex data structures and multiple documents.
 	- Commonly used for configuration files (e.g., Docker Compose, Kubernetes).
+
+## Examples
 
 ### BSON Example
 
@@ -69,6 +71,9 @@ message Person {
 	repeated string languages = 3;
 }
 ```
+
+**Serialized Data (binary, not human-readable):**
+The data is encoded in a compact binary format after compiling the schema.
 
 ### TOML Example
 
@@ -107,6 +112,3 @@ languages:
 ```
 
 Compliant YAML parsers recognize each set of dashes as the start of a new document.
-
-**Serialized Data (binary, not human-readable):**
-The data is encoded in a compact binary format after compiling the schema.

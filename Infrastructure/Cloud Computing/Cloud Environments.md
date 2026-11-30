@@ -5,7 +5,7 @@ Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 > [!NOTE]
 > Work in progress.
 
-### IaaS Vs PaaS Vs FaaS Vs SaaS
+## IaaS Vs PaaS Vs FaaS Vs SaaS
 
 - **IaaS**: Infrastructure as a service, or IaaS, delivers on-demand infrastructure resources to organizations via the cloud, such as compute, storage, networking, and virtualization. Customers don’t have to manage, maintain, or update their own data center infrastructure, but are responsible for the operating system, middleware, virtual machines, and any apps or data.
     - Some examples of IaaS are: AWS, Microsoft Azure, GCE (Google Compute Engine).
@@ -16,38 +16,26 @@ Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 - **SaaS**: Software as a Service, or SaaS, provides the entire application stack, delivering an entire cloud-based application that customers can access and use. SaaS products are completely managed by the service provider and come ready to use, including all updates, bug fixes, and overall maintenance. Most SaaS applications are accessed directly through a web browser, which means customers don’t have to download or install anything on their devices. 
     - Some examples of SaaS are: Google Workspace apps (Gmail, GDrive, etc.), Netflix, Slack, and many others.
 
+## Shared Responsibility Model
+
+In the cloud, security and maintenance are a shared responsibility between the provider and the customer. The provider is always responsible for the physical data centers, hardware and network, while the customer is always responsible for their data and who can access it. Everything in between shifts towards the provider as we move from on-premises to IaaS, PaaS and SaaS:
 <p align="center">
   <img alt="On-premises vs IaaS vs PaaS vs SaaS responsibilities" src="https://github.com/Pexers/CS-fundamentals/assets/47757441/8e56eb85-cd50-4b60-80bb-972616b48869" width="500">
 </p>
 
-### Cloud computing types
+## Cloud deployment models
 
 - Public cloud: delivered via the internet and shared across organizations.
 - Private cloud: dedicated solely to your organization.
 - Hybrid cloud: any environment that uses both public and private clouds.
 
-### Virtual Private Cloud (VPC)
+## Regions & Availability Zones
 
-A **Virtual Private Cloud (VPC)** is a secure, isolated environment within a public cloud, allowing organizations to run code, store data, and host applications with the privacy and control of a private cloud, but with the scalability and flexibility of public cloud infrastructure. VPCs are widely used to balance security requirements with the benefits of cloud computing.
+- **Region**: a geographic area (e.g., `eu-west-1` in Ireland) where a cloud provider operates data centers. Choosing a region close to the users reduces latency, and some regulations require data to stay within a certain region.
+- **Availability Zone (AZ)**: one or more isolated data centers within a region, with independent power, cooling and networking. Deploying across multiple AZs protects an application from the failure of a single data center.
+- **Edge locations**: smaller sites spread around the world that bring content closer to users, mostly used by Content Delivery Networks (CDNs) and DNS services.
 
-#### Key Features of a VPC
+Spreading workloads across AZs and regions is how cloud applications achieve high availability (see [Consistency & Availability](../Distributed%20Systems/Consistency%20%26%20Availability.md)).
 
-- **Isolation:** VPC resources are logically separated from other tenants in the public cloud.
-- **Customizable Networking:** Users can define their own IP address ranges, subnets, route tables, and network gateways.
-- **Security Controls:** Integration with firewalls, security groups, and access control lists to restrict inbound and outbound traffic.
-- **Hybrid Connectivity:** Ability to connect on-premises infrastructure securely to the VPC via VPN or dedicated connections.
-
-#### How Is a VPC Isolated Within a Public Cloud?
-
-A VPC uses several networking technologies to ensure isolation and security:
-
-- **Subnets:** Subnets divide the VPC’s IP address range into smaller segments. Private subnets are not accessible from the public internet, while public subnets can be reached externally.
-- **VLAN (Virtual LAN):** VLANs segment the network at Layer 2 of the OSI model, providing further isolation between resources.
-- **VPN (Virtual Private Network):** VPNs encrypt traffic between the VPC and external networks, ensuring secure communication over public infrastructure.
-
-A typical VPC setup includes dedicated subnets and VLANs accessible only by the VPC owner. The customer connects to their VPC via VPN, so data in transit remains private and protected from other public cloud users.
-
-#### Subnet Types
-
-- **Public Subnet:** Accessible from the internet, typically used for web servers or resources that need external access.
-- **Private Subnet:** Only accessible from within the VPC, used for databases or internal services.
+> [!TIP]
+> For how resources are isolated and connected within the cloud, see [Cloud Networking](./Cloud%20Networking.md).

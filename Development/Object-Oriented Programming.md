@@ -151,9 +151,3 @@ d.draw();
 - **subclass = derived class = child class:** These terms are equivalent and refer to a class that inherits from another class.
 - **superclass = base class = parent class:** These terms are equivalent and refer to the class being inherited from.
 - **concrete class:** A class that can be instantiated (i.e., you can create objects from it). It provides implementations for all its methods.
-
-## Library vs Package vs Dependency
-
-- **Library:** A collection of pre-written code that provides functionality for use in programs. Libraries are typically imported and used directly.
-- **Package:** A way to organize related modules or libraries, often distributed as a single unit. In some languages, packages also provide namespaces.
-- **Dependency:** Any external code (library, package, framework) that a project relies on to function. Dependencies must be managed and installed for the project to work correctly.
