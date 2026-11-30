@@ -4,19 +4,9 @@ Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
 A container engine builds images and runs containers on a single host. Docker is the most popular one. For the concepts behind containerization and how containers compare to virtual machines, see [Virtualization](../../Computing%20Systems/Virtualization.md).
 
-## Docker Engine
-
-Docker Engine is an open source container engine for building and running containerized applications. Without containers, an application is tied to the machine it runs on. Docker packages the application and its dependencies into a **Docker image**, which can then run on any other machine with Docker. This makes workloads highly portable.
-
-Containers are a good fit for [microservices](../../Development/Architectural%20%26%20Design%20Patterns.md#system-patterns). Each service runs in its own container, isolated from the others, so many services can share one machine and scale independently.
-
-On Windows, Docker Desktop can use WSL (Windows Subsystem for Linux) as its backend. Linux containers then run on a real Linux kernel without full emulation, which gives better performance and interoperability between Windows and Linux tools.
-
-Docker Engine is a client-server application. The `docker` CLI sends commands to the Docker daemon (`dockerd`). The daemon delegates container management to _containerd_, which uses _runc_ to create each container.
-
 ## Images and Registries
 
-An image is a read-only template for creating containers. It's made of stacked **layers**, each holding the file changes made by one build instruction (`RUN`, `COPY` or `ADD`). Layers are identified by a hash of their content, so images share common layers on disk, and a pull only downloads the layers that are missing.
+An image is a read-only template for creating containers. It's made of stacked **layers**, each holding the file changes made by one build instruction (`RUN`, `COPY` or `ADD`, see [Dockerfile](#dockerfile)). Layers are identified by a hash of their content, so images share common layers on disk, and a pull only downloads the layers that are missing.
 
 A running container adds a thin writable layer on top of its image. When the container modifies a file, the file is first copied up to this layer (_copy-on-write_). The writable layer is deleted with the container, so data that must outlive it belongs in a [volume](#storage).
 
@@ -33,19 +23,23 @@ The Open Container Initiative (OCI) is a Linux Foundation project that defines o
 
 Docker and the other engines follow these specs, so an image built with one tool runs on any OCI-compliant engine or runtime, including Kubernetes.
 
-### Docker alternatives
+## Docker
 
-- **Podman**: an engine led by Red Hat that runs without a daemon, so containers don't depend on a single privileged background process. Containers started by a regular user run rootless (without root privileges on the host). Its CLI is compatible with Docker's, and it can group containers into pods, like Kubernetes.
-- **Buildah**: builds OCI images without a daemon. Podman uses it for `podman build`.
-- **containerd** and **CRI-O**: lower-level runtimes used by Kubernetes to run containers, without Docker's build tools (see [Kubernetes components](./Container%20Orchestration.md#kubernetes-components)).
+Docker Engine is an open source container engine for building and running containerized applications. Without containers, an application is tied to the machine it runs on. Docker packages the application and its dependencies into a **Docker image**, which can then run on any other machine with Docker. This makes workloads highly portable.
 
-## Dockerfile
+Containers are a good fit for [microservices](../../Development/Architectural%20%26%20Design%20Patterns.md#system-patterns). Each service runs in its own container, isolated from the others, so many services can share one machine and scale independently.
+
+On Windows, Docker Desktop can use WSL (Windows Subsystem for Linux) as its backend. Linux containers then run on a real Linux kernel without full emulation, which gives better performance and interoperability between Windows and Linux tools.
+
+Docker Engine is a client-server application. The `docker` CLI sends commands to the Docker daemon (`dockerd`). The daemon delegates container management to _containerd_, which uses _runc_ to create each container.
+
+### Dockerfile
 
 Docker builds images by reading the instructions in a Dockerfile. A Dockerfile is a text file that describes how to package an application into an image.
 
 Instructions are not case-sensitive, but by convention they are UPPERCASE to tell them apart from arguments. Docker runs the instructions in order. A Dockerfile must begin with a `FROM` instruction, which sets the _parent image_ you build from. Put instructions that change less often near the top, so Docker can reuse their cached layers.
 
-### _Dockerfile example_
+#### _Dockerfile example_
 
 ```dockerfile
 FROM node:alpine
@@ -62,13 +56,13 @@ ENTRYPOINT ["node", "server.js"]
 
 See Docker's [best practices](https://docs.docker.com/build/building/best-practices/) for writing Dockerfiles.
 
-### Multi-stage builds
+#### Multi-stage builds
 
 Keeping images small is one of the hardest parts of building them. Each `RUN`, `COPY`, and `ADD` instruction adds a layer to the image, and you need to clean up any artifacts you don't need before moving on to the next layer.
 
 With multi-stage builds, a Dockerfile has multiple `FROM` instructions. Each `FROM` starts a new build stage and can use a different base image. You copy only the artifacts you need from one stage to the next and leave everything else behind.
 
-#### _Dockerfile with multi-stage building_
+##### _Dockerfile with multi-stage building_
 
 ```dockerfile
 # Use 'AS' to name a build stage
@@ -86,7 +80,7 @@ COPY --from=builder /go/src/app/webserver /app/
 CMD ["./webserver"]
 ```
 
-### _A Dockerfile_
+#### _Dockerfile instructions_
 
 ```dockerfile
 # Starts a build stage. Only comments, parser directives and ARG can come before the first FROM
@@ -152,11 +146,11 @@ SHELL ["executable", "param1", "param2"]
 STOPSIGNAL signal
 ```
 
-## Docker Compose
+### Docker Compose
 
 Docker Compose defines and runs multi-container applications from a single YAML file, usually named `compose.yaml` (the older `docker-compose.yaml` name still works). It ships with Docker as the `docker compose` command, which replaced the legacy `docker-compose` tool.
 
-### _A Compose file_
+#### _A Compose file_
 
 ```yaml
 services:
@@ -192,7 +186,7 @@ services:
 - _ports_: publishes a container port on the host. Two services can't publish the same host port.
 - _depends_on_: sets the order in which services start and stop. By default, it doesn't wait for a service to be ready, only started.
 
-## Storage
+### Storage
 
 A container's writable layer is deleted with the container. To persist or share data, mount storage into it:
 - **Volumes**: managed by Docker and stored in a Docker-owned directory on the host. They are the preferred way to persist data, such as a database's files, and can be shared between containers.
@@ -210,7 +204,7 @@ $ docker run -d -v HOST_PATH:CONTAINER_PATH IMAGE
 $ docker volume ls
 ```
 
-## Networking
+### Networking
 
 Docker connects containers through network drivers:
 - **bridge** (default): each container gets a private IP on a virtual network inside the host, and reaches the outside through NAT. Other machines can only reach a container through ports published with `-p`. On user-defined bridge networks, containers also reach each other by name, through Docker's built-in DNS. The default bridge network doesn't provide this.
@@ -226,7 +220,7 @@ $ docker network create NETWORK
 $ docker run -d --name CONTAINER --network NETWORK IMAGE
 ```
 
-### Configuring a static IPv4 for containers
+#### Configuring a static IPv4 for containers
 
 Define a network with its own subnet, then assign a fixed IP to the container. If an existing network already uses that subnet, remove it first (e.g. `docker network prune`).
 ```yaml
@@ -245,9 +239,9 @@ networks:
         - subnet: 172.19.0.0/16
 ```
 
-## Docker CLI cheatsheet
+### Docker CLI cheatsheet
 
-### _Manage images_
+#### _Manage images_
 
 ```sh
 # Build and tag an image from a Dockerfile (add --progress=plain to see the full build output)
@@ -275,7 +269,7 @@ $ docker save IMAGE > TAR_FILE
 $ docker load -i TAR_FILE
 ```
 
-### _Manage containers_
+#### _Manage containers_
 
 ```sh
 # Start a new container in the background [-d] (detached mode)
@@ -335,7 +329,42 @@ $ docker rename OLD_NAME NEW_NAME
 $ docker port CONTAINER
 ```
 
-### _Other_
+#### _Manage Docker Compose applications_
+
+```sh
+# Build the images defined in compose.yaml
+$ docker compose build
+
+# Start the application stack defined in compose.yaml in the background
+$ docker compose up -d
+
+# Stop and remove the application stack defined in compose.yaml
+$ docker compose down [-v]  # [-v] also removes volumes
+
+# Rebuild the images and recreate the containers
+$ docker compose up --force-recreate --build
+
+# Push the images defined in compose.yaml quietly
+$ docker compose push --quiet
+```
+
+#### _Build multi-platform images with Buildx_
+
+```sh
+# Create a builder
+$ docker buildx create --name multi-arch-builder --platform linux/amd64,linux/arm64
+
+# List builders
+$ docker buildx ls
+
+# Switch to a builder
+$ docker buildx use multi-arch-builder
+
+# Build, tag and push an image for several platforms
+$ docker buildx build --platform linux/amd64,linux/arm64 --tag IMAGE --push ./
+```
+
+#### _Other_
 
 ```sh
 # Show the disk space used by Docker
@@ -355,39 +384,8 @@ $ docker container prune --force  # All stopped containers
 $ docker run -d --name CONTAINER IMAGE sleep infinity
 ```
 
-## Docker Compose CLI cheatsheet
+## Docker Alternatives
 
-### _Manage Docker Compose containers_
-
-```sh
-# Build the images defined in compose.yaml
-$ docker compose build
-
-# Start the application stack defined in compose.yaml in the background
-$ docker compose up -d
-
-# Stop and remove the application stack defined in compose.yaml
-$ docker compose down [-v]  # [-v] also removes volumes
-
-# Rebuild the images and recreate the containers
-$ docker compose up --force-recreate --build
-
-# Push the images defined in compose.yaml quietly
-$ docker compose push --quiet
-```
-
-## Docker Buildx CLI cheatsheet
-
-```sh
-# Create a builder
-$ docker buildx create --name multi-arch-builder --platform linux/amd64,linux/arm64
-
-# List builders
-$ docker buildx ls
-
-# Switch to a builder
-$ docker buildx use multi-arch-builder
-
-# Build, tag and push an image for several platforms
-$ docker buildx build --platform linux/amd64,linux/arm64 --tag IMAGE --push ./
-```
+- **Podman**: an engine led by Red Hat that runs without a daemon, so containers don't depend on a single privileged background process. Containers started by a regular user run rootless (without root privileges on the host). Its CLI is compatible with Docker's, and it can group containers into pods, like Kubernetes.
+- **Buildah**: builds OCI images without a daemon. Podman uses it for `podman build`.
+- **containerd** and **CRI-O**: lower-level runtimes used by Kubernetes to run containers, without Docker's build tools (see [Kubernetes components](./Container%20Orchestration.md#kubernetes-components)).

@@ -60,7 +60,9 @@ Instead of a pipeline pushing changes to the environment, an agent running insid
 - **Pulumi**, **AWS CDK**: define infrastructure using general-purpose languages, such as TypeScript, Python or Go. AWS CDK generates CloudFormation templates.
 - **AWS CloudFormation**, **Azure Bicep**: declarative tools specific to a single cloud provider.
 
-### _Terraform example_
+### Terraform
+
+#### _Terraform example_
 
 ```hcl
 terraform {
@@ -86,11 +88,11 @@ resource "aws_instance" "web_server" {
 }
 ```
 
-### Modules
+#### Modules
 
 A **module** is a reusable group of resources with input variables and outputs, similar to a function in code. Every Terraform directory is a module, and it can call other modules from a local path, a Git repository or the [Terraform Registry](https://registry.terraform.io). Modules avoid copying the same definitions across projects and environments.
 
-#### _Using a VPC module from the Terraform Registry_
+##### _Using a VPC module from the Terraform Registry_
 
 ```hcl
 module "vpc" {
@@ -109,7 +111,7 @@ module "vpc" {
 
 Other resources use the module's outputs, such as `module.vpc.private_subnets`, the list of private subnet IDs (see [Cloud Networking](../Cloud%20Computing/Cloud%20Networking.md)).
 
-### Terraform CLI cheatsheet
+#### Terraform CLI cheatsheet
 
 ```sh
 # Initialize the working directory, configure the backend and download providers and modules

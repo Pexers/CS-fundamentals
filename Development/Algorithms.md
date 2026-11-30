@@ -106,7 +106,7 @@ public static int sumArray(int[] array) {  // 4B*n
 > [!TIP]
 > To understand where variables live in memory (_Heap_ vs _Stack_), see [Memory Management](../Computing%20Systems/Memory%20Management.md#stack-vs-heap-memory).
 
-#### Recursive Vs Iterative solutions
+### Recursive Vs Iterative solutions
 
 Recursion is usually more expensive (slower and uses more memory) than iteration. Each function call is stored on the _call stack_ so the program can _return_ to the caller. Each call may also need its own memory for local variables.
 

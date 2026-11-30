@@ -22,7 +22,7 @@ A **reverse proxy** sits in front of web servers and forwards client (e.g., web 
   <img alt="Reverse proxy diagram" src="https://user-images.githubusercontent.com/47757441/226172537-9465e191-ac6a-4ba0-a3cb-b85986527234.jpg" width="570">
 </p>
 
-## Why is it called a 'reverse' proxy?
+### Why is it called a 'reverse' proxy?
 
 A forward proxy acts **on behalf of clients**, while a reverse proxy acts **on behalf of servers**. The first protects the clients, the second protects the servers.
 

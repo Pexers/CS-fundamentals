@@ -16,7 +16,7 @@ Most operating systems implement virtual memory with _paging_:
 - **Page table**: a per-process table that maps each virtual page to a physical frame. The CPU caches recent translations in the TLB (Translation Lookaside Buffer) to avoid reading the page table on every access.
 - **Page fault**: an exception raised when a process accesses a page that isn't in RAM. The OS loads the page (e.g., from swap or from a file), updates the page table and resumes the process. If the address is invalid, the OS stops the process instead (a _segmentation fault_ on Linux).
 
-## Swap Space
+### Swap Space
 
 Swap space is an area of disk (a swap partition or file on Linux, the page file on Windows) that backs virtual memory. When RAM is full, the OS moves inactive pages from RAM to swap. If a process accesses one of these pages again, a page fault brings it back to RAM.
 

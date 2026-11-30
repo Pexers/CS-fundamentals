@@ -37,12 +37,12 @@ Each subnet is associated with a **route table**: a list of rules that decide wh
 | `10.0.0.0/16` (the VPC)       | Local                | Local                 |
 | `0.0.0.0/0` (everything else) | Internet Gateway     | NAT Gateway           |
 
-## Gateways
+### Gateways
 
 - **Internet Gateway**: allows resources with a public IP address in public subnets to communicate with the internet, in both directions.
 - **NAT Gateway**: allows resources in private subnets to initiate outbound connections to the internet (e.g., to download updates), while blocking any inbound connection initiated from the internet. It sits in a public subnet and replaces the private source addresses with its own public IP address. See [Public Vs Private IP Addresses](../../Networking/IP%20Addressing.md#public-vs-private-ip-addresses).
 
-## Traffic Filtering
+### Traffic Filtering
 
 Using AWS terms (other providers differ slightly, e.g., Azure's Network Security Groups also support _deny_ rules):
 

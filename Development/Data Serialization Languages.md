@@ -6,38 +6,11 @@ Data serialization languages are formats that encode data structures or objects 
 
 ## Common Data Serialization Languages
 
-- **BSON (Binary JSON):**
-	- Binary encoding of JSON-like documents.
-	- Adds types that JSON lacks, such as dates and binary data.
-	- Used by MongoDB to store and query documents efficiently.
+### BSON (Binary JSON)
 
-- **JSON (JavaScript Object Notation):**
-	- Lightweight, human-readable, and easy to parse.
-	- Commonly used in web APIs and configuration files.
-	- Supports objects, arrays, numbers, strings, booleans, and null.
-
-- **Protocol Buffers (protobuf):**
-	- Language-neutral, platform-neutral, extensible binary format developed by Google.
-	- Requires a schema definition. Used for high-performance communication between services (e.g., gRPC).
-
-- **TOML (Tom's Obvious, Minimal Language):**
-	- Minimal, human-readable configuration file format.
-	- Supports hierarchical data using tables and arrays.
-	- Popular in Rust and Python projects for configuration (e.g., `Cargo.toml`, `pyproject.toml`).
-
-- **XML (eXtensible Markup Language):**
-	- Text-based, hierarchical, and self-descriptive.
-	- Widely used for document storage and data interchange.
-	- Verbose but highly flexible.
-
-- **YAML (YAML Ain't Markup Language):**
-	- Human-friendly, indentation-based format.
-	- Supports complex data structures and multiple documents.
-	- Commonly used for configuration files (e.g., Docker Compose, Kubernetes).
-
-## Examples
-
-### BSON Example
+- Binary encoding of JSON-like documents.
+- Adds types that JSON lacks, such as dates and binary data.
+- Used by MongoDB to store and query documents efficiently.
 
 BSON is binary and not human-readable. Conceptually, a document looks like JSON:
 ```javascript
@@ -48,7 +21,11 @@ BSON is binary and not human-readable. Conceptually, a document looks like JSON:
 }
 ```
 
-### JSON Example
+### JSON (JavaScript Object Notation)
+
+- Lightweight, human-readable, and easy to parse.
+- Commonly used in web APIs and configuration files.
+- Supports objects, arrays, numbers, strings, booleans, and null.
 
 ```json
 {
@@ -58,9 +35,10 @@ BSON is binary and not human-readable. Conceptually, a document looks like JSON:
 }
 ```
 
-### Protocol Buffers Example
+### Protocol Buffers (protobuf)
 
-Protocol Buffers require a schema definition:
+- Language-neutral, platform-neutral, extensible binary format developed by Google.
+- Requires a schema definition. Used for high-performance communication between services (e.g., gRPC).
 
 **Schema (person.proto):**
 ```proto
@@ -75,7 +53,11 @@ message Person {
 
 The `protoc` compiler generates classes from the schema for a target language (e.g., Java). These classes serialize `Person` objects to a compact binary format that isn't human-readable.
 
-### TOML Example
+### TOML (Tom's Obvious, Minimal Language)
+
+- Minimal, human-readable configuration file format.
+- Supports hierarchical data using tables and arrays.
+- Popular in Rust and Python projects for configuration (e.g., `Cargo.toml`, `pyproject.toml`).
 
 ```toml
 name = "John Doe"
@@ -83,7 +65,11 @@ age = 30
 languages = ["Python", "JavaScript", "Go"]
 ```
 
-### XML Example
+### XML (eXtensible Markup Language)
+
+- Text-based, hierarchical, and self-descriptive.
+- Widely used for document storage and data interchange.
+- Verbose but highly flexible.
 
 ```xml
 <person>
@@ -97,7 +83,11 @@ languages = ["Python", "JavaScript", "Go"]
 </person>
 ```
 
-### YAML Example
+### YAML (YAML Ain't Markup Language)
+
+- Human-friendly, indentation-based format.
+- Supports complex data structures and multiple documents.
+- Commonly used for configuration files (e.g., Docker Compose, Kubernetes).
 
 Three dashes (`---`) mark the start of a document. They're optional for a single document, but let one file hold multiple documents.
 

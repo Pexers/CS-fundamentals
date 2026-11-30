@@ -32,6 +32,8 @@ One or two sentences defining the topic.
 - The H1 must match the file name.
 - Keep the `Work in progress` note only while the doc has empty sections or `TODO`s.
 - Sections use `##`, sub-sections `###`. Comparison headings use `Vs` (e.g., `## TCP Vs UDP`).
+- Don't put everything at `##`. Nest a section under the one it belongs to (e.g., Scrum under Agile), and group related siblings under a shared parent (e.g., protocols under `## Transport Layer`). Never skip a heading level.
+- Put concept sections first and tool-specific sections last. Nest a tool's examples and cheatsheets under the tool, and group several tools under `## Tools`.
 
 ## Writing Style
 

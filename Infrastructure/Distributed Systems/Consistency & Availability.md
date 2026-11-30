@@ -37,7 +37,7 @@ The theorem is often summarized as _"pick two out of three"_, but partitions can
 
 When there's no partition, a system can be both consistent and available.
 
-## PACELC Theorem
+### PACELC Theorem
 
 PACELC extends CAP to cover normal operation: if there's a **P**artition, a system chooses between **A**vailability and **C**onsistency. **E**lse, it chooses between **L**atency and **C**onsistency. Keeping replicas consistent means waiting for other nodes to confirm each write, which adds latency even when the network is healthy.
 - **PA/EL**: favor availability and low latency, e.g. Cassandra with its default settings.

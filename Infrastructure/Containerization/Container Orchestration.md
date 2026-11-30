@@ -252,7 +252,9 @@ Kubernetes can scale resources automatically instead of manually. It adds resour
 - **Vertical Pod Autoscaling (VPA)**: changes the CPU and memory requests and limits of Pods to match their actual usage. It's useful for workloads that can't scale horizontally. VPA is an add-on, not part of core Kubernetes. It applies new values by recreating Pods, or by resizing them in place where supported. Don't use it with HPA on the same CPU or memory metrics.
 - **Cluster Autoscaling**: changes the number of Nodes. It adds Nodes when Pods can't be scheduled due to lack of resources, and removes underused Nodes when their Pods can run elsewhere. Tools include Cluster Autoscaler and Karpenter, and managed services such as GKE have it built in.
 
-## Pod Security Admission
+## Security and Multi-tenancy
+
+### Pod Security Admission
 
 **Pod Security Admission (PSA)** is the built-in admission controller that checks Pods against the **Pod Security Standards** before they're created. It replaced the removed _PodSecurityPolicy_. The standards define three policy levels:
 - **Privileged**: no restrictions. Only for trusted system workloads, such as networking or storage plugins.
@@ -294,7 +296,7 @@ containers:
 
 PSA only checks Pod settings. For more specific rules, such as allowing images only from trusted registries, use a policy engine like Kyverno or OPA Gatekeeper, or the built-in _ValidatingAdmissionPolicy_.
 
-## Kubernetes tenants
+### Tenants
 
 Kubernetes has no single definition of a "tenant". It depends on whether the Cluster is shared by several teams or by several customers. Tenants are usually isolated with namespaces, RBAC, resource quotas, network policies and [Pod Security Admission](#pod-security-admission) levels.
 
@@ -302,38 +304,13 @@ In multi-team tenancy, a tenant is usually a team. Each team deploys a small num
 
 In multi-customer tenancy, teams deploy dedicated workloads for each client. A tenant is then a group of users who share a workload. It can be as large as an entire company, or as small as a single team at that company.
 
-## Helm
+## Tools
 
-Helm is the package manager for Kubernetes. A **chart** is a package of templated Kubernetes manifests, with default settings in a `values.yaml` file. Installing a chart in a Cluster creates a **release**. Each upgrade of a release creates a new revision, which can be rolled back.
-
-```sh
-# Add a chart repository
-$ helm repo add REPOSITORY URL
-
-# Install a chart as a release, overriding its default values
-$ helm install RELEASE REPOSITORY/CHART -f VALUES_FILE
-
-# Upgrade a release to a new chart version or new values
-$ helm upgrade RELEASE REPOSITORY/CHART -f VALUES_FILE
-
-# Roll back a release to a previous revision
-$ helm rollback RELEASE REVISION
-
-# List the releases in the namespace
-$ helm list
-```
-
-## Google Kubernetes Engine (GKE)
-
-GKE is Google Cloud's managed Kubernetes service, where Google runs the Control Plane. Clusters use one of two modes of operation:
-- _Autopilot_: Google also manages the Nodes. Clusters come with an optimized, production-ready configuration, and you can't access or manage the Nodes directly.
-- _Standard_: you manage the Nodes and their configuration, which gives more flexibility over the Cluster's underlying infrastructure.
-
-## Kubectl CLI cheatsheet
+### Kubectl CLI cheatsheet
 
 _kubectl_ (Kubernetes Control) is the command-line tool for communicating with a Cluster's Control Plane through the Kubernetes API.
 
-### _Syntax_
+#### _Syntax_
 
 ```sh
 $ kubectl [command] [TYPE] [NAME] [flags]
@@ -344,7 +321,7 @@ $ kubectl [command] [TYPE] [NAME] [flags]
 # flags: Optional flags. For example, use the -s or --server flags to specify the address and port of the Kubernetes API server
 ```
 
-### _Manage Pods and Services_
+#### _Manage Pods and Services_
 
 ```sh
 # Show the documentation of a resource type or field, e.g. 'kubectl explain pods.spec.containers'
@@ -384,7 +361,7 @@ $ kubectl delete pod POD
 $ kubectl exec -it POD -- sh
 ```
 
-### _Manage configurations_
+#### _Manage configurations_
 
 ```sh
 # Add or update a cluster entry in the kubeconfig
@@ -403,7 +380,7 @@ $ kubectl config get-contexts
 $ kubectl config use-context CONTEXT
 ```
 
-### _Manage Nodes and Cluster_
+#### _Manage Nodes and Cluster_
 
 ```sh
 # List all nodes
@@ -422,7 +399,7 @@ $ kubectl cluster-info dump
 $ kubectl cluster-info dump --output-directory=/path/to/cluster-state
 ```
 
-### _Other_
+#### _Other_
 
 ```sh
 # Check the authenticated account
@@ -434,3 +411,34 @@ $ kubectl auth can-i --list -n NAMESPACE
 # Show the Kubernetes version of the client and server
 $ kubectl version
 ```
+
+### Helm
+
+Helm is the package manager for Kubernetes. A **chart** is a package of templated Kubernetes manifests, with default settings in a `values.yaml` file. Installing a chart in a Cluster creates a **release**. Each upgrade of a release creates a new revision, which can be rolled back.
+
+```sh
+# Add a chart repository
+$ helm repo add REPOSITORY URL
+
+# Install a chart as a release, overriding its default values
+$ helm install RELEASE REPOSITORY/CHART -f VALUES_FILE
+
+# Upgrade a release to a new chart version or new values
+$ helm upgrade RELEASE REPOSITORY/CHART -f VALUES_FILE
+
+# Roll back a release to a previous revision
+$ helm rollback RELEASE REVISION
+
+# List the releases in the namespace
+$ helm list
+```
+
+## Managed Kubernetes Services
+
+Cloud providers offer Kubernetes as a managed service, where the provider runs and upgrades the Control Plane (see [CaaS](../Cloud%20Computing/Cloud%20Environments.md#iaas-vs-caas-vs-paas-vs-faas-vs-saas)). The main ones are Amazon Elastic Kubernetes Service (EKS), Azure Kubernetes Service (AKS) and Google Kubernetes Engine (GKE).
+
+### Google Kubernetes Engine (GKE)
+
+GKE is Google Cloud's managed Kubernetes service. Clusters use one of two modes of operation:
+- _Autopilot_: Google also manages the Nodes. Clusters come with an optimized, production-ready configuration, and you can't access or manage the Nodes directly.
+- _Standard_: you manage the Nodes and their configuration, which gives more flexibility over the Cluster's underlying infrastructure.

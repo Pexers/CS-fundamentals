@@ -2,7 +2,9 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-## Compiled Languages
+## Compiled Vs Interpreted Languages
+
+### Compiled Languages
 
 Compiled languages are translated ahead of time into machine code that the processor runs directly. As a result, they tend to run faster and use fewer resources than interpreted languages. Lower-level ones, like C, C++, and Rust, also give the developer more control over hardware, such as memory management. Compiled languages need a build step: you must recompile the program after every change.
 
@@ -12,7 +14,7 @@ Examples:
 - Rust
 - Go: compiles to a single native binary, usually statically linked.
 
-## Interpreted Languages
+### Interpreted Languages
 
 In interpreted languages, the hardware doesn't run the source code directly. Instead, another program, called an interpreter, reads and runs it statement by statement. This makes development and debugging more flexible, but traditionally runs slower than compiled code. Modern runtimes often use just-in-time (JIT) compilation to narrow the speed gap.
 
@@ -22,7 +24,7 @@ Popular interpreted languages:
 - Ruby
 - PHP
 
-## Languages that are both Compiled and Interpreted
+### Languages that are both Compiled and Interpreted
 
 Many languages are first compiled to an intermediate form (bytecode), which a virtual machine then interprets or JIT-compiles. Whether a language counts as "compiled" or "interpreted" often depends on the implementation, not the language itself.
 

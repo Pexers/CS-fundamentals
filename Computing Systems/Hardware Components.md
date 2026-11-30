@@ -2,7 +2,9 @@
 
 Copyright &copy; 2025, [Pexers](https://github.com/Pexers)
 
-## CPU (Central Processing Unit)
+## Processors
+
+### CPU (Central Processing Unit)
 
 The CPU executes program instructions and does most of the processing. It's often called the "brain" of the computer.
 
@@ -13,6 +15,23 @@ The CPU executes program instructions and does most of the processing. It's ofte
   - **Architecture**: x86-64 (also called x64), ARM, RISC-V, etc.
 
 - **Popular manufacturers**: Intel and AMD (x86-64); Apple, Qualcomm and others design ARM-based CPUs (ARM licenses the architecture)
+
+### GPU (Graphics Processing Unit)
+
+Specialized processor with thousands of small cores, designed for graphics rendering and other highly parallel workloads.
+
+- **Uses**:
+  - Gaming and 3D rendering
+  - AI and machine learning
+  - Video editing and content creation
+  - Scientific computing
+
+- **Specifications**:
+  - **VRAM**: Dedicated video memory (8GB to 32GB on consumer cards; data center GPUs have 80GB+ of HBM)
+  - **CUDA cores (NVIDIA) / Stream processors (AMD)**: Parallel processing cores
+  - **Memory bandwidth**: How fast data moves between the GPU and its VRAM
+
+- **Popular manufacturers**: NVIDIA, AMD, Intel
 
 ## Motherboard
 
@@ -25,7 +44,9 @@ The main circuit board that connects all components of a computer system.
   - **Socket and slots**: CPU socket, RAM (DIMM) slots and M.2 slots for SSDs
   - **Form factors**: ATX, Micro-ATX, Mini-ITX (different sizes)
 
-## RAM (Random Access Memory)
+## Memory
+
+### RAM (Random Access Memory)
 
 Fast, temporary memory that holds the programs and data the CPU is actively using.
 
@@ -36,7 +57,7 @@ Fast, temporary memory that holds the programs and data the CPU is actively usin
   - **Types**: DDR (Double Data Rate) SDRAM, released in faster generations over time; LPDDR (Low-Power DDR) for laptops and phones
   - **Channels**: Single, dual, quad-channel configurations for increased bandwidth
 
-## ROM (Read-Only Memory)
+### ROM (Read-Only Memory)
 
 Non-volatile memory that keeps its data when power is turned off.
 
@@ -84,23 +105,6 @@ Converts AC power from wall outlets to DC power for computer components.
   - **Efficiency ratings**: 80 PLUS (Bronze, Silver, Gold, Platinum, Titanium)
   - **Form factor**: ATX, SFX (for smaller cases)
   - **Modularity**: Non-modular, semi-modular, fully-modular (detachable cables)
-
-## GPU (Graphics Processing Unit)
-
-Specialized processor with thousands of small cores, designed for graphics rendering and other highly parallel workloads.
-
-- **Uses**:
-  - Gaming and 3D rendering
-  - AI and machine learning
-  - Video editing and content creation
-  - Scientific computing
-
-- **Specifications**:
-  - **VRAM**: Dedicated video memory (8GB to 32GB on consumer cards; data center GPUs have 80GB+ of HBM)
-  - **CUDA cores (NVIDIA) / Stream processors (AMD)**: Parallel processing cores
-  - **Memory bandwidth**: How fast data moves between the GPU and its VRAM
-
-- **Popular manufacturers**: NVIDIA, AMD, Intel
 
 ## Cooling Systems
 

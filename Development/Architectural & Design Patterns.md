@@ -24,6 +24,27 @@ These patterns separate the user interface from the business logic, following th
 - **Microservices**: the application is split into small, independent services, each owning its data and deployed separately, often in [containers](../Infrastructure/Containerization/Container%20Engines.md). They can scale independently, but add the complexity of a [distributed system](../Infrastructure/Distributed%20Systems/Consistency%20%26%20Availability.md).
 - **Event-driven**: components communicate by producing and consuming events, usually through a [message broker](../Infrastructure/Distributed%20Systems/Message%20Brokers.md), which decouples producers from consumers.
 
+## Design Patterns
+
+### Gang of Four Patterns
+
+Popularized by the book "_Design Patterns: Elements of Reusable Object-Oriented Software_" (1994) by the _Gang of Four_ (Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides), design patterns are divided into three types:
+
+- **Creational Patterns**: deal with object creation. They hide the creation logic, so the code is decoupled from the concrete classes it instantiates. Examples: Factory Method, Abstract Factory, Builder, Prototype and Singleton.
+- **Structural Patterns**: define how classes and objects are composed into larger structures. Examples: Adapter, Facade, Decorator and Proxy.
+- **Behavioral Patterns**: define how objects communicate and share responsibilities. Examples: Command, Iterator, Observer and Strategy.
+
+| Pattern        | Type        | Problem it solves                                                                         |
+| -------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| Singleton      | Creational  | Ensures a class has only one instance, such as a shared configuration or connection pool. |
+| Factory Method | Creational  | Creates objects without exposing which concrete class is instantiated.                    |
+| Builder        | Creational  | Builds complex objects step by step, avoiding constructors with many parameters.          |
+| Adapter        | Structural  | Lets classes with incompatible interfaces work together.                                  |
+| Decorator      | Structural  | Adds behavior to an object dynamically, without changing its class.                       |
+| Facade         | Structural  | Provides a simple interface to a complex subsystem.                                       |
+| Observer       | Behavioral  | Notifies multiple objects automatically when the state of another object changes.         |
+| Strategy       | Behavioral  | Makes a family of algorithms interchangeable at runtime.                                  |
+
 ### Dependency Injection
 
 Dependency Injection (DI) is a technique where an object receives the objects it depends on from the outside, instead of creating them itself. It's the most common way to apply the [Dependency Inversion](./Design%20Principles.md#1-solid) principle, and frameworks such as Spring are built around it.
@@ -45,22 +66,3 @@ class OrderService {
 	}
 }
 ```
-
-## Design Patterns
-
-Popularized by the book "_Design Patterns: Elements of Reusable Object-Oriented Software_" (1994) by the _Gang of Four_ (Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides), design patterns are divided into three types:
-
-- **Creational Patterns**: deal with object creation. They hide the creation logic, so the code is decoupled from the concrete classes it instantiates. Examples: Factory Method, Abstract Factory, Builder, Prototype and Singleton.
-- **Structural Patterns**: define how classes and objects are composed into larger structures. Examples: Adapter, Facade, Decorator and Proxy.
-- **Behavioral Patterns**: define how objects communicate and share responsibilities. Examples: Command, Iterator, Observer and Strategy.
-
-| Pattern        | Type        | Problem it solves                                                                         |
-| -------------- | ----------- | ----------------------------------------------------------------------------------------- |
-| Singleton      | Creational  | Ensures a class has only one instance, such as a shared configuration or connection pool. |
-| Factory Method | Creational  | Creates objects without exposing which concrete class is instantiated.                    |
-| Builder        | Creational  | Builds complex objects step by step, avoiding constructors with many parameters.          |
-| Adapter        | Structural  | Lets classes with incompatible interfaces work together.                                  |
-| Decorator      | Structural  | Adds behavior to an object dynamically, without changing its class.                       |
-| Facade         | Structural  | Provides a simple interface to a complex subsystem.                                       |
-| Observer       | Behavioral  | Notifies multiple objects automatically when the state of another object changes.         |
-| Strategy       | Behavioral  | Makes a family of algorithms interchangeable at runtime.                                  |

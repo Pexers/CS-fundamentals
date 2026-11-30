@@ -9,15 +9,6 @@ A message broker is middleware that lets applications communicate asynchronously
 - **Point-to-point**: the model used by message queues. Each message is delivered to only one consumer, even when several consumers read from the same queue (_competing consumers_), which spreads the work between them. Use it when each message must be handled by a single worker, such as processing payments or orders.
 - **Publish/subscribe** (pub/sub): producers publish messages to a _topic_, and every consumer subscribed to that topic receives a copy. This one-to-many model suits events that many parties care about. For example, an airline publishing flight delays can notify ground crews, baggage handlers, cabin crews and airport displays at once.
 
-## Tools
-
-- **Apache Kafka**: a distributed event streaming platform built around a partitioned, replicated, append-only log. Producers append messages to topics, and consumers **pull** them at their own pace, tracking their position (_offset_) in the log. Messages are kept for a configured retention period, even after being read, so they can be replayed. Consumers in the same _consumer group_ split a topic's partitions between them (point-to-point), while different groups each get every message (pub/sub). Designed for very high throughput. Brokers manage cluster metadata with their own Raft-based protocol (_KRaft_), which replaced ZooKeeper (see [Consensus](./Consistency%20%26%20Availability.md#consensus)).
-- **RabbitMQ**: a traditional message broker that implements the AMQP protocol. Producers send messages to _exchanges_, which route them to queues based on routing rules, giving fine-grained control over where messages go. It's a _smart broker_: it tracks the delivery and acknowledgment of each message and deletes it once consumed. It **pushes** messages to consumers. Depending on the queue type and partition-handling settings, it can favor consistency (CP) or availability (AP) from [CAP](./Consistency%20%26%20Availability.md#cap-theorem).
-- **Amazon SQS**: a fully managed point-to-point queue, where consumers poll for messages. Often combined with Amazon SNS for pub/sub.
-- **Google Cloud Pub/Sub**: a fully managed pub/sub service that supports both push and pull delivery.
-- **IBM MQ**: an enterprise message broker that supports both models.
-- **Red Hat AMQ**: Red Hat's enterprise messaging suite, based on Apache ActiveMQ Artemis.
-
 ## Delivery Guarantees
 
 - **At-most-once**: the broker never redelivers a message, e.g. when the consumer acknowledges it before processing it. Messages can be lost, but never duplicated. Fits data where losing some messages is acceptable, such as frequent sensor readings.
@@ -41,3 +32,12 @@ Backpressure is the set of mechanisms that slow down producers, or protect consu
 - **Producer flow control**: the broker slows down or blocks producers, e.g. RabbitMQ blocks publishers when its memory or disk runs low.
 - **Queue limits**: cap the queue length or retention period, and drop or dead-letter the oldest messages.
 - **Scaling consumers**: add consumers when the backlog grows, e.g. with KEDA on Kubernetes (see [Kubernetes autoscaling](../Containerization/Container%20Orchestration.md#kubernetes-autoscaling)).
+
+## Tools
+
+- **Apache Kafka**: a distributed event streaming platform built around a partitioned, replicated, append-only log. Producers append messages to topics, and consumers **pull** them at their own pace, tracking their position (_offset_) in the log. Messages are kept for a configured retention period, even after being read, so they can be replayed. Consumers in the same _consumer group_ split a topic's partitions between them (point-to-point), while different groups each get every message (pub/sub). Designed for very high throughput. Brokers manage cluster metadata with their own Raft-based protocol (_KRaft_), which replaced ZooKeeper (see [Consensus](./Consistency%20%26%20Availability.md#consensus)).
+- **RabbitMQ**: a traditional message broker that implements the AMQP protocol. Producers send messages to _exchanges_, which route them to queues based on routing rules, giving fine-grained control over where messages go. It's a _smart broker_: it tracks the delivery and acknowledgment of each message and deletes it once consumed. It **pushes** messages to consumers. Depending on the queue type and partition-handling settings, it can favor consistency (CP) or availability (AP) from [CAP](./Consistency%20%26%20Availability.md#cap-theorem).
+- **Amazon SQS**: a fully managed point-to-point queue, where consumers poll for messages. Often combined with Amazon SNS for pub/sub.
+- **Google Cloud Pub/Sub**: a fully managed pub/sub service that supports both push and pull delivery.
+- **IBM MQ**: an enterprise message broker that supports both models.
+- **Red Hat AMQ**: Red Hat's enterprise messaging suite, based on Apache ActiveMQ Artemis.

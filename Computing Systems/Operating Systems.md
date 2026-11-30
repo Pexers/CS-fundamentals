@@ -38,6 +38,76 @@ Linux is open-source, so there are many Linux distributions ("distros"), each ta
 - Fedora: Ships the latest open-source technologies. Upstream of Red Hat Enterprise Linux (RHEL).
 - CentOS: Was a free, RHEL-compatible distro. CentOS Linux reached end of life and was replaced by CentOS Stream, which sits upstream of RHEL. Rocky Linux and AlmaLinux are the main free RHEL-compatible alternatives.
 
+### Shell
+
+#### Bash Vs Shell
+
+The first line of a script (the _shebang_) chooses the shell that runs it:
+- `#!/bin/sh` uses the system's POSIX shell (e.g., `dash` on Debian/Ubuntu).
+- `#!/bin/bash` uses Bash (Bourne Again SHell), a superset of `sh` with extra features.
+
+Which one to use?
+- Prefer `sh` for portability. It's standardized by POSIX, simpler, and available on every Unix-like system, even those without Bash (e.g., Alpine).
+- Prefer `bash` when its features make the script simpler and safer, such as arrays, `[[ ]]` tests and `local` variables.
+
+Follow the [Google Shell Style Guide](https://google.github.io/styleguide/shellguide.html), which recommends Bash for executable scripts.
+
+#### `$PATH` environment variable
+
+The `$PATH` environment variable holds a colon-separated list of directories where the shell looks for executables when you enter a command. The shell searches them from left to right.
+
+```sh
+# Add a directory to $PATH. WARNING: only valid in the current shell session
+$ export PATH="$HOME/bin:$PATH"
+
+# To make it permanent, add the export line to one of these files
+$ vim ~/.profile         # User-specific, works for most shells
+$ vim ~/.bashrc          # For bash users
+$ vim ~/.zshrc           # For zsh users (macOS default)
+$ sudo vim /etc/environment   # System-wide (Ubuntu). Takes 'PATH="..."' without 'export'
+$ sudo vim /etc/paths.d/my_custom_path  # macOS, safest for system-wide changes. Takes one directory per line
+$ sudo vim /etc/paths         # macOS, but may be overwritten by system updates
+
+# Show executable path of a command
+$ which COMMAND
+```
+
+#### Exit status
+
+- `0`: success.
+- `1`: catchall for general errors.
+- `2`: misuse of shell built-ins (according to Bash documentation).
+- `126`: permission problem or command is not an executable.
+- `127`: command not found, possibly a problem with `$PATH` or a typo.
+- `128+N`: terminated by signal _N_, e.g., `130` for Control-C (SIGINT) and `137` for `kill -9` (SIGKILL).
+- `255`: exit status out of range. Exit codes wrap modulo 256, so `exit -1` returns `255` and `exit 256` returns `0`.
+
+#### Output redirection
+
+`>` overwrites the file and `>>` appends to it. Redirected output isn't shown in the terminal, while `tee` writes it to the file and also shows it. `&>` and `|&` are Bash features, not POSIX.
+
+```sh
+# Redirect standard output (stdout) to a file
+$ COMMAND > output.txt   # Overwrite
+$ COMMAND >> output.txt  # Append
+
+# Redirect standard error (stderr) to a file
+$ COMMAND 2> output.txt   # Overwrite
+$ COMMAND 2>> output.txt  # Append
+
+# Redirect both stdout and stderr to a file
+$ COMMAND &> output.txt   # Overwrite
+$ COMMAND &>> output.txt  # Append
+
+# Copy stdout to a file, while still showing it in the terminal
+$ COMMAND | tee output.txt           # Overwrite
+$ COMMAND | tee --append output.txt  # Append
+
+# Copy both stdout and stderr to a file, while still showing them in the terminal
+$ COMMAND |& tee output.txt           # Overwrite
+$ COMMAND |& tee --append output.txt  # Append
+```
+
 ### Linux CLI cheatsheet
 
 #### _Directory Operations_
@@ -148,7 +218,10 @@ $ sudo usermod -a -G sudo USERNAME  # Append [-a] the user to the 'sudo' group [
 $ sudo visudo -f /etc/sudoers.d/FILE  # E.g., add '%sudo ALL=(ALL) NOPASSWD:ALL' to stop asking the sudo group for a password (not recommended)
 ```
 
-#### APT Package manager
+> [!TIP]
+> For file encryption with GPG, see [Cryptography](../Security/Cryptography.md#gpg-cli-cheatsheet).
+
+### APT Package manager
 
 APT (Advanced Package Tool) is the package manager of Debian-based distros, such as Ubuntu. Other distros use alternatives such as DNF (Fedora/RHEL, successor of YUM) and Pacman (Arch Linux).
 ```sh
@@ -187,7 +260,7 @@ $ apt list --upgradeable  # List upgradeable packages
     Unattended-Upgrade::Automatic-Reboot-Time "00:00";
     ```
 
-#### OpenSSH
+### OpenSSH
 
 - Key pairs are stored in the `~/.ssh` directory.
 - To log in with a key, the remote host must list your public key in its `~/.ssh/authorized_keys` file.
@@ -218,7 +291,7 @@ $ apt install openssh-server  # Listens for incoming connection requests (usuall
 $ apt install openssh-client  # Establishes secure and authenticated SSH connections to SSH servers
 ```
 
-##### _Port forwarding_
+#### _Port forwarding_
 
 There are three types of port forwarding with SSH:
 - **Local port forwarding**: connections from the SSH client are forwarded via the SSH server to a destination server. This is the most common type. For example, it lets you reach a site that your company firewall blocks.
@@ -231,29 +304,9 @@ $ ssh -R REMOTE_PORT:DESTINATION_HOST:DESTINATION_PORT USERNAME@SSH_SERVER  # Re
 $ ssh -D LOCAL_PORT USERNAME@SSH_SERVER  # Dynamic port forwarding (SOCKS proxy)
 ```
 
-#### `$PATH` environment variable
+### systemd
 
-The `$PATH` environment variable holds a colon-separated list of directories where the shell looks for executables when you enter a command. The shell searches them from left to right.
-
-```sh
-# Add a directory to $PATH. WARNING: only valid in the current shell session
-$ export PATH="$HOME/bin:$PATH"
-
-# To make it permanent, add the export line to one of these files
-$ vim ~/.profile         # User-specific, works for most shells
-$ vim ~/.bashrc          # For bash users
-$ vim ~/.zshrc           # For zsh users (macOS default)
-$ sudo vim /etc/environment   # System-wide (Ubuntu). Takes 'PATH="..."' without 'export'
-$ sudo vim /etc/paths.d/my_custom_path  # macOS, safest for system-wide changes. Takes one directory per line
-$ sudo vim /etc/paths         # macOS, but may be overwritten by system updates
-
-# Show executable path of a command
-$ which COMMAND
-```
-
-#### systemd
-
-##### _Manage services_
+#### _Manage services_
 
 ```sh
 # Manage services using systemctl
@@ -275,7 +328,7 @@ $ systemctl daemon-reload  # Reload unit files after changing them
 $ hostnamectl set-hostname NAME
 ```
 
-##### _System information_
+#### _System information_
 
 ```sh
 $ systemctl list-dependencies  # Show a unit's dependencies
@@ -287,14 +340,14 @@ $ grep CRON /var/log/syslog
 $ journalctl -u cron  # On systems without /var/log/syslog
 ```
 
-##### _System management_
+#### _System management_
 
 ```sh
 $ systemctl reboot  # Reboot the system
 $ systemctl poweroff  # Power off the system
 ```
 
-##### _Logging_
+#### _Logging_
 
 ```sh
 $ journalctl  # Show all collected log messages
@@ -306,55 +359,4 @@ $ journalctl --list-boots  # See system boots
 $ logrotate -dv /etc/logrotate.conf # Dry-run logrotate in verbose
 $ logrotate -fv /etc/logrotate.conf # Force logrotate in verbose
 $ cat /var/lib/logrotate/status # See last log rotations
-```
-
-> [!TIP]
-> For file encryption with GPG, see [Cryptography](../Security/Cryptography.md#gpg-cli-cheatsheet).
-
-#### Bash Vs Shell
-
-The first line of a script (the _shebang_) chooses the shell that runs it:
-- `#!/bin/sh` uses the system's POSIX shell (e.g., `dash` on Debian/Ubuntu).
-- `#!/bin/bash` uses Bash (Bourne Again SHell), a superset of `sh` with extra features.
-
-Which one to use?
-- Prefer `sh` for portability. It's standardized by POSIX, simpler, and available on every Unix-like system, even those without Bash (e.g., Alpine).
-- Prefer `bash` when its features make the script simpler and safer, such as arrays, `[[ ]]` tests and `local` variables.
-
-Follow the [Google Shell Style Guide](https://google.github.io/styleguide/shellguide.html), which recommends Bash for executable scripts.
-
-#### Exit status
-
-- `0`: success.
-- `1`: catchall for general errors.
-- `2`: misuse of shell built-ins (according to Bash documentation).
-- `126`: permission problem or command is not an executable.
-- `127`: command not found, possibly a problem with `$PATH` or a typo.
-- `128+N`: terminated by signal _N_, e.g., `130` for Control-C (SIGINT) and `137` for `kill -9` (SIGKILL).
-- `255`: exit status out of range. Exit codes wrap modulo 256, so `exit -1` returns `255` and `exit 256` returns `0`.
-
-#### Output redirection
-
-`>` overwrites the file and `>>` appends to it. Redirected output isn't shown in the terminal, while `tee` writes it to the file and also shows it. `&>` and `|&` are Bash features, not POSIX.
-
-```sh
-# Redirect standard output (stdout) to a file
-$ COMMAND > output.txt   # Overwrite
-$ COMMAND >> output.txt  # Append
-
-# Redirect standard error (stderr) to a file
-$ COMMAND 2> output.txt   # Overwrite
-$ COMMAND 2>> output.txt  # Append
-
-# Redirect both stdout and stderr to a file
-$ COMMAND &> output.txt   # Overwrite
-$ COMMAND &>> output.txt  # Append
-
-# Copy stdout to a file, while still showing it in the terminal
-$ COMMAND | tee output.txt           # Overwrite
-$ COMMAND | tee --append output.txt  # Append
-
-# Copy both stdout and stderr to a file, while still showing them in the terminal
-$ COMMAND |& tee output.txt           # Overwrite
-$ COMMAND |& tee --append output.txt  # Append
 ```

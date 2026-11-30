@@ -15,45 +15,6 @@ The Git workflow is divided into three areas:
 - **Staging Area or Index**: where changes from the working area are prepared for the next commit. It tells Git which changes go into the next commit (a commit is a snapshot of the project at a point in time).
 - **Git Repository**: the `.git` directory, where Git stores all commits, branches and history. Committing moves the staged changes into the repository.
 
-## Commit message convention
-
-Following the [Conventional Commits Specification](https://www.conventionalcommits.org/), the commit message should be structured as follows:
-```sh
-———————————————————————————————————————
-<type>[optional scope]: <description>
-<BLANK_LINE>
-[optional body]
-<BLANK_LINE>
-[optional footer(s)]
-———————————————————————————————————————
-```
-
-Find an example below:
-```sh
-———————————————————————————————————————
-feat(auth): add JWT token expiration handling
-
-Ensure that tokens expire after 1 hour and implement auto-refresh.
-
-Fixes #123
-Signed-off-by: Random Guy <random@example.com>
-———————————————————————————————————————
-```
-
-A `!` after the type or scope (e.g., `feat(api)!:`), or a `BREAKING CHANGE:` footer, marks a breaking change.
-
-Types (based on the Angular convention):
-- `feat`: A new feature
-- `fix`: A bug fix/hotfix
-- `build`: Changes that affect the build system or external dependencies (e.g., upgrading dependencies, modifying build scripts)
-- `chore`: Maintenance tasks that don't change source or test files (e.g., updating `.gitignore`, bumping versions)
-- `ci`: Changes to CI/CD configuration files or scripts (e.g., GitHub Actions, Jenkins, Travis, CircleCI)
-- `docs`: Documentation updates (e.g., README, comments, inline documentation)
-- `style`: Code style changes (e.g., formatting, missing semicolons, white-space fixes) that do not affect functionality
-- `refactor`: Code refactoring without changing functionality (e.g., improving code structure, renaming variables)
-- `perf`: Performance improvements (e.g., optimizing loops, reducing memory usage)
-- `test`: Adding or modifying tests (e.g., unit tests, integration tests)
-
 ### Daily Git Workflow
 
 1. Before starting a new feature, pull the latest changes from the main branch using `git pull`.
@@ -248,3 +209,43 @@ $ git push --force
 # Create an empty commit (e.g., to trigger a CI pipeline)
 $ git commit --allow-empty -m "Empty commit"
 ```
+
+## Commit message convention
+
+Following the [Conventional Commits Specification](https://www.conventionalcommits.org/), the commit message should be structured as follows:
+```sh
+———————————————————————————————————————
+<type>[optional scope]: <description>
+<BLANK_LINE>
+[optional body]
+<BLANK_LINE>
+[optional footer(s)]
+———————————————————————————————————————
+```
+
+Find an example below:
+```sh
+———————————————————————————————————————
+feat(auth): add JWT token expiration handling
+
+Ensure that tokens expire after 1 hour and implement auto-refresh.
+
+Fixes #123
+Signed-off-by: Random Guy <random@example.com>
+———————————————————————————————————————
+```
+
+A `!` after the type or scope (e.g., `feat(api)!:`), or a `BREAKING CHANGE:` footer, marks a breaking change.
+
+Types (based on the Angular convention):
+- `feat`: A new feature
+- `fix`: A bug fix/hotfix
+- `build`: Changes that affect the build system or external dependencies (e.g., upgrading dependencies, modifying build scripts)
+- `chore`: Maintenance tasks that don't change source or test files (e.g., updating `.gitignore`, bumping versions)
+- `ci`: Changes to CI/CD configuration files or scripts (e.g., GitHub Actions, Jenkins, Travis, CircleCI)
+- `docs`: Documentation updates (e.g., README, comments, inline documentation)
+- `style`: Code style changes (e.g., formatting, missing semicolons, white-space fixes) that do not affect functionality
+- `refactor`: Code refactoring without changing functionality (e.g., improving code structure, renaming variables)
+- `perf`: Performance improvements (e.g., optimizing loops, reducing memory usage)
+- `test`: Adding or modifying tests (e.g., unit tests, integration tests)
+
