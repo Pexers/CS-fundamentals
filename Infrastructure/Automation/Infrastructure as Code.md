@@ -50,9 +50,9 @@ A common workflow is to provision servers with Terraform and then configure them
 
 ## GitOps
 
-GitOps uses a Git repository as the single source of truth for the desired state of the infrastructure and applications. Changes are made through pull requests, and rolling back means reverting a commit.
+GitOps uses a Git repository as the single source of truth for the desired state of the infrastructure and applications (common agents for [Kubernetes](../Containerization/Container%20Orchestration.md) include Argo CD and Flux). Changes are made through pull requests, and rolling back means reverting a commit.
 
-Instead of a pipeline pushing changes to the environment, an agent running inside it pulls the definitions from Git and continuously reconciles the real state with them, which also reverts drift (see [Push Vs Pull](./Configuration%20Management.md#push-vs-pull)). Argo CD and Flux are the most common GitOps agents for [Kubernetes](../Containerization/Container%20Orchestration.md).
+Instead of a pipeline pushing changes to the environment, an agent running inside it pulls the definitions from Git and continuously reconciles the real state with them, which also reverts drift (see [Push Vs Pull](./Configuration%20Management.md#push-vs-pull)).
 
 ## Tools
 

@@ -31,7 +31,7 @@ Backpressure is the set of mechanisms that slow down producers, or protect consu
 - **Prefetch limits**: cap how many unacknowledged messages a consumer holds at once (e.g., the prefetch count in RabbitMQ).
 - **Producer flow control**: the broker slows down or blocks producers, e.g. RabbitMQ blocks publishers when its memory or disk runs low.
 - **Queue limits**: cap the queue length or retention period, and drop or dead-letter the oldest messages.
-- **Scaling consumers**: add consumers when the backlog grows, e.g. with KEDA on Kubernetes (see [Kubernetes autoscaling](../Containerization/Container%20Orchestration.md#kubernetes-autoscaling)).
+- **Scaling consumers**: add consumers when the backlog grows, e.g. with KEDA on Kubernetes (see [Autoscaling](../Containerization/Container%20Orchestration.md#autoscaling)).
 
 ## Tools
 

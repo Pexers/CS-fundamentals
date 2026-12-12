@@ -81,10 +81,18 @@ Instrumentation is the code that makes an application emit telemetry. It can be 
 
 ### LGTM stack
 
-- **Loki**: aggregates logs. It only indexes labels, not the full log content, which keeps it cheap to run. Applications usually push their logs through an agent such as Grafana Alloy, which replaced the retired Promtail.
-- **Grafana**: visualizes data from all the other backends in dashboards, in a single place.
-- **Tempo**: stores traces, the same way Loki does for logs. Applications push traces to it, for example through OpenTelemetry.
-- **Mimir**: long-term, horizontally scalable storage for [Prometheus](./Monitoring.md#prometheus) metrics, which Prometheus alone can't provide since it mostly scales vertically. Mimir doesn't replace Prometheus: Prometheus (or Alloy) still scrapes the metrics from the targets and sends them to Mimir.
+The **LGTM** stack splits observability into three roles: **collectors** (such as the OpenTelemetry Collector, Grafana Alloy or Prometheus) gather telemetry from applications, three storage backends persist it, and **Grafana** queries it:
+
+```text
+Applications ──► Collector (OTel / Alloy / Prometheus) ──┬── logs    ──► Loki   ──┐
+                                                         ├── metrics ──► Mimir  ──┼──► Grafana
+                                                         └── traces  ──► Tempo  ──┘
+```
+
+- **Loki** (_logs_): indexes only labels, not the full log content, which keeps storage cheap. Grafana Alloy replaced the retired Promtail as Grafana's log collector.
+- **Grafana** (_visualization_): single UI for dashboards, cross-signal exploration and alerting across all three backends.
+- **Tempo** (_traces_): high-scale trace backend that accepts formats such as OTLP, either via a collector or directly from applications.
+- **Mimir** (_metrics_): adds long-term, horizontally scalable storage for [Prometheus](./Monitoring.md#prometheus) metrics, which Prometheus alone can't provide since it mostly scales vertically. It doesn't scrape targets itself—a collector scrapes and pushes metrics to it.
 
 ### Other stacks
 

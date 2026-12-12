@@ -6,7 +6,7 @@ A database model defines how data is structured, stored and queried. Choosing th
 
 ## Relational Databases
 
-Relational databases organize data into **tables** (relations) made of rows and columns, with a predefined **schema**. They are queried using **SQL** (Structured Query Language) and guarantee [ACID transactions](./Transactions.md#acid-properties).
+Relational databases organize data into **tables** (relations) made of rows and columns, with a predefined **schema**. They are queried using **SQL** (Structured Query Language) and guarantee [ACID transactions](./Transactions.md#acid-properties). Common examples include PostgreSQL, MySQL, MariaDB, Oracle Database, Microsoft SQL Server and SQLite.
 
 - **Primary key**: uniquely identifies each row of a table.
 - **Foreign key**: references the primary key of another table, creating a relationship between them.
@@ -22,8 +22,6 @@ WHERE orders.created_at >= '2026-01-01'
 GROUP BY customers.id, customers.name
 ORDER BY total_orders DESC;
 ```
-
-Examples: PostgreSQL, MySQL, MariaDB, Oracle Database, Microsoft SQL Server, SQLite.
 
 ## Non-Relational (NoSQL) Databases
 

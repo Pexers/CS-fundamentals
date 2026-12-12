@@ -34,7 +34,7 @@ Kubernetes, also known as _K8s_ or _kube_, was originally developed at Google an
 
 ## Kubernetes objects
 
-Persistent entities that Kubernetes uses to represent the state of the Cluster. They are usually written in **YAML**.
+Persistent entities stored in the Cluster (`etcd`) and managed through the Kubernetes API, usually written in **YAML**. Every object has `apiVersion`, `kind`, and `metadata` (such as `name` and `labels`), and usually a `spec` (desired state) and `status` (observed state). A **resource** is the type or API endpoint (e.g., `deployments`), while an **object** is a specific instance of it (e.g., `calculator-deployment`). Cluster components (such as `kubelet` or `etcd`) and individual containers inside a Pod are not standalone objects; [Custom Resources](#custom-resources-and-crds) are.
   - **Deployment**: despite the name, it doesn't refer to deploying an application in general. A Deployment declares the desired state of a set of Pods, and its controller changes the current state to match it. It manages ReplicaSets and provides declarative updates to Pods, such as rolling updates. Use Deployments instead of ReplicaSets directly, unless you need a custom update orchestration.
     ```yaml
     apiVersion: apps/v1
@@ -124,7 +124,7 @@ Persistent entities that Kubernetes uses to represent the state of the Cluster. 
                 port:
                   number: 80    # The exposed port within the Cluster
     ```
-  - **StatefulSet**: runs stateful applications, such as databases, and gives each Pod a stable identity, network name and its own persistent storage. Many teams still run databases outside the Cluster, as managed cloud services, because stateful workloads need extra operational work such as backups, upgrades and failover. [Operators](#kubernetes-patterns) can automate that work inside the Cluster.
+  - **StatefulSet**: runs stateful applications, such as databases, and gives each Pod a stable identity, network name and its own persistent storage. Many teams still run databases outside the Cluster, as managed cloud services, because stateful workloads need extra operational work such as backups, upgrades and failover. [Operators](#operators) can automate that work inside the Cluster.
   - **DaemonSet**: runs a copy of a Pod on all (or some) Nodes. When Nodes join the Cluster, Pods are added to them. When Nodes leave, their Pods are garbage collected. Deleting a DaemonSet deletes the Pods it created.
   - **Job**: creates one or more Pods and retries them until a given number of them finish successfully. Then the Job is complete. A Job can run Pods in parallel, and deleting it deletes the Pods it created. A **CronJob** creates Jobs on a repeating schedule, written in cron format.
   - **PersistentVolume (PV)** and **PersistentVolumeClaim (PVC)**: a PV is a piece of storage in the Cluster, such as a cloud disk, whose lifecycle is independent of any Pod. A Pod requests storage through a PVC, which states the size and access mode it needs, and Kubernetes binds the PVC to a matching PV. A _StorageClass_ lets Kubernetes create PVs on demand (_dynamic provisioning_).
@@ -219,40 +219,70 @@ containers:
       memory: 256Mi
 ```
 
-## Kubernetes patterns
+## Networking
 
-Reusable solutions for designing cloud-native applications on Kubernetes. This list follows the book _Kubernetes Patterns_ (O'Reilly), which describes each pattern in detail.
-- **Foundational patterns**: the core principles for building container-based cloud-native applications.
-  - _Predictable Demands_: every container declares its runtime dependencies and resource requirements (CPU and memory requests and limits), and stays within them (see [Resource requests and limits](#resource-requests-and-limits)).
-  - _Declarative Deployment_: describe the desired version in a Deployment and let Kubernetes roll it out. Deployments support the _RollingUpdate_ (default) and _Recreate_ strategies. Blue-green and canary releases need extra tooling, such as a second Deployment or a progressive delivery tool like Argo Rollouts (see [Deployment Strategies](../Automation/Continuous%20Integration%20%26%20Deployment.md#deployment-strategies)).
-  - _Health Probe_: every container exposes health checks (liveness, readiness and startup probes), so Kubernetes can tell whether it's up and ready to serve requests (see [Health probes](#health-probes)).
-  - _Managed Lifecycle_: containers react to lifecycle events from the platform, such as the `SIGTERM` signal before shutdown, or `postStart` and `preStop` hooks.
-  - _Automated Placement_: influence how the scheduler assigns Pods to Nodes, using resource requests, node selectors, affinity rules, taints and tolerations.
-- **Behavioral patterns**: build on the foundational patterns to manage how Pods interact with the platform.
-  - _Batch Job_: run an isolated, atomic unit of work until it completes, using a Job.
-  - _Periodic Job_: run a Job on a schedule, using a CronJob.
-  - _Daemon Service_: run infrastructure Pods, such as log collectors, on every Node, using a DaemonSet.
-  - _Stateful Service_: run distributed stateful applications that need a stable identity, network name, storage and ordering, using a StatefulSet.
-  - _Service Discovery_: give clients a stable way to find the instances of a service, inside or outside the Cluster, using Services and Ingress.
-- **Structural patterns**: organize containers within a Pod.
-  - _Init Container_: run initialization tasks in containers that finish before the application starts (see [Init containers](#init-containers)).
-  - _Sidecar_: extend an existing container without changing it, by running a helper container next to it in the same Pod (e.g. a log shipper). Kubernetes supports native sidecars: init containers with `restartPolicy: Always`, which start before the application and keep running alongside it.
-  - _Adapter_: a sidecar that converts the output of the main container to a standard format, e.g. exposing metrics in the format a monitoring system expects.
-  - _Ambassador_: a sidecar that proxies the main container's access to external services, hiding details such as service location or retries.
-- **Configuration patterns**: keep configuration out of the image, e.g. in environment variables or in [ConfigMaps and Secrets](#configmaps-and-secrets).
-- **Advanced patterns**:
-  - _Controller_: a process that watches resources and moves the current state of the Cluster toward the desired state.
-  - _Operator_: a controller with Custom Resource Definitions (CRDs) that automates the operation of a specific application, such as a database.
-  - _Elastic Scale_: scale applications horizontally, vertically or by adding Nodes (see [Kubernetes autoscaling](#kubernetes-autoscaling)).
+### CNI and Network Policies
 
-## Kubernetes autoscaling
+Every Pod in a Cluster gets its own IP address and can reach any other Pod directly without NAT. **Container Network Interface (CNI)** plugins implement this Pod network (e.g., Cilium, Calico, Flannel).
+
+By default, all Pods can talk to each other. A **NetworkPolicy** restricts incoming (ingress) and outgoing (egress) traffic at Layer 3 and Layer 4 using Pod labels, namespaces and IP blocks, like firewall rules enforced by the CNI plugin. Services handle internal discovery and load balancing, while Ingress and the Gateway API handle external HTTP and TCP traffic (see [Kubernetes objects](#kubernetes-objects)).
+
+### Service Mesh
+
+A **service mesh** is a dedicated infrastructure layer that manages service-to-service (_east-west_) communication inside a Cluster, or across multiple Clusters. It moves cross-cutting networking concerns out of application code, so teams don't have to reimplement them in every language and service. Common implementations include **Istio** (Envoy-based, supports sidecar and ambient modes), **Linkerd** (lightweight Rust proxy) and **Cilium** (eBPF-based CNI with built-in sidecarless mesh features).
+
+Core capabilities:
+- **Traffic management**: weighted traffic splitting (e.g., for canary releases), retries, timeouts, circuit breaking and fault injection.
+- **Security**: automatic **mutual TLS (mTLS)** between workloads (both sides authenticate each other using short-lived certificates) and Layer 7 authorization policies (e.g., allowing service A to call only `GET /orders` on service B).
+- **Observability**: automatic metrics (latency, traffic, errors), access logs and distributed trace propagation without changing application code (see [Telemetry](../Observability/Telemetry.md)).
+
+A service mesh splits into two layers:
+- **Data plane**: lightweight network proxies (such as Envoy) that intercept traffic between Pods and enforce routing and security policies.
+- **Control plane**: distributes configuration to the data plane, issues and rotates mTLS certificates, and collects telemetry.
+
+There are two main data plane models:
+- **Sidecar mode**: injects a proxy container into every Pod alongside the application container. It gives strong per-Pod isolation, but adds CPU and memory overhead to every Pod and requires restarting Pods when upgrading proxies.
+- **Sidecarless (ambient) mode**: runs proxies at the Node level (often using eBPF in the Linux kernel for Layer 4 mTLS) with optional shared Layer 7 proxies per namespace or workload. It lowers resource overhead and decouples proxy upgrades from application Pods.
+
+A service mesh adds operational complexity and latency overhead, so small clusters with a few services rarely need one.
+
+### Request Flow
+
+Example of an HTTPS request (`https://api.example.com/orders`) traveling from a client on the internet to an application container inside a Pod:
+
+```text
+Internet Client
+  │  (DNS -> Load Balancer IP)
+  ▼
+Cloud Load Balancer
+  ▼
+Ingress Controller / Gateway
+  ▼
+Service (kube-proxy / CNI)
+  ▼
+NetworkPolicy (CNI)
+  ▼
+Service Mesh Proxy (optional)
+  ▼
+Application Container (Pod)
+```
+
+1. **DNS**: resolves `api.example.com` to the public IP of the external load balancer (see [Domain Name System](../../Networking/Domain%20Name%20System.md)).
+2. **Cloud Load Balancer**: provisioned by a `LoadBalancer` Service; distributes traffic to a worker Node (via a NodePort, or directly to Pod IPs in VPC-native clusters).
+3. **Ingress Controller / Gateway** (e.g., NGINX, Envoy Gateway): terminates TLS and routes the request by host and path (`/orders`) to the target internal Service (`orders-svc`).
+4. **Service & kube-proxy / CNI**: translates the Service's virtual IP (`ClusterIP`) to a healthy backend Pod IP from its _EndpointSlice_, and the CNI routes the packet to the Node running that Pod.
+5. **NetworkPolicy**: enforced by the CNI plugin on the destination Node to allow or drop the traffic at Layer 3/Layer 4.
+6. **Service Mesh Proxy** _(optional)_: verifies mTLS, applies Layer 7 policies (such as authorization) and records telemetry before forwarding the request over localhost.
+7. **Application Container**: receives the request on its listening port inside the Pod and sends the response back along the same path.
+
+## Cluster Operations
+
+### Autoscaling
 
 Kubernetes can scale resources automatically instead of manually. It adds resources to handle peaks in demand, and removes them when they're not needed to save costs.
 - **Horizontal Pod Autoscaling (HPA)**: changes the number of Pod replicas of a workload (such as a Deployment or StatefulSet) to match demand, based on metrics such as CPU usage. It isn't enabled by default: you create a HorizontalPodAutoscaler object for each workload, and the Cluster needs a metrics source, such as metrics-server, for CPU and memory metrics. Each Pod runs a single instance of the application, so scaling horizontally means running more Pods.
 - **Vertical Pod Autoscaling (VPA)**: changes the CPU and memory requests and limits of Pods to match their actual usage. It's useful for workloads that can't scale horizontally. VPA is an add-on, not part of core Kubernetes. It applies new values by recreating Pods, or by resizing them in place where supported. Don't use it with HPA on the same CPU or memory metrics.
-- **Cluster Autoscaling**: changes the number of Nodes. It adds Nodes when Pods can't be scheduled due to lack of resources, and removes underused Nodes when their Pods can run elsewhere. Tools include Cluster Autoscaler and Karpenter, and managed services such as GKE have it built in.
-
-## Security and Multi-tenancy
+- **Cluster Autoscaling**: changes the number of Nodes using tools such as Cluster Autoscaler, Karpenter, or built-in autoscaling in managed services like GKE. It adds Nodes when Pods can't be scheduled due to lack of resources, and removes underused Nodes when their Pods can run elsewhere.
 
 ### Pod Security Admission
 
@@ -294,15 +324,91 @@ containers:
       type: RuntimeDefault
 ```
 
-PSA only checks Pod settings. For more specific rules, such as allowing images only from trusted registries, use a policy engine like Kyverno or OPA Gatekeeper, or the built-in _ValidatingAdmissionPolicy_.
+PSA only checks Pod settings. For more specific rules, such as allowing images only from trusted registries, use a policy engine like Kyverno or OPA Gatekeeper, or the built-in _ValidatingAdmissionPolicy_ (see [Policy-as-Code](#platform-and-architecture-patterns)).
 
-### Tenants
+### Multi-tenancy
 
-Kubernetes has no single definition of a "tenant". It depends on whether the Cluster is shared by several teams or by several customers. Tenants are usually isolated with namespaces, RBAC, resource quotas, network policies and [Pod Security Admission](#pod-security-admission) levels.
+Kubernetes has no single definition of a "tenant". It depends on whether the Cluster is shared by several teams or by several customers. Tenants are usually isolated with namespaces, RBAC, resource quotas, [network policies](#cni-and-network-policies) and [Pod Security Admission](#pod-security-admission) levels.
 
 In multi-team tenancy, a tenant is usually a team. Each team deploys a small number of workloads, which grows with the complexity of its service. The definition of "team" can be fuzzy, as teams may be grouped into divisions or split into smaller teams.
 
 In multi-customer tenancy, teams deploy dedicated workloads for each client. A tenant is then a group of users who share a workload. It can be as large as an entire company, or as small as a single team at that company.
+
+## Extending Kubernetes
+
+Kubernetes relies on automated control loops to keep the Cluster matching its declared configuration, and lets you extend its API with custom resource types and automation.
+
+### Controllers
+
+A **controller** watches the Kubernetes API for changes to resources and runs a **reconciliation loop**:
+1. Read the desired state from a resource's `spec`.
+2. Observe the actual state in the Cluster (or an external system).
+3. Take actions to narrow the gap between actual and desired state.
+4. Record the observed outcome in the resource's `status`.
+
+Reconciliation is **level-triggered**: a controller reacts to the current state rather than relying on a sequence of individual events. Because a reconcile can fire repeatedly (on periodic resyncs, updates or Pod restarts), controller logic should be **idempotent** and safe to retry.
+
+Built-in controllers (such as the Deployment, ReplicaSet and Job controllers) run inside _kube-controller-manager_.
+
+### Custom Resources and CRDs
+
+Kubernetes lets you extend its API with your own resource types. Think of a CRD and a CR like a schema (or class) and an instance of it:
+- **Custom Resource Definition (CRD)**: defines a new resource kind and its schema (for example, `kind: PostgresCluster`). CRDs are cluster-scoped, and deleting a CRD deletes all instances of it across the Cluster.
+- **Custom Resource (CR)**: a Kubernetes [object](#kubernetes-objects) created from a CRD that declares the desired `spec` for one specific instance (for example, `name: orders-db`). Once its CRD is installed, a CR is stored in `etcd` and managed with `kubectl` just like built-in objects.
+
+A CRD alone only teaches the API server how to validate and store CRs—nothing acts on them until a controller watches that resource type and reconciles it.
+
+### Operators
+
+An **Operator** packages one or more **CRDs** together with **controllers** that encode domain-specific operational tasks—such as installation, upgrades, rollbacks, backups and failover—into software. Common examples include the Prometheus Operator (manages Prometheus via `ServiceMonitor` and `PrometheusRule` CRs), the OpenTelemetry Operator (manages collectors and auto-instrumentation), cert-manager, and GitOps controllers such as Argo CD and Flux.
+
+An Operator runs inside a normal container and Pod, but behaves differently from a typical stateless application:
+
+| Aspect | Stateless application | Operator |
+|---|---|---|
+| Execution model | Request/response (serves traffic) | Continuous reconciliation loop watching the Kubernetes API |
+| Scaling and HA | Horizontal replicas behind a Service | Multiple replicas with **leader election** so only one active leader reconciles at a time |
+| Permissions | Minimal or no Kubernetes API access | Broad RBAC to create, update and delete Cluster resources |
+| Upgrades and rollbacks | Replace container image tag | Must handle CRD schema compatibility and in-flight state safely |
+
+## Kubernetes patterns
+
+### Workload and Application Patterns
+
+Reusable solutions for designing cloud-native applications on Kubernetes. This list follows the book _Kubernetes Patterns_ (O'Reilly), which describes each pattern in detail.
+- **Foundational patterns**: the core principles for building container-based cloud-native applications.
+  - _Predictable Demands_: every container declares its runtime dependencies and resource requirements (CPU and memory requests and limits), and stays within them (see [Resource requests and limits](#resource-requests-and-limits)).
+  - _Declarative Deployment_: describe the desired version in a Deployment and let Kubernetes roll it out. Deployments support the _RollingUpdate_ (default) and _Recreate_ strategies. Blue-green and canary releases need extra tooling, such as a second Deployment or a progressive delivery tool like Argo Rollouts (see [Deployment Strategies](../Automation/Continuous%20Integration%20%26%20Deployment.md#deployment-strategies)).
+  - _Health Probe_: every container exposes health checks (liveness, readiness and startup probes), so Kubernetes can tell whether it's up and ready to serve requests (see [Health probes](#health-probes)).
+  - _Managed Lifecycle_: containers react to lifecycle events from the platform, such as the `SIGTERM` signal before shutdown, or `postStart` and `preStop` hooks.
+  - _Automated Placement_: influence how the scheduler assigns Pods to Nodes, using resource requests, node selectors, affinity rules, taints and tolerations.
+- **Behavioral patterns**: build on the foundational patterns to manage how Pods interact with the platform.
+  - _Batch Job_: run an isolated, atomic unit of work until it completes, using a Job.
+  - _Periodic Job_: run a Job on a schedule, using a CronJob.
+  - _Daemon Service_: run infrastructure Pods, such as log collectors, on every Node, using a DaemonSet.
+  - _Stateful Service_: run distributed stateful applications that need a stable identity, network name, storage and ordering, using a StatefulSet.
+  - _Service Discovery_: give clients a stable way to find the instances of a service, inside or outside the Cluster, using Services and Ingress.
+- **Structural patterns**: organize containers within a Pod.
+  - _Init Container_: run initialization tasks in containers that finish before the application starts (see [Init containers](#init-containers)).
+  - _Sidecar_: extend an existing container without changing it, by running a helper container next to it in the same Pod (e.g. a log shipper). Kubernetes supports native sidecars: init containers with `restartPolicy: Always`, which start before the application and keep running alongside it.
+  - _Adapter_: a sidecar that converts the output of the main container to a standard format, e.g. exposing metrics in the format a monitoring system expects.
+  - _Ambassador_: a sidecar that proxies the main container's access to external services, hiding details such as service location or retries.
+- **Configuration patterns**: keep configuration out of the image, e.g. in environment variables or in [ConfigMaps and Secrets](#configmaps-and-secrets).
+- **Advanced patterns**:
+  - _Controller_: a process that watches resources and moves the current state of the Cluster toward the desired state (see [Controllers](#controllers)).
+  - _Operator_: a controller with Custom Resource Definitions (CRDs) that automates the operation of a specific application, such as a database (see [Operators](#operators)).
+  - _Elastic Scale_: scale applications horizontally, vertically or by adding Nodes (see [Autoscaling](#autoscaling)).
+
+### Platform and Architecture Patterns
+
+Higher-level patterns build on Kubernetes's API, [CRDs and controllers](#extending-kubernetes) to standardize infrastructure provisioning, application delivery and cluster governance across teams:
+- **Universal Control Plane (Crossplane, ACK, Config Connector)**: uses Kubernetes CRDs and controllers to provision and continuously reconcile external cloud infrastructure (databases, VPCs, buckets, queues), correcting drift automatically rather than relying on one-shot [IaC](../Automation/Infrastructure%20as%20Code.md) runs. **Crossplane** adds _compositions_, letting platform teams wrap complex cloud resources into simple self-service APIs (such as a `PostgreSQLDatabase` CR), while AWS Controllers for Kubernetes (ACK) and Google Config Connector provide cloud-specific CRDs.
+- **Application Abstraction / Open Application Model (OAM, KubeVela, Score, kro)**: separates _what_ an application is from _how_ it runs. Developers declare high-level application components, while platform teams define reusable operational traits (scaling, ingress, TLS) and infrastructure bindings, hiding raw Kubernetes YAML. **OAM** specifies this model and is implemented by **KubeVela**, while **Score** defines a platform-agnostic workload spec and **kro** (Kube Resource Orchestrator) groups multiple Kubernetes resources into custom higher-level APIs.
+- **GitOps (Argo CD, Flux)**: stores the desired state of clusters and applications in Git, while an in-cluster controller continuously reconciles the live Cluster to match the repository (see [GitOps](../Automation/Infrastructure%20as%20Code.md#gitops) and [Push Vs Pull-based Deployment](../Automation/Continuous%20Integration%20%26%20Deployment.md#push-vs-pull-based-deployment)).
+- **Distributed Application Runtime (Dapr)**: applies the sidecar pattern to offload microservice building blocks—pub/sub messaging, state storage, service invocation and secrets—out of application code behind HTTP and gRPC APIs. Applications stay decoupled from specific infrastructure backends, which can be swapped through Kubernetes configuration.
+- **Serverless and Event-Driven Workloads (Knative, KEDA)**: adds request-driven or event-driven autoscaling—including **scale-to-zero** when idle—and revision-based traffic splitting on top of Kubernetes. **Knative** provides serverless HTTP serving and event routing as CRDs, while **KEDA** scales workloads from external event sources such as message queues (see [Backpressure](../Distributed%20Systems/Message%20Brokers.md#backpressure)).
+- **Policy-as-Code (Kyverno, OPA Gatekeeper)**: enforces security, compliance and operational guardrails declaratively at admission time—validating, mutating or generating resources—using admission controllers or the built-in `ValidatingAdmissionPolicy`.
+- **Multi-Cluster Management (Cluster API, Karmada, OCM)**: uses a management cluster to declaratively provision, upgrade and schedule workloads across multiple clusters. **Cluster API (CAPI)** manages cluster lifecycles across cloud and on-premises providers, while federation tools such as **Karmada** and **Open Cluster Management (OCM)** distribute workloads across clusters for high availability or regional locality.
 
 ## Tools
 

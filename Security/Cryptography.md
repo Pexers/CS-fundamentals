@@ -13,26 +13,22 @@ Cryptography is the practice of protecting information so that only the intended
 
 ## Symmetric Encryption
 
-Symmetric encryption uses the **same key** to encrypt and decrypt data. It's very fast, which makes it ideal for encrypting large amounts of data, such as disks, files and network traffic.
+Symmetric encryption uses the **same key** to encrypt and decrypt data. It's very fast, which makes it ideal for encrypting large amounts of data, such as disks, files and network traffic. Common algorithms are **AES** (Advanced Encryption Standard), the most widely used, and **ChaCha20**, which performs well on devices without hardware acceleration for AES. Older algorithms such as DES and 3DES are considered insecure.
 
 The main challenge is **key distribution**: both parties need the same secret key, so it has to be shared securely beforehand. Anyone who gets the key can read all the data.
 
-Common algorithms: **AES** (Advanced Encryption Standard), the most widely used, and **ChaCha20**, which performs well on devices without hardware acceleration for AES. Older algorithms such as DES and 3DES are considered insecure.
-
 ## Asymmetric Encryption
 
-Asymmetric encryption, also known as public-key cryptography, uses a pair of keys: one public and one private. It's the foundation of protocols such as TLS (see [Web Security](./Web%20Security.md#https)), SSH and GPG.
+Asymmetric encryption, also known as public-key cryptography, uses a pair of keys: one public and one private. It's the foundation of protocols such as TLS (see [Web Security](./Web%20Security.md#https)), SSH and GPG. Common algorithms are **RSA**, and **Elliptic Curve Cryptography (ECC)** algorithms such as ECDSA and Ed25519, which offer the same security as RSA with much smaller keys.
 
 - **Private key**: kept secret by its owner. It decrypts data encrypted with the public key and creates digital signatures. For instance, a web server uses its private key to prove its identity during the TLS handshake.
 - **Public key**: shared with everyone who wants to communicate securely with the owner. Data encrypted with the public key can only be decrypted with the matching private key.
 
 Asymmetric encryption solves the key distribution problem, but it's much slower than symmetric encryption. That's why protocols like TLS use **hybrid encryption**: asymmetric cryptography is used to authenticate the server and agree on a shared secret key, and then symmetric encryption (e.g., AES) is used for the rest of the communication.
 
-Common algorithms: **RSA**, and **Elliptic Curve Cryptography (ECC)** algorithms such as ECDSA and Ed25519, which offer the same security as RSA with much smaller keys.
-
 ## Hashing
 
-A hash function maps data of any size to a fixed-size value (the _hash_ or _digest_). Unlike encryption, hashing is a **one-way** operation: the original data cannot be recovered from the hash. A good cryptographic hash function is:
+A hash function maps data of any size to a fixed-size value (the _hash_ or _digest_). **SHA-256** and **SHA-3** are widely used, while **MD5** and **SHA-1** are broken and should not be used for security purposes. Unlike encryption, hashing is a **one-way** operation: the original data cannot be recovered from the hash. A good cryptographic hash function is:
 - **Deterministic**: the same input always produces the same hash.
 - **Fast to compute**, but infeasible to reverse.
 - **Collision resistant**: it's infeasible to find two different inputs with the same hash.
@@ -43,7 +39,7 @@ $ echo -n "hello" | sha256sum
 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824  -
 ```
 
-Hashes are used to verify the integrity of files and messages, in digital signatures, and in Git to identify commits. **SHA-256** and **SHA-3** are widely used, while **MD5** and **SHA-1** are broken and should not be used for security purposes.
+Hashes are used to verify the integrity of files and messages, in digital signatures, and in Git to identify commits.
 
 ### Password hashing
 

@@ -41,6 +41,7 @@ Write in plain English:
 
 - Short sentences, active voice and common words. One idea per sentence.
 - Define a term the first time it's used, or link to the doc that defines it.
+- Name common tools or implementations near the beginning of a concept section (right after defining the concept), not at the very end.
 - Prefer bullet lists and tables over long paragraphs when comparing or listing things.
 - No filler ("basically", "it's important to note", "really, really"), marketing tone, first-person anecdotes, or closing summaries that restate the section.
 - Don't over-explain or repeat yourself. If something is explained in another doc, link to it.
