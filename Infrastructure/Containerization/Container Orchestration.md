@@ -35,6 +35,9 @@ Kubernetes, also known as _K8s_ or _kube_, was originally developed at Google an
 ## Kubernetes objects
 
 Persistent entities stored in the Cluster (`etcd`) and managed through the Kubernetes API, usually written in **YAML**. Every object has `apiVersion`, `kind`, and `metadata` (such as `name` and `labels`), and usually a `spec` (desired state) and `status` (observed state). A **resource** is the type or API endpoint (e.g., `deployments`), while an **object** is a specific instance of it (e.g., `calculator-deployment`). Cluster components (such as `kubelet` or `etcd`) and individual containers inside a Pod are not standalone objects; [Custom Resources](#custom-resources-and-crds) are.
+
+A **workload** is any application running on Kubernetes, executing inside one or more Pods. Because bare Pods are ephemeral and aren't recreated when they fail, you normally manage them through **workload resources**—higher-level objects whose controllers maintain a set of Pods for you: **Deployment** (which manages **ReplicaSets**), **StatefulSet**, **DaemonSet**, **Job** and **CronJob**. Infrastructure agents run via a **DaemonSet** (such as log collectors or security sensors) are workloads too. Other objects—such as **Service**, **Ingress**, **ConfigMap**, **Secret** and **PVC**—aren't workloads themselves; they provide networking, configuration or storage for workloads.
+
   - **Deployment**: despite the name, it doesn't refer to deploying an application in general. A Deployment declares the desired state of a set of Pods, and its controller changes the current state to match it. It manages ReplicaSets and provides declarative updates to Pods, such as rolling updates. Use Deployments instead of ReplicaSets directly, unless you need a custom update orchestration.
     ```yaml
     apiVersion: apps/v1
@@ -219,6 +222,11 @@ containers:
       memory: 256Mi
 ```
 
+Based on these values, Kubernetes assigns every Pod a **Quality of Service (QoS)** class:
+- **Guaranteed**: every container sets both CPU and memory requests and limits, and `request == limit` for each. Guaranteed Pods are the last to be evicted under Node resource pressure, but they can't burst above their CPU limit.
+- **Burstable**: at least one container sets a CPU or memory request or limit, without meeting the Guaranteed rule (like the example above).
+- **BestEffort**: no container sets any CPU or memory requests or limits. BestEffort Pods are evicted first when a Node runs out of resources.
+
 ## Networking
 
 ### CNI and Network Policies
@@ -283,6 +291,30 @@ Kubernetes can scale resources automatically instead of manually. It adds resour
 - **Horizontal Pod Autoscaling (HPA)**: changes the number of Pod replicas of a workload (such as a Deployment or StatefulSet) to match demand, based on metrics such as CPU usage. It isn't enabled by default: you create a HorizontalPodAutoscaler object for each workload, and the Cluster needs a metrics source, such as metrics-server, for CPU and memory metrics. Each Pod runs a single instance of the application, so scaling horizontally means running more Pods.
 - **Vertical Pod Autoscaling (VPA)**: changes the CPU and memory requests and limits of Pods to match their actual usage. It's useful for workloads that can't scale horizontally. VPA is an add-on, not part of core Kubernetes. It applies new values by recreating Pods, or by resizing them in place where supported. Don't use it with HPA on the same CPU or memory metrics.
 - **Cluster Autoscaling**: changes the number of Nodes using tools such as Cluster Autoscaler, Karpenter, or built-in autoscaling in managed services like GKE. It adds Nodes when Pods can't be scheduled due to lack of resources, and removes underused Nodes when their Pods can run elsewhere.
+
+### Priority, Preemption and Eviction
+
+Pods can be terminated before they finish for three different reasons, each controlled by a different mechanism:
+
+- **Priority and Preemption**: a **PriorityClass** assigns an integer priority to Pods (default is `0`). Built-in classes like `system-node-critical` and `system-cluster-critical` reserve the highest values for critical system workloads (such as CNI, DNS or security DaemonSets). When a higher-priority Pod cannot fit on any Node, `kube-scheduler` **preempts** (terminates) lower-priority Pods to free space. Setting `preemptionPolicy: Never` on a PriorityClass lets Pods queue ahead of lower-priority Pods without preempting already-running Pods.
+- **Node-pressure eviction**: when a Node runs low on memory, disk or PIDs, `kubelet` evicts Pods to keep the Node stable. It evicts in [QoS class](#resource-requests-and-limits) order: `BestEffort` first, then `Burstable`, and `Guaranteed` last.
+- **Voluntary disruptions**: planned actions such as Node drains, Cluster upgrades and Cluster Autoscaler scale-down. A **PodDisruptionBudget (PDB)** limits how many Pods of a replicated workload can be down at once (`minAvailable` or `maxUnavailable`). Autoscalers also honor opt-out annotations on Pods (such as `cluster-autoscaler.kubernetes.io/safe-to-evict: "false"` or `karpenter.sh/do-not-disrupt: "true"`).
+
+| Mechanism | Trigger | Handled by | What protects a Pod |
+| --- | --- | --- | --- |
+| **Preemption** | Higher-priority Pod needs room | `kube-scheduler` | Higher `PriorityClass` (cannot outrank `system-node-critical`) |
+| **Node-pressure eviction** | Node low on memory or disk | `kubelet` | `Guaranteed` QoS class |
+| **Voluntary disruption** | Scale-down, drain, upgrade | Autoscaler / Eviction API | `PodDisruptionBudget`, scale-down opt-out annotations |
+
+```yaml
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: high-priority-nonpreempting
+value: 100000
+preemptionPolicy: Never   # Queue ahead of lower-priority Pods, but don't evict running ones
+description: "Priority class for workloads that should avoid preemption without displacing others."
+```
 
 ### Pod Security Admission
 
