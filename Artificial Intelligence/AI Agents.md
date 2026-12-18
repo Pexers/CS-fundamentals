@@ -44,6 +44,16 @@ Context has to be managed carefully:
 - The **harness** keeps state for the duration of a session. A new session starts from scratch.
 - The **environment** is where state survives across sessions, for example in files, instruction files or a memory store.
 
+### Instruction Files
+
+An `AGENTS.md` file is a Markdown instruction file that some coding-agent harnesses use to provide repository- or directory-scoped guidance. Because these instructions are included in the agent's context, keep them focused and useful. When writing or reviewing one, ask:
+
+1. **Is this instruction duplicated?** Duplicates undermine a single source of truth.
+2. **Is this instruction sediment?** Remove guidance that was once true but no longer is.
+3. **Is this line a no-op?** If it does not change behavior, cut it.
+
+Anything that fails these checks costs context without improving the agent's steering.
+
 ## Subagents
 
 To avoid filling the main context, many harnesses let the main agent delegate work to **subagents**. A subagent starts with a fresh context, spends as many tokens as it needs (e.g., exploring a codebase), and returns only a short summary to the main agent. It's like a senior developer asking a junior developer to research something and report back.
